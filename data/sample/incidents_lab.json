@@ -1,0 +1,521 @@
+[
+  {
+    "src_ip": "fe80:0000:0000:0000:0a00:27ff:fea5:df2b",
+    "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0002",
+    "start": "2026-11-14T18:23:28.920285",
+    "end": "2026-11-14T18:31:30.968818",
+    "alert_count": 5,
+    "signatures": [
+      "LOCAL TEST ICMP"
+    ],
+    "dest_ports": [],
+    "incident_id": 1
+  },
+  {
+    "src_ip": "fe80:0000:0000:0000:19d4:e468:7c84:958d",
+    "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0016",
+    "start": "2026-11-14T18:23:54.245615",
+    "end": "2026-11-14T18:23:54.245615",
+    "alert_count": 1,
+    "signatures": [
+      "LOCAL TEST ICMP"
+    ],
+    "dest_ports": [],
+    "incident_id": 2
+  },
+  {
+    "src_ip": "fe80:0000:0000:0000:19d4:e468:7c84:958d",
+    "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0016",
+    "start": "2026-11-14T18:38:54.675279",
+    "end": "2026-11-14T18:38:54.675279",
+    "alert_count": 1,
+    "signatures": [
+      "LOCAL TEST ICMP"
+    ],
+    "dest_ports": [],
+    "incident_id": 3
+  },
+  {
+    "src_ip": "fe80:0000:0000:0000:0a00:27ff:fea5:df2b",
+    "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0002",
+    "start": "2026-11-14T18:40:27.029288",
+    "end": "2026-11-14T18:40:27.029288",
+    "alert_count": 1,
+    "signatures": [
+      "LOCAL TEST ICMP"
+    ],
+    "dest_ports": [],
+    "incident_id": 4
+  },
+  {
+    "src_ip": "fe80:0000:0000:0000:19d4:e468:7c84:958d",
+    "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0016",
+    "start": "2026-11-14T18:47:44.102793",
+    "end": "2026-11-14T18:47:44.102793",
+    "alert_count": 1,
+    "signatures": [
+      "LOCAL TEST ICMP"
+    ],
+    "dest_ports": [],
+    "incident_id": 5
+  },
+  {
+    "src_ip": "fe80:0000:0000:0000:19d4:e468:7c84:958d",
+    "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0016",
+    "start": "2026-11-14T18:53:54.314957",
+    "end": "2026-11-14T18:53:54.314957",
+    "alert_count": 1,
+    "signatures": [
+      "LOCAL TEST ICMP"
+    ],
+    "dest_ports": [],
+    "incident_id": 6
+  },
+  {
+    "src_ip": "fe80:0000:0000:0000:0a00:27ff:fea5:df2b",
+    "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0002",
+    "start": "2026-11-14T18:58:00.371428",
+    "end": "2026-11-14T18:58:00.371428",
+    "alert_count": 1,
+    "signatures": [
+      "LOCAL TEST ICMP"
+    ],
+    "dest_ports": [],
+    "incident_id": 7
+  },
+  {
+    "src_ip": "fe80:0000:0000:0000:19d4:e468:7c84:958d",
+    "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0016",
+    "start": "2026-11-14T19:08:54.850555",
+    "end": "2026-11-14T19:08:54.850555",
+    "alert_count": 1,
+    "signatures": [
+      "LOCAL TEST ICMP"
+    ],
+    "dest_ports": [],
+    "incident_id": 8
+  },
+  {
+    "src_ip": "fe80:0000:0000:0000:0a00:27ff:fea5:df2b",
+    "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0002",
+    "start": "2026-11-16T15:38:21.489915",
+    "end": "2026-11-16T15:38:21.489915",
+    "alert_count": 1,
+    "signatures": [
+      "LOCAL TEST ICMP"
+    ],
+    "dest_ports": [],
+    "incident_id": 9
+  },
+  {
+    "src_ip": "fe80:0000:0000:0000:0a00:27ff:fea5:df2b",
+    "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0002",
+    "start": "2026-12-03T17:07:33.650975",
+    "end": "2026-12-03T17:14:41.461911",
+    "alert_count": 3,
+    "signatures": [
+      "LOCAL TEST ICMP"
+    ],
+    "dest_ports": [],
+    "incident_id": 10
+  },
+  {
+    "src_ip": "fe80:0000:0000:0000:1cce:ad69:79a7:0765",
+    "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0002",
+    "start": "2026-12-03T17:07:38.685905",
+    "end": "2026-12-03T17:14:47.534773",
+    "alert_count": 3,
+    "signatures": [
+      "LOCAL TEST ICMP"
+    ],
+    "dest_ports": [],
+    "incident_id": 11
+  },
+  {
+    "src_ip": "fe80:0000:0000:0000:1cce:ad69:79a7:0765",
+    "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0016",
+    "start": "2026-12-03T17:08:36.755929",
+    "end": "2026-12-03T17:08:36.755929",
+    "alert_count": 1,
+    "signatures": [
+      "LOCAL TEST ICMP"
+    ],
+    "dest_ports": [],
+    "incident_id": 12
+  },
+  {
+    "src_ip": "fe80:0000:0000:0000:c34b:3e47:6d5c:7aad",
+    "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0016",
+    "start": "2026-12-03T17:11:43.296887",
+    "end": "2026-12-03T17:15:11.618143",
+    "alert_count": 2,
+    "signatures": [
+      "LOCAL TEST ICMP"
+    ],
+    "dest_ports": [],
+    "incident_id": 13
+  },
+  {
+    "src_ip": "192.168.56.102",
+    "dst_ip": "192.168.56.101",
+    "start": "2026-12-03T17:16:25.474502",
+    "end": "2026-12-03T17:19:24.902363",
+    "alert_count": 11,
+    "signatures": [
+      "LOCAL TEST ICMP",
+      "SURICATA ICMPv4 unknown code",
+      "SURICATA TCP wscale over maximum"
+    ],
+    "dest_ports": [
+      1
+    ],
+    "incident_id": 14
+  },
+  {
+    "src_ip": "192.168.56.101",
+    "dst_ip": "192.168.56.102",
+    "start": "2026-12-03T17:16:25.475401",
+    "end": "2026-12-03T17:19:24.674776",
+    "alert_count": 6,
+    "signatures": [
+      "LOCAL TEST ICMP",
+      "SURICATA ICMPv4 unknown code"
+    ],
+    "dest_ports": [],
+    "incident_id": 15
+  },
+  {
+    "src_ip": "fe80:0000:0000:0000:0a00:27ff:fea5:df2b",
+    "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0002",
+    "start": "2026-12-03T17:24:19.606915",
+    "end": "2026-12-03T17:24:19.606915",
+    "alert_count": 1,
+    "signatures": [
+      "LOCAL TEST ICMP"
+    ],
+    "dest_ports": [],
+    "incident_id": 16
+  },
+  {
+    "src_ip": "fe80:0000:0000:0000:1cce:ad69:79a7:0765",
+    "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0002",
+    "start": "2026-12-03T17:24:35.317053",
+    "end": "2026-12-03T17:24:35.317053",
+    "alert_count": 1,
+    "signatures": [
+      "LOCAL TEST ICMP"
+    ],
+    "dest_ports": [],
+    "incident_id": 17
+  },
+  {
+    "src_ip": "fe80:0000:0000:0000:c34b:3e47:6d5c:7aad",
+    "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0016",
+    "start": "2026-12-03T17:25:11.872800",
+    "end": "2026-12-03T17:26:42.717194",
+    "alert_count": 2,
+    "signatures": [
+      "LOCAL TEST ICMP"
+    ],
+    "dest_ports": [],
+    "incident_id": 18
+  },
+  {
+    "src_ip": "fe80:0000:0000:0000:c34b:3e47:6d5c:7aad",
+    "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0016",
+    "start": "2026-12-03T17:34:46.649943",
+    "end": "2026-12-03T17:34:46.649943",
+    "alert_count": 1,
+    "signatures": [
+      "LOCAL TEST ICMP"
+    ],
+    "dest_ports": [],
+    "incident_id": 19
+  },
+  {
+    "src_ip": "192.168.56.102",
+    "dst_ip": "192.168.56.101",
+    "start": "2026-12-03T17:36:13.327332",
+    "end": "2026-12-03T17:38:03.236730",
+    "alert_count": 34,
+    "signatures": [
+      "ET SCAN NMAP OS Detection Probe",
+      "ET SCAN Potential SSH Scan",
+      "ET SCAN Potential SSH Scan OUTBOUND",
+      "ET SCAN Potential VNC Scan 5800-5820",
+      "ET SCAN Suspicious inbound to MSSQL port 1433",
+      "ET SCAN Suspicious inbound to Oracle SQL port 1521",
+      "ET SCAN Suspicious inbound to PostgreSQL port 5432",
+      "ET SCAN Suspicious inbound to mySQL port 3306",
+      "GPL ICMP PING *NIX",
+      "LOCAL TEST ICMP",
+      "SURICATA ICMPv4 unknown code",
+      "SURICATA TCP wscale over maximum"
+    ],
+    "dest_ports": [
+      1,
+      22,
+      1433,
+      1521,
+      3306,
+      5432,
+      5815,
+      41527
+    ],
+    "incident_id": 20
+  },
+  {
+    "src_ip": "192.168.56.101",
+    "dst_ip": "192.168.56.102",
+    "start": "2026-12-03T17:36:13.328205",
+    "end": "2026-12-03T17:38:02.134152",
+    "alert_count": 10,
+    "signatures": [
+      "LOCAL TEST ICMP",
+      "SURICATA ICMPv4 unknown code"
+    ],
+    "dest_ports": [],
+    "incident_id": 21
+  },
+  {
+    "src_ip": "fe80:0000:0000:0000:c34b:3e47:6d5c:7aad",
+    "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0016",
+    "start": "2026-12-03T17:41:43.315167",
+    "end": "2026-12-03T17:44:46.835280",
+    "alert_count": 2,
+    "signatures": [
+      "LOCAL TEST ICMP"
+    ],
+    "dest_ports": [],
+    "incident_id": 22
+  },
+  {
+    "src_ip": "fe80:0000:0000:0000:0a00:27ff:fea5:df2b",
+    "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0002",
+    "start": "2026-12-03T17:43:01.845983",
+    "end": "2026-12-03T17:43:01.845983",
+    "alert_count": 1,
+    "signatures": [
+      "LOCAL TEST ICMP"
+    ],
+    "dest_ports": [],
+    "incident_id": 23
+  },
+  {
+    "src_ip": "fe80:0000:0000:0000:1cce:ad69:79a7:0765",
+    "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0002",
+    "start": "2026-12-03T17:43:32.782230",
+    "end": "2026-12-03T17:43:32.782230",
+    "alert_count": 1,
+    "signatures": [
+      "LOCAL TEST ICMP"
+    ],
+    "dest_ports": [],
+    "incident_id": 24
+  },
+  {
+    "src_ip": "fe80:0000:0000:0000:c34b:3e47:6d5c:7aad",
+    "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0016",
+    "start": "2026-12-03T17:54:46.876848",
+    "end": "2026-12-03T17:56:42.492804",
+    "alert_count": 2,
+    "signatures": [
+      "LOCAL TEST ICMP"
+    ],
+    "dest_ports": [],
+    "incident_id": 25
+  },
+  {
+    "src_ip": "fe80:0000:0000:0000:c34b:3e47:6d5c:7aad",
+    "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0016",
+    "start": "2026-12-03T18:04:37.448422",
+    "end": "2026-12-03T18:04:37.448422",
+    "alert_count": 1,
+    "signatures": [
+      "LOCAL TEST ICMP"
+    ],
+    "dest_ports": [],
+    "incident_id": 26
+  },
+  {
+    "src_ip": "fe80:0000:0000:0000:c34b:3e47:6d5c:7aad",
+    "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0016",
+    "start": "2026-12-03T18:11:42.620444",
+    "end": "2026-12-03T18:14:47.057087",
+    "alert_count": 2,
+    "signatures": [
+      "LOCAL TEST ICMP"
+    ],
+    "dest_ports": [],
+    "incident_id": 27
+  },
+  {
+    "src_ip": "fe80:0000:0000:0000:0a00:27ff:fea5:df2b",
+    "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0002",
+    "start": "2026-12-03T18:18:50.625025",
+    "end": "2026-12-03T18:18:50.625025",
+    "alert_count": 1,
+    "signatures": [
+      "LOCAL TEST ICMP"
+    ],
+    "dest_ports": [],
+    "incident_id": 28
+  },
+  {
+    "src_ip": "fe80:0000:0000:0000:1cce:ad69:79a7:0765",
+    "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0002",
+    "start": "2026-12-03T18:21:54.845362",
+    "end": "2026-12-03T18:21:54.845362",
+    "alert_count": 1,
+    "signatures": [
+      "LOCAL TEST ICMP"
+    ],
+    "dest_ports": [],
+    "incident_id": 29
+  },
+  {
+    "src_ip": "fe80:0000:0000:0000:c34b:3e47:6d5c:7aad",
+    "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0016",
+    "start": "2026-12-03T18:24:47.127717",
+    "end": "2026-12-03T18:26:42.798025",
+    "alert_count": 2,
+    "signatures": [
+      "LOCAL TEST ICMP"
+    ],
+    "dest_ports": [],
+    "incident_id": 30
+  },
+  {
+    "src_ip": "fe80:0000:0000:0000:c34b:3e47:6d5c:7aad",
+    "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0016",
+    "start": "2026-12-03T18:34:47.234487",
+    "end": "2026-12-03T18:34:47.234487",
+    "alert_count": 1,
+    "signatures": [
+      "LOCAL TEST ICMP"
+    ],
+    "dest_ports": [],
+    "incident_id": 31
+  },
+  {
+    "src_ip": "fe80:0000:0000:0000:1cce:ad69:79a7:0765",
+    "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0002",
+    "start": "2026-12-10T08:43:54.449712",
+    "end": "2026-12-10T08:52:51.090280",
+    "alert_count": 5,
+    "signatures": [
+      "LOCAL TEST ICMP"
+    ],
+    "dest_ports": [],
+    "incident_id": 32
+  },
+  {
+    "src_ip": "fe80:0000:0000:0000:0a00:27ff:fea5:df2b",
+    "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0002",
+    "start": "2026-12-10T08:44:09.734994",
+    "end": "2026-12-10T08:50:27.720776",
+    "alert_count": 4,
+    "signatures": [
+      "LOCAL TEST ICMP"
+    ],
+    "dest_ports": [],
+    "incident_id": 33
+  },
+  {
+    "src_ip": "fe80:0000:0000:0000:1cce:ad69:79a7:0765",
+    "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0016",
+    "start": "2026-12-10T08:45:04.534496",
+    "end": "2026-12-10T08:45:04.534496",
+    "alert_count": 1,
+    "signatures": [
+      "LOCAL TEST ICMP"
+    ],
+    "dest_ports": [],
+    "incident_id": 34
+  },
+  {
+    "src_ip": "192.168.56.102",
+    "dst_ip": "192.168.56.101",
+    "start": "2026-12-10T08:46:57.988294",
+    "end": "2026-12-10T08:47:00.003484",
+    "alert_count": 4,
+    "signatures": [
+      "GPL ICMP PING *NIX",
+      "LOCAL TEST ICMP"
+    ],
+    "dest_ports": [],
+    "incident_id": 35
+  },
+  {
+    "src_ip": "192.168.56.101",
+    "dst_ip": "192.168.56.102",
+    "start": "2026-12-10T08:46:57.990144",
+    "end": "2026-12-10T08:46:57.990144",
+    "alert_count": 1,
+    "signatures": [
+      "LOCAL TEST ICMP"
+    ],
+    "dest_ports": [],
+    "incident_id": 36
+  },
+  {
+    "src_ip": "fe80:0000:0000:0000:c34b:3e47:6d5c:7aad",
+    "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0016",
+    "start": "2026-12-10T08:48:53.037541",
+    "end": "2026-12-10T08:48:53.037541",
+    "alert_count": 1,
+    "signatures": [
+      "LOCAL TEST ICMP"
+    ],
+    "dest_ports": [],
+    "incident_id": 37
+  },
+  {
+    "src_ip": "fe80:0000:0000:0000:0a00:27ff:fea5:df2b",
+    "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0002",
+    "start": "2026-12-10T08:57:36.848721",
+    "end": "2026-12-10T08:57:36.848721",
+    "alert_count": 1,
+    "signatures": [
+      "LOCAL TEST ICMP"
+    ],
+    "dest_ports": [],
+    "incident_id": 38
+  },
+  {
+    "src_ip": "fe80:0000:0000:0000:1cce:ad69:79a7:0765",
+    "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0002",
+    "start": "2026-12-10T09:02:07.783793",
+    "end": "2026-12-10T09:02:07.783793",
+    "alert_count": 1,
+    "signatures": [
+      "LOCAL TEST ICMP"
+    ],
+    "dest_ports": [],
+    "incident_id": 39
+  },
+  {
+    "src_ip": "fe80:0000:0000:0000:c34b:3e47:6d5c:7aad",
+    "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0016",
+    "start": "2026-12-10T09:03:53.199165",
+    "end": "2026-12-10T09:03:53.199165",
+    "alert_count": 1,
+    "signatures": [
+      "LOCAL TEST ICMP"
+    ],
+    "dest_ports": [],
+    "incident_id": 40
+  },
+  {
+    "src_ip": "fe80:0000:0000:0000:0a00:27ff:fea5:df2b",
+    "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0002",
+    "start": "2026-12-10T09:11:55.268209",
+    "end": "2026-12-10T09:11:55.268209",
+    "alert_count": 1,
+    "signatures": [
+      "LOCAL TEST ICMP"
+    ],
+    "dest_ports": [],
+    "incident_id": 41
+  }
+]
