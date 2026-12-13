@@ -33,7 +33,7 @@
   },
   {
     "incident_id": 5,
-    "attack_type": "brute_force",
+    "attack_type": "ssh_bruteforce",
     "attack_technique": "T1110",
     "severity_hint": "high",
     "ambiguous": false,
@@ -41,11 +41,11 @@
   },
   {
     "incident_id": 6,
-    "attack_type": "other",
+    "attack_type": "web_attack",
     "attack_technique": null,
     "severity_hint": "low",
     "ambiguous": true,
-    "note": "Luật ET POLICY Suspicious User-Agent chỉ báo hành vi lạ, không nói rõ kiểu tấn công. Không có kỹ thuật MITRE cố định."
+    "note": "Luật ET POLICY Suspicious User-Agent: công cụ hoặc bot lạ gọi vào web server cổng 443. Bộ nhãn mới không còn 'other'; xếp web_attack vì là lưu lượng đáng ngờ nhắm vào web, không phải lưu lượng bình thường (benign). Mơ hồ, không chấm mã MITRE."
   },
   {
     "incident_id": 7,
@@ -57,7 +57,7 @@
   },
   {
     "incident_id": 8,
-    "attack_type": "brute_force",
+    "attack_type": "ssh_bruteforce",
     "attack_technique": "T1110",
     "severity_hint": "medium",
     "ambiguous": false,

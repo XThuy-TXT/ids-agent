@@ -14,8 +14,8 @@ from groq import Groq
 MODEL = "openai/gpt-oss-20b"
 
 # Chỉnh danh sách nhãn ở đây khi nhóm chốt.
-ATTACK_TYPES = ["port_scan", "brute_force", "web_attack", "dos", "other"]
-SEVERITIES = ["low", "medium", "high", "critical"]
+ATTACK_TYPES = ["port_scan", "ssh_bruteforce", "web_attack", "dos", "benign"]
+SEVERITIES = ["low", "medium", "high"]
 REQUIRED_FIELDS = [
     "incident_id", "attack_type", "severity",
     "attack_technique", "explanation", "mitigation",
