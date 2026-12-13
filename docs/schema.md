@@ -30,8 +30,8 @@ Ví dụ:
 | Trường | Kiểu | Mô tả |
 |---|---|---|
 | incident_id | int | Khóa ngoại tới incident |
-| attack_type | string | port_scan, brute_force, ... |
-| severity | string | low / medium / high / critical |
+| attack_type | string | Một trong: port_scan, ssh_bruteforce, web_attack, dos, benign |
+| severity | string | low / medium / high |
 | attack_technique | string | Mã MITRE ATT&CK (vd T1046) |
 | explanation | string | Giải thích |
 | mitigation | string | Cách xử lý |
@@ -48,5 +48,6 @@ Ví dụ:
 
 ## Quy ước
 - Timestamp ISO 8601, không timezone.
-- severity: low / medium / high / critical.
+- severity: low / medium / high.
+- attack_type: port_scan, ssh_bruteforce, web_attack, dos, benign (benign = lưu lượng bình thường).
 - attack_technique theo MITRE ATT&CK.
