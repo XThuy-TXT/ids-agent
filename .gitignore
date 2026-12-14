@@ -35,3 +35,5 @@ pyvenv.cfg
 # OS
 .DS_Store
 Thumbs.db
+# Du lieu MITRE ATT&CK (file lon, khong commit)
+data/attack/
