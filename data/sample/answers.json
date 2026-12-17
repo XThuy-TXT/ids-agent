@@ -45,7 +45,7 @@
     "attack_technique": null,
     "severity_hint": "low",
     "ambiguous": true,
-    "note": "Luật ET POLICY Suspicious User-Agent: công cụ hoặc bot lạ gọi vào web server cổng 443. Bộ nhãn mới không còn 'other'; xếp web_attack vì là lưu lượng đáng ngờ nhắm vào web, không phải lưu lượng bình thường (benign). Mơ hồ, không chấm mã MITRE."
+    "note": "Luật ET POLICY Suspicious User-Agent: công cụ lạ gọi vào web server cổng 443, không có dấu hiệu khai thác rõ. Theo quy tắc nhóm: POLICY nhắm cổng web (80, 443) là web_attack mức low. Mơ hồ, không chấm mã MITRE."
   },
   {
     "incident_id": 7,

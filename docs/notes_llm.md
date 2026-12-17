@@ -88,3 +88,14 @@ Ghi lại mỗi lần chạy agent: cấu hình, kết quả, nhận xét. Dùng
 - Chốt đáp án sự cố 6 và dùng chung một file đáp án với TV3.
 - Thử `--sleep 10` để xem thời gian xử lý có đều lại không.
 - Chạy trên `incidents_lab.json` khi TV1 có thêm dữ liệu.
+
+## Quyết định – 17/12/2026: đáp án sự cố 6
+
+- Sự cố 6 (ET POLICY Suspicious User-Agent, cổng 443, 45 cảnh báo) chốt là `web_attack`, mức `low`.
+- Quy tắc (ghi trong `docs/schema.md`): luật POLICY nhắm vào cổng web (80, 443) là `web_attack` mức `low`;
+  POLICY ở cổng khác là `benign`.
+- Lý do: sự cố mang tính "đáng ngờ nhưng chưa rõ"; với công cụ hỗ trợ người vận hành có nút bác bỏ,
+  báo nhẹ để người kiểm tra tốt hơn bỏ qua. Chỉ số cảnh báo giả sẽ đo trên lưu lượng bình thường thật của lab.
+- Hệ quả: lần 2 agent trả `benign` cho sự cố 6 nên loại tấn công là 8/9 (mã ATT&CK vẫn 8/8).
+  Nhận xét cho báo cáo: agent đánh giá sự cố mơ hồ nhẹ tay hơn nhóm, người vận hành vẫn cần xem lại.
+- Cần TV3 sửa sự cố 6 trong `data/sample/labels_fake.json` thành `web_attack` cho khớp.
