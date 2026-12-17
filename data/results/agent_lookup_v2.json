@@ -1,0 +1,131 @@
+[
+  {
+    "incident_id": 1,
+    "attack_type": "port_scan",
+    "severity": "high",
+    "attack_technique": "T1046",
+    "mitigation_ids": [
+      "M1030",
+      "M1031",
+      "M1042"
+    ],
+    "mitigation": "1. Áp dụng mạng phân đoạn (M1030) để giới hạn phạm vi quét. 2. Sử dụng hệ thống phát hiện/ngăn chặn xâm nhập mạng (M1031) để phát hiện và chặn các hoạt động quét. 3. Tắt hoặc gỡ bỏ các dịch vụ không cần thiết (M1042) để giảm bề mặt tấn công.",
+    "explanation": "Sự cố có nhiều cảnh báo “ET SCAN Nmap Scripting Engine” từ IP nội bộ, quét các cổng 22, 80, 443 – đây là hành vi quét dịch vụ mạng nội bộ. Phù hợp với kỹ thuật T1046 (Network Service Discovery).",
+    "model": "openai/gpt-oss-20b+lookup",
+    "processing_ms": 1768
+  },
+  {
+    "incident_id": 2,
+    "attack_type": "port_scan",
+    "severity": "high",
+    "attack_technique": "T1046",
+    "mitigation_ids": [
+      "M1030",
+      "M1031",
+      "M1042"
+    ],
+    "mitigation": "1. Áp dụng phân đoạn mạng (M1030) để giới hạn phạm vi quét giữa các máy.\n2. Triển khai hệ thống phát hiện/ngăn chặn xâm nhập mạng (M1031) để phát hiện và chặn các cuộc quét.\n3. Đóng hoặc vô hiệu hoá các dịch vụ không cần thiết (M1042) để giảm bề mặt tấn công.",
+    "explanation": "Sự kiện có 25 cảnh báo trong 30 giây, tất cả đều là “ET SCAN Potential SSH Scan” với nguồn và đích là địa chỉ IP riêng. Điều này cho thấy một máy trong mạng nội bộ đang quét cổng 22 (SSH) của máy khác – đặc trưng của hành vi quét cổng (port scan).",
+    "model": "openai/gpt-oss-20b+lookup",
+    "processing_ms": 1781
+  },
+  {
+    "incident_id": 3,
+    "attack_type": "dos",
+    "severity": "high",
+    "attack_technique": "T1498.001",
+    "mitigation_ids": [
+      "M1037"
+    ],
+    "mitigation": "1. Áp dụng bộ lọc lưu lượng mạng để chặn lưu lượng NTP đáng ngờ (M1037).",
+    "explanation": "Sự kiện có 500 cảnh báo liên quan đến “ET DOS Possible NTP DDoS Inbound” trên cổng 123 (NTP) trong 15 phút, biểu thị tấn công Flood mạng. Mã T1498.001 (Direct Network Flood) khớp với dấu hiệu này.",
+    "model": "openai/gpt-oss-20b+lookup",
+    "processing_ms": 1784
+  },
+  {
+    "incident_id": 4,
+    "attack_type": "web_attack",
+    "severity": "high",
+    "attack_technique": "T1190",
+    "mitigation_ids": [
+      "M1050",
+      "M1030",
+      "M1051"
+    ],
+    "mitigation": "1. Cài đặt và cấu hình Web Application Firewall (WAF) để chặn các payload SQL Injection (M1050). 2. Phân đoạn mạng, đặt máy chủ web vào DMZ hoặc vùng riêng biệt để giảm thiểu tác động (M1030). 3. Định kỳ cập nhật phần mềm và vá lỗ hổng của ứng dụng web (M1051).",
+    "explanation": "Sự cố có dấu hiệu là SQL Injection trên port 80 giữa hai máy trong mạng nội bộ, phù hợp với kỹ thuật Exploit Public-Facing Application (T1190).",
+    "model": "openai/gpt-oss-20b+lookup",
+    "processing_ms": 21943
+  },
+  {
+    "incident_id": 5,
+    "attack_type": "ssh_bruteforce",
+    "severity": "high",
+    "attack_technique": "T1110.001",
+    "mitigation_ids": [
+      "M1027",
+      "M1032",
+      "M1036"
+    ],
+    "mitigation": "1. Áp dụng chính sách mật khẩu mạnh (M1027) – thiết lập độ dài, phức tạp và thay đổi định kỳ.\n2. Bật xác thực đa yếu tố (M1032) – giảm rủi ro khi mật khẩu bị đoán.\n3. Thiết lập chính sách khóa tài khoản sau nhiều lần đăng nhập thất bại (M1036) – ngăn chặn tấn công liên tục.",
+    "explanation": "Sự cố có 200 cảnh báo “ET BRUTE_FORCE SSH” trên cổng 22, nguồn IP nội bộ, cho thấy kẻ tấn công đang thử đoán mật khẩu SSH. Điều này khớp với kỹ thuật MITRE T1110.001 – Password Guessing.",
+    "model": "openai/gpt-oss-20b+lookup",
+    "processing_ms": 21191
+  },
+  {
+    "incident_id": 6,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "Không cần biện pháp xử lý đặc biệt",
+    "explanation": "Sự kiện chỉ ghi nhận 45 cảnh báo với User-Agent đáng ngờ trên cổng 443 giữa hai máy trong mạng nội bộ, không có dấu hiệu tấn công cụ thể. Do đó được đánh giá là lưu lượng bình thường.",
+    "model": "openai/gpt-oss-20b+lookup",
+    "processing_ms": 8025
+  },
+  {
+    "incident_id": 7,
+    "attack_type": "port_scan",
+    "severity": "high",
+    "attack_technique": "T1046",
+    "mitigation_ids": [
+      "M1030",
+      "M1031",
+      "M1042"
+    ],
+    "mitigation": "1. Áp dụng phân đoạn mạng (M1030) để giới hạn truy cập giữa các thiết bị. 2. Sử dụng hệ thống phát hiện/ngăn chặn xâm nhập mạng (M1031) để phát hiện và chặn các hoạt động quét. 3. Tắt hoặc gỡ bỏ các dịch vụ không cần thiết (M1042) để giảm bề mặt tấn công.",
+    "explanation": "Sự kiện có 120 cảnh báo quét cổng MSSQL (port 1433) trong mạng nội bộ, biểu thị hành vi quét dịch vụ (Network Service Discovery).",
+    "model": "openai/gpt-oss-20b+lookup",
+    "processing_ms": 12557
+  },
+  {
+    "incident_id": 8,
+    "attack_type": "ssh_bruteforce",
+    "severity": "high",
+    "attack_technique": "T1110.001",
+    "mitigation_ids": [
+      "M1027",
+      "M1032",
+      "M1036"
+    ],
+    "mitigation": "1. Áp dụng chính sách mật khẩu mạnh (M1027) – đặt độ dài, độ phức tạp và thời hạn hết hạn phù hợp.\n2. Bật xác thực đa yếu tố (M1032) – giảm rủi ro khi mật khẩu bị đoán.\n3. Thiết lập chính sách khóa tài khoản sau nhiều lần đăng nhập thất bại (M1036) – ngăn chặn tấn công liên tục.",
+    "explanation": "Sự cố có nhiều cảnh báo “ET BRUTE_FORCE SSH” trên cổng 22 từ IP nội bộ, cho thấy kẻ tấn công đang thử đoán mật khẩu SSH. Mã kỹ thuật T1110.001 (Password Guessing) khớp với dấu hiệu này.",
+    "model": "openai/gpt-oss-20b+lookup",
+    "processing_ms": 21463
+  },
+  {
+    "incident_id": 9,
+    "attack_type": "web_attack",
+    "severity": "high",
+    "attack_technique": "T1190",
+    "mitigation_ids": [
+      "M1050",
+      "M1016",
+      "M1030"
+    ],
+    "mitigation": "1. Cài đặt và cấu hình Web Application Firewall (WAF) để chặn truy vấn SQL độc hại (M1050). 2. Thường xuyên quét lỗ hổng và vá lỗi cho các hệ thống công khai (M1016). 3. Phân đoạn mạng, đặt các máy chủ web vào DMZ hoặc vùng riêng biệt để giảm thiểu tác động (M1030).",
+    "explanation": "Sự kiện có dấu hiệu SQL Injection trên port 80/443, thuộc loại tấn công khai trương ứng dụng web.",
+    "model": "openai/gpt-oss-20b+lookup",
+    "processing_ms": 14834
+  }
+]

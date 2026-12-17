@@ -1,0 +1,571 @@
+{
+  "attack_version": "20.1",
+  "codes_by_type": {
+    "port_scan": [
+      "T1046",
+      "T1595",
+      "T1595.001",
+      "T1595.002"
+    ],
+    "ssh_bruteforce": [
+      "T1110",
+      "T1110.001",
+      "T1110.003",
+      "T1110.004",
+      "T1021.004",
+      "T1078"
+    ],
+    "web_attack": [
+      "T1190",
+      "T1059",
+      "T1059.004",
+      "T1505.003"
+    ],
+    "dos": [
+      "T1498",
+      "T1498.001",
+      "T1499",
+      "T1499.002"
+    ],
+    "benign": []
+  },
+  "techniques": {
+    "T1046": {
+      "id": "T1046",
+      "name": "Network Service Discovery",
+      "tactics": [
+        "discovery"
+      ],
+      "description": "Adversaries may attempt to get a listing of services running on remote hosts and local network infrastructure devices, including those that may be vulnerable to remote software exploitation. Common methods to acquire this information include port, vulnerability, and/or wordlist scans using tools that are brought onto a system. Within cloud environments, adversaries may attempt to discover services running on other cloud hosts. Additionally, if the cloud environment is connected to an on-premises environment, adversaries may be able to identify services running on non-cloud systems as well. Within macOS environments, adversaries may use the native Bonjour application to discover services...",
+      "url": "https://attack.mitre.org/techniques/T1046",
+      "mitigations": [
+        {
+          "id": "M1030",
+          "name": "Network Segmentation",
+          "how": "Ensure proper network segmentation is followed to protect critical servers and devices.",
+          "url": "https://attack.mitre.org/mitigations/M1030"
+        },
+        {
+          "id": "M1031",
+          "name": "Network Intrusion Prevention",
+          "how": "Use network intrusion detection/prevention systems to detect and prevent remote service scans.",
+          "url": "https://attack.mitre.org/mitigations/M1031"
+        },
+        {
+          "id": "M1042",
+          "name": "Disable or Remove Feature or Program",
+          "how": "Ensure that unnecessary ports and services are closed to prevent risk of discovery and potential exploitation.",
+          "url": "https://attack.mitre.org/mitigations/M1042"
+        }
+      ]
+    },
+    "T1595": {
+      "id": "T1595",
+      "name": "Active Scanning",
+      "tactics": [
+        "reconnaissance"
+      ],
+      "description": "Adversaries may execute active reconnaissance scans to gather information that can be used during targeting. Active scans are those where the adversary probes victim infrastructure via network traffic, as opposed to other forms of reconnaissance that do not involve direct interaction. Adversaries may perform different forms of active scanning depending on what information they seek to gather. These scans can also be performed in various ways, including using native features of network protocols such as ICMP. Information from these scans may reveal opportunities for other forms of reconnaissance (ex: Search Open Websites/Domains or Search Open Technical Databases), establishing operational...",
+      "url": "https://attack.mitre.org/techniques/T1595",
+      "mitigations": [
+        {
+          "id": "M1056",
+          "name": "Pre-compromise",
+          "how": "This technique cannot be easily mitigated with preventive controls since it is based on behaviors performed outside of the scope of enterprise defenses and controls. Efforts should focus on minimizing the amount and sensitivity of data available to external parties.",
+          "url": "https://attack.mitre.org/mitigations/M1056"
+        }
+      ]
+    },
+    "T1595.001": {
+      "id": "T1595.001",
+      "name": "Scanning IP Blocks",
+      "tactics": [
+        "reconnaissance"
+      ],
+      "description": "Adversaries may scan victim IP blocks to gather information that can be used during targeting. Public IP addresses may be allocated to organizations by block, or a range of sequential addresses. Adversaries may scan IP blocks in order to Gather Victim Network Information, such as which IP addresses are actively in use as well as more detailed information about hosts assigned these addresses. Scans may range from simple pings (ICMP requests and responses) to more nuanced scans that may reveal host software/versions via server banners or other network artifacts. Information from these scans may reveal opportunities for other forms of reconnaissance (ex: Search Open Websites/Domains or Search...",
+      "url": "https://attack.mitre.org/techniques/T1595/001",
+      "mitigations": [
+        {
+          "id": "M1056",
+          "name": "Pre-compromise",
+          "how": "This technique cannot be easily mitigated with preventive controls since it is based on behaviors performed outside of the scope of enterprise defenses and controls. Efforts should focus on minimizing the amount and sensitivity of data available to external parties.",
+          "url": "https://attack.mitre.org/mitigations/M1056"
+        }
+      ]
+    },
+    "T1595.002": {
+      "id": "T1595.002",
+      "name": "Vulnerability Scanning",
+      "tactics": [
+        "reconnaissance"
+      ],
+      "description": "Adversaries may scan victims for vulnerabilities that can be used during targeting. Vulnerability scans typically check if the configuration of a target host/application (ex: software and version) potentially aligns with the target of a specific exploit the adversary may seek to use. These scans may also include more broad attempts to Gather Victim Host Information that can be used to identify more commonly known, exploitable vulnerabilities. Vulnerability scans typically harvest running software and version numbers via server banners, listening ports, or other network artifacts. Information from these scans may reveal opportunities for other forms of reconnaissance (ex: Search Open...",
+      "url": "https://attack.mitre.org/techniques/T1595/002",
+      "mitigations": [
+        {
+          "id": "M1056",
+          "name": "Pre-compromise",
+          "how": "This technique cannot be easily mitigated with preventive controls since it is based on behaviors performed outside of the scope of enterprise defenses and controls. Efforts should focus on minimizing the amount and sensitivity of data available to external parties.",
+          "url": "https://attack.mitre.org/mitigations/M1056"
+        }
+      ]
+    },
+    "T1110": {
+      "id": "T1110",
+      "name": "Brute Force",
+      "tactics": [
+        "credential-access"
+      ],
+      "description": "Adversaries may use brute force techniques to gain access to accounts when passwords are unknown or when password hashes are obtained. Without knowledge of the password for an account or set of accounts, an adversary may systematically guess the password using a repetitive or iterative mechanism. Brute forcing passwords can take place via interaction with a service that will check the validity of those credentials or offline against previously acquired credential data, such as password hashes. Brute forcing credentials may take place at various points during a breach. For example, adversaries may attempt to brute force access to Valid Accounts within a victim environment leveraging...",
+      "url": "https://attack.mitre.org/techniques/T1110",
+      "mitigations": [
+        {
+          "id": "M1018",
+          "name": "User Account Management",
+          "how": "Proactively reset accounts that are known to be part of breached credentials either immediately, or after detecting bruteforce attempts.",
+          "url": "https://attack.mitre.org/mitigations/M1018"
+        },
+        {
+          "id": "M1027",
+          "name": "Password Policies",
+          "how": "Refer to NIST guidelines when creating password policies.",
+          "url": "https://attack.mitre.org/mitigations/M1027"
+        },
+        {
+          "id": "M1032",
+          "name": "Multi-factor Authentication",
+          "how": "Use multi-factor authentication. Where possible, also enable multi-factor authentication on externally facing services.",
+          "url": "https://attack.mitre.org/mitigations/M1032"
+        },
+        {
+          "id": "M1036",
+          "name": "Account Use Policies",
+          "how": "Set account lockout policies after a certain number of failed login attempts to prevent passwords from being guessed. Too strict a policy may create a denial of service condition and render environments un-usable, with all accounts used in the brute force being locked-out. Use conditional access...",
+          "url": "https://attack.mitre.org/mitigations/M1036"
+        }
+      ]
+    },
+    "T1110.001": {
+      "id": "T1110.001",
+      "name": "Password Guessing",
+      "tactics": [
+        "credential-access"
+      ],
+      "description": "Adversaries with no prior knowledge of legitimate credentials within the system or environment may guess passwords to attempt access to accounts. Without knowledge of the password for an account, an adversary may opt to systematically guess the password using a repetitive or iterative mechanism. An adversary may guess login credentials without prior knowledge of system or environment passwords during an operation by using a list of common passwords. Password guessing may or may not take into account the target's policies on password complexity or use policies that may lock accounts out after a number of failed attempts. Guessing passwords can be a risky option because it could cause...",
+      "url": "https://attack.mitre.org/techniques/T1110/001",
+      "mitigations": [
+        {
+          "id": "M1027",
+          "name": "Password Policies",
+          "how": "Refer to NIST guidelines when creating password policies.",
+          "url": "https://attack.mitre.org/mitigations/M1027"
+        },
+        {
+          "id": "M1032",
+          "name": "Multi-factor Authentication",
+          "how": "Use multi-factor authentication. Where possible, also enable multi-factor authentication on externally facing services.",
+          "url": "https://attack.mitre.org/mitigations/M1032"
+        },
+        {
+          "id": "M1036",
+          "name": "Account Use Policies",
+          "how": "Set account lockout policies after a certain number of failed login attempts to prevent passwords from being guessed. Too strict a policy may create a denial of service condition and render environments un-usable, with all accounts used in the brute force being locked-out. Use conditional access...",
+          "url": "https://attack.mitre.org/mitigations/M1036"
+        },
+        {
+          "id": "M1051",
+          "name": "Update Software",
+          "how": "Upgrade management services to the latest supported and compatible version. Specifically, any version providing increased password complexity or policy enforcement preventing default or weak passwords.",
+          "url": "https://attack.mitre.org/mitigations/M1051"
+        }
+      ]
+    },
+    "T1110.003": {
+      "id": "T1110.003",
+      "name": "Password Spraying",
+      "tactics": [
+        "credential-access"
+      ],
+      "description": "Adversaries may use a single or small list of commonly used passwords against many different accounts to attempt to acquire valid account credentials. Password spraying uses one password (e.g. 'Password01'), or a small list of commonly used passwords, that may match the complexity policy of the domain. Logins are attempted with that password against many different accounts on a network to avoid account lockouts that would normally occur when brute forcing a single account with many passwords. Typically, management services over commonly used ports are used when password spraying. Commonly targeted services include the following: * SSH (22/TCP) * Telnet (23/TCP) * FTP (21/TCP) * NetBIOS /...",
+      "url": "https://attack.mitre.org/techniques/T1110/003",
+      "mitigations": [
+        {
+          "id": "M1027",
+          "name": "Password Policies",
+          "how": "Refer to NIST guidelines when creating password policies.",
+          "url": "https://attack.mitre.org/mitigations/M1027"
+        },
+        {
+          "id": "M1032",
+          "name": "Multi-factor Authentication",
+          "how": "Use multi-factor authentication. Where possible, also enable multi-factor authentication on externally facing services.",
+          "url": "https://attack.mitre.org/mitigations/M1032"
+        },
+        {
+          "id": "M1036",
+          "name": "Account Use Policies",
+          "how": "Set account lockout policies after a certain number of failed login attempts to prevent passwords from being guessed. Too strict a policy may create a denial of service condition and render environments un-usable, with all accounts used in the brute force being locked-out. Use conditional access...",
+          "url": "https://attack.mitre.org/mitigations/M1036"
+        }
+      ]
+    },
+    "T1110.004": {
+      "id": "T1110.004",
+      "name": "Credential Stuffing",
+      "tactics": [
+        "credential-access"
+      ],
+      "description": "Adversaries may use credentials obtained from breach dumps of unrelated accounts to gain access to target accounts through credential overlap. Occasionally, large numbers of username and password pairs are dumped online when a website or service is compromised and the user account credentials accessed. The information may be useful to an adversary attempting to compromise accounts by taking advantage of the tendency for users to use the same passwords across personal and business accounts. Credential stuffing is a risky option because it could cause numerous authentication failures and account lockouts, depending on the organization's login failure policies. Typically, management services...",
+      "url": "https://attack.mitre.org/techniques/T1110/004",
+      "mitigations": [
+        {
+          "id": "M1018",
+          "name": "User Account Management",
+          "how": "Proactively reset accounts that are known to be part of breached credentials either immediately, or after detecting bruteforce attempts.",
+          "url": "https://attack.mitre.org/mitigations/M1018"
+        },
+        {
+          "id": "M1027",
+          "name": "Password Policies",
+          "how": "Refer to NIST guidelines when creating password policies.",
+          "url": "https://attack.mitre.org/mitigations/M1027"
+        },
+        {
+          "id": "M1032",
+          "name": "Multi-factor Authentication",
+          "how": "Use multi-factor authentication. Where possible, also enable multi-factor authentication on externally facing services.",
+          "url": "https://attack.mitre.org/mitigations/M1032"
+        },
+        {
+          "id": "M1036",
+          "name": "Account Use Policies",
+          "how": "Set account lockout policies after a certain number of failed login attempts to prevent passwords from being guessed. Too strict a policy may create a denial of service condition and render environments un-usable, with all accounts used in the brute force being locked-out. Use conditional access...",
+          "url": "https://attack.mitre.org/mitigations/M1036"
+        }
+      ]
+    },
+    "T1021.004": {
+      "id": "T1021.004",
+      "name": "SSH",
+      "tactics": [
+        "lateral-movement"
+      ],
+      "description": "Adversaries may use Valid Accounts to log into remote machines using Secure Shell (SSH). The adversary may then perform actions as the logged-on user. SSH is a protocol that allows authorized users to open remote shells on other computers. Many Linux and macOS versions come with SSH installed by default, although typically disabled until the user enables it. On ESXi, SSH can be enabled either directly on the host (e.g., via `vim-cmd hostsvc/enable_ssh`) or via vCenter. Modern versions of Windows include a built-in SSH server and client. The SSH server can be configured to use standard password authentication or public-private keypairs in lieu of or in addition to a password. In this...",
+      "url": "https://attack.mitre.org/techniques/T1021/004",
+      "mitigations": [
+        {
+          "id": "M1018",
+          "name": "User Account Management",
+          "how": "Limit which user accounts are allowed to login via SSH.",
+          "url": "https://attack.mitre.org/mitigations/M1018"
+        },
+        {
+          "id": "M1032",
+          "name": "Multi-factor Authentication",
+          "how": "Require multi-factor authentication for SSH connections wherever possible, such as password protected SSH keys.",
+          "url": "https://attack.mitre.org/mitigations/M1032"
+        },
+        {
+          "id": "M1042",
+          "name": "Disable or Remove Feature or Program",
+          "how": "Disable the SSH daemon on systems that do not require it, especially ESXi servers. For macOS, ensure Remote Login is disabled under Sharing Preferences.",
+          "url": "https://attack.mitre.org/mitigations/M1042"
+        }
+      ]
+    },
+    "T1078": {
+      "id": "T1078",
+      "name": "Valid Accounts",
+      "tactics": [
+        "stealth",
+        "persistence",
+        "privilege-escalation",
+        "initial-access"
+      ],
+      "description": "Adversaries may obtain and abuse credentials of existing accounts as a means of gaining Initial Access, Persistence, Privilege Escalation, or Defense Evasion. Compromised credentials may be used to bypass access controls placed on various resources on systems within the network and may even be used for persistent access to remote systems and externally available services, such as VPNs, Outlook Web Access, network devices, and remote desktop. Compromised credentials may also grant an adversary increased privilege to specific systems or access to restricted areas of the network. Adversaries may choose not to use malware or tools in conjunction with the legitimate access those credentials...",
+      "url": "https://attack.mitre.org/techniques/T1078",
+      "mitigations": [
+        {
+          "id": "M1013",
+          "name": "Application Developer Guidance",
+          "how": "Ensure that applications do not store sensitive data or credentials insecurely. (e.g. plaintext credentials in code, published credentials in repositories, or credentials in public cloud storage).",
+          "url": "https://attack.mitre.org/mitigations/M1013"
+        },
+        {
+          "id": "M1015",
+          "name": "Active Directory Configuration",
+          "how": "Disable legacy authentication, which does not support MFA, and require the use of modern authentication protocols instead.",
+          "url": "https://attack.mitre.org/mitigations/M1015"
+        },
+        {
+          "id": "M1017",
+          "name": "User Training",
+          "how": "Applications may send push notifications to verify a login as a form of multi-factor authentication (MFA). Train users to only accept valid push notifications and to report suspicious push notifications.",
+          "url": "https://attack.mitre.org/mitigations/M1017"
+        },
+        {
+          "id": "M1018",
+          "name": "User Account Management",
+          "how": "Regularly audit user accounts for activity and deactivate or remove any that are no longer needed.",
+          "url": "https://attack.mitre.org/mitigations/M1018"
+        },
+        {
+          "id": "M1026",
+          "name": "Privileged Account Management",
+          "how": "Audit domain and local accounts as well as their permission levels routinely to look for situations that could allow an adversary to gain wide access by obtaining credentials of a privileged account. These audits should also include if default accounts have been enabled, or if new local accounts...",
+          "url": "https://attack.mitre.org/mitigations/M1026"
+        },
+        {
+          "id": "M1027",
+          "name": "Password Policies",
+          "how": "Applications and appliances that utilize default username and password should be changed immediately after the installation, and before deployment to a production environment. When possible, applications that use SSH keys should be updated periodically and properly secured. Policies should minimize...",
+          "url": "https://attack.mitre.org/mitigations/M1027"
+        },
+        {
+          "id": "M1032",
+          "name": "Multi-factor Authentication",
+          "how": "Implement multi-factor authentication (MFA) across all account types, including default, local, domain, and cloud accounts, to prevent unauthorized access, even if credentials are compromised. MFA provides a critical layer of security by requiring multiple forms of verification beyond just a...",
+          "url": "https://attack.mitre.org/mitigations/M1032"
+        },
+        {
+          "id": "M1036",
+          "name": "Account Use Policies",
+          "how": "Use conditional access policies to block logins from non-compliant devices or from outside defined organization IP ranges.",
+          "url": "https://attack.mitre.org/mitigations/M1036"
+        }
+      ]
+    },
+    "T1190": {
+      "id": "T1190",
+      "name": "Exploit Public-Facing Application",
+      "tactics": [
+        "initial-access"
+      ],
+      "description": "Adversaries may attempt to exploit a weakness in an Internet-facing host or system to initially access a network. The weakness in the system can be a software bug, a temporary glitch, or a misconfiguration. Exploited applications are often websites/web servers, but can also include databases (like SQL), standard services (like SMB or SSH), network device administration and management protocols (like SNMP and Smart Install), and any other system with Internet-accessible open sockets. On ESXi infrastructure, adversaries may exploit exposed OpenSLP services; they may alternatively exploit exposed VMware vCenter servers. Depending on the flaw being exploited, this may also involve Exploitation...",
+      "url": "https://attack.mitre.org/techniques/T1190",
+      "mitigations": [
+        {
+          "id": "M1016",
+          "name": "Vulnerability Scanning",
+          "how": "Regularly scan externally facing systems for vulnerabilities and establish procedures to rapidly patch systems when critical vulnerabilities are discovered through scanning and through public disclosure.",
+          "url": "https://attack.mitre.org/mitigations/M1016"
+        },
+        {
+          "id": "M1026",
+          "name": "Privileged Account Management",
+          "how": "Use least privilege for service accounts will limit what permissions the exploited process gets on the rest of the system.",
+          "url": "https://attack.mitre.org/mitigations/M1026"
+        },
+        {
+          "id": "M1030",
+          "name": "Network Segmentation",
+          "how": "Segment externally facing servers and services from the rest of the network with a DMZ or on separate hosting infrastructure.",
+          "url": "https://attack.mitre.org/mitigations/M1030"
+        },
+        {
+          "id": "M1035",
+          "name": "Limit Access to Resource Over Network",
+          "how": "Ensure that all publicly exposed services are actually intended to be so, and restrict access to any that should only be available internally.",
+          "url": "https://attack.mitre.org/mitigations/M1035"
+        },
+        {
+          "id": "M1037",
+          "name": "Filter Network Traffic",
+          "how": "Restrict outbound network traffic from public-facing servers to prevent unauthorized connections from initiating communications with attacker-controlled infrastructure. While this may not prevent the initial exploitation, it limits the attacker's ability to verify and control the compromised server...",
+          "url": "https://attack.mitre.org/mitigations/M1037"
+        },
+        {
+          "id": "M1048",
+          "name": "Application Isolation and Sandboxing",
+          "how": "Application isolation will limit what other processes and system features the exploited target can access.",
+          "url": "https://attack.mitre.org/mitigations/M1048"
+        },
+        {
+          "id": "M1050",
+          "name": "Exploit Protection",
+          "how": "Web Application Firewalls may be used to limit exposure of applications to prevent exploit traffic from reaching the application.",
+          "url": "https://attack.mitre.org/mitigations/M1050"
+        },
+        {
+          "id": "M1051",
+          "name": "Update Software",
+          "how": "Update software regularly by employing patch management for externally exposed applications.",
+          "url": "https://attack.mitre.org/mitigations/M1051"
+        }
+      ]
+    },
+    "T1059": {
+      "id": "T1059",
+      "name": "Command and Scripting Interpreter",
+      "tactics": [
+        "execution"
+      ],
+      "description": "Adversaries may abuse command and script interpreters to execute commands, scripts, or binaries. These interfaces and languages provide ways of interacting with computer systems and are a common feature across many different platforms. Most systems come with some built-in command-line interface and scripting capabilities, for example, macOS and Linux distributions include some flavor of Unix Shell while Windows installations include the Windows Command Shell and PowerShell. There are also cross-platform interpreters such as Python, as well as those commonly associated with client applications such as JavaScript and Visual Basic. Adversaries may abuse these technologies in various ways as a...",
+      "url": "https://attack.mitre.org/techniques/T1059",
+      "mitigations": [
+        {
+          "id": "M1021",
+          "name": "Restrict Web-Based Content",
+          "how": "Script blocking extensions can help prevent the execution of scripts and HTA files that may commonly be used during the exploitation process. For malicious code served up through ads, adblockers can help prevent that code from executing in the first place.",
+          "url": "https://attack.mitre.org/mitigations/M1021"
+        },
+        {
+          "id": "M1026",
+          "name": "Privileged Account Management",
+          "how": "When PowerShell is necessary, consider restricting PowerShell execution policy to administrators. Be aware that there are methods of bypassing the PowerShell execution policy, depending on environment configuration. PowerShell JEA (Just Enough Administration) may also be used to sandbox...",
+          "url": "https://attack.mitre.org/mitigations/M1026"
+        },
+        {
+          "id": "M1033",
+          "name": "Limit Software Installation",
+          "how": "Prevent user installation of unrequired command and scripting interpreters.",
+          "url": "https://attack.mitre.org/mitigations/M1033"
+        },
+        {
+          "id": "M1038",
+          "name": "Execution Prevention",
+          "how": "Use application control where appropriate. For example, PowerShell Constrained Language mode can be used to restrict access to sensitive or otherwise dangerous language elements such as those used to execute arbitrary Windows APIs or files (e.g., `Add-Type`).",
+          "url": "https://attack.mitre.org/mitigations/M1038"
+        },
+        {
+          "id": "M1040",
+          "name": "Behavior Prevention on Endpoint",
+          "how": "On Windows 10, enable Attack Surface Reduction (ASR) rules to prevent Visual Basic and JavaScript scripts from executing potentially malicious downloaded content .",
+          "url": "https://attack.mitre.org/mitigations/M1040"
+        },
+        {
+          "id": "M1042",
+          "name": "Disable or Remove Feature or Program",
+          "how": "Disable or remove any unnecessary or unused shells or interpreters.",
+          "url": "https://attack.mitre.org/mitigations/M1042"
+        },
+        {
+          "id": "M1045",
+          "name": "Code Signing",
+          "how": "Where possible, only permit execution of signed scripts.",
+          "url": "https://attack.mitre.org/mitigations/M1045"
+        },
+        {
+          "id": "M1047",
+          "name": "Audit",
+          "how": "Inventory systems for unauthorized command and scripting interpreter installations.",
+          "url": "https://attack.mitre.org/mitigations/M1047"
+        },
+        {
+          "id": "M1049",
+          "name": "Antivirus/Antimalware",
+          "how": "Anti-virus can be used to automatically quarantine suspicious files.",
+          "url": "https://attack.mitre.org/mitigations/M1049"
+        }
+      ]
+    },
+    "T1059.004": {
+      "id": "T1059.004",
+      "name": "Unix Shell",
+      "tactics": [
+        "execution"
+      ],
+      "description": "Adversaries may abuse Unix shell commands and scripts for execution. Unix shells are the primary command prompt on Linux, macOS, and ESXi systems, though many variations of the Unix shell exist (e.g. sh, ash, bash, zsh, etc.) depending on the specific OS or distribution. Unix shells can control every aspect of a system, with certain commands requiring elevated privileges. Unix shells also support scripts that enable sequential execution of commands as well as other typical programming operations such as conditionals and loops. Common uses of shell scripts include long or repetitive tasks, or the need to run the same set of commands on multiple systems. Adversaries may abuse Unix shells to...",
+      "url": "https://attack.mitre.org/techniques/T1059/004",
+      "mitigations": [
+        {
+          "id": "M1038",
+          "name": "Execution Prevention",
+          "how": "Use application control where appropriate. On ESXi hosts, the `execInstalledOnly` feature prevents binaries from being run unless they have been packaged and signed as part of a vSphere installation bundle (VIB).",
+          "url": "https://attack.mitre.org/mitigations/M1038"
+        }
+      ]
+    },
+    "T1505.003": {
+      "id": "T1505.003",
+      "name": "Web Shell",
+      "tactics": [
+        "persistence"
+      ],
+      "description": "Adversaries may backdoor web servers with web shells to establish persistent access to systems. A Web shell is a Web script that is placed on an openly accessible Web server to allow an adversary to access the Web server as a gateway into a network. A Web shell may provide a set of functions to execute or a command-line interface on the system that hosts the Web server. In addition to a server-side script, a Web shell may have a client interface program that is used to talk to the Web server (e.g. China Chopper Web shell client).",
+      "url": "https://attack.mitre.org/techniques/T1505/003",
+      "mitigations": [
+        {
+          "id": "M1018",
+          "name": "User Account Management",
+          "how": "Enforce the principle of least privilege by limiting privileges of user accounts so only authorized accounts can modify the web directory.",
+          "url": "https://attack.mitre.org/mitigations/M1018"
+        },
+        {
+          "id": "M1042",
+          "name": "Disable or Remove Feature or Program",
+          "how": "Consider disabling functions from web technologies such as PHP’s `evaI()` that may be abused for web shells.",
+          "url": "https://attack.mitre.org/mitigations/M1042"
+        }
+      ]
+    },
+    "T1498": {
+      "id": "T1498",
+      "name": "Network Denial of Service",
+      "tactics": [
+        "impact"
+      ],
+      "description": "Adversaries may perform Network Denial of Service (DoS) attacks to degrade or block the availability of targeted resources to users. Network DoS can be performed by exhausting the network bandwidth services rely on. Example resources include specific websites, email services, DNS, and web-based applications. Adversaries have been observed conducting network DoS attacks for political purposes and to support other malicious activities, including distraction, hacktivism, and extortion. A Network DoS will occur when the bandwidth capacity of the network connection to a system is exhausted due to the volume of malicious traffic directed at the resource or the network connections and network...",
+      "url": "https://attack.mitre.org/techniques/T1498",
+      "mitigations": [
+        {
+          "id": "M1037",
+          "name": "Filter Network Traffic",
+          "how": "When flood volumes exceed the capacity of the network connection being targeted, it is typically necessary to intercept the incoming traffic upstream to filter out the attack traffic from the legitimate traffic. Such defenses can be provided by the hosting Internet Service Provider (ISP) or by a...",
+          "url": "https://attack.mitre.org/mitigations/M1037"
+        }
+      ]
+    },
+    "T1498.001": {
+      "id": "T1498.001",
+      "name": "Direct Network Flood",
+      "tactics": [
+        "impact"
+      ],
+      "description": "Adversaries may attempt to cause a denial of service (DoS) by directly sending a high-volume of network traffic to a target. This DoS attack may also reduce the availability and functionality of the targeted system(s) and network. Direct Network Floods are when one or more systems are used to send a high-volume of network packets towards the targeted service's network. Almost any network protocol may be used for flooding. Stateless protocols such as UDP or ICMP are commonly used but stateful protocols such as TCP can be used as well. Botnets are commonly used to conduct network flooding attacks against networks and services. Large botnets can generate a significant amount of traffic from...",
+      "url": "https://attack.mitre.org/techniques/T1498/001",
+      "mitigations": [
+        {
+          "id": "M1037",
+          "name": "Filter Network Traffic",
+          "how": "When flood volumes exceed the capacity of the network connection being targeted, it is typically necessary to intercept the incoming traffic upstream to filter out the attack traffic from the legitimate traffic. Such defenses can be provided by the hosting Internet Service Provider (ISP) or by a...",
+          "url": "https://attack.mitre.org/mitigations/M1037"
+        }
+      ]
+    },
+    "T1499": {
+      "id": "T1499",
+      "name": "Endpoint Denial of Service",
+      "tactics": [
+        "impact"
+      ],
+      "description": "Adversaries may perform Endpoint Denial of Service (DoS) attacks to degrade or block the availability of services to users. Endpoint DoS can be performed by exhausting the system resources those services are hosted on or exploiting the system to cause a persistent crash condition. Example services include websites, email services, DNS, and web-based applications. Adversaries have been observed conducting DoS attacks for political purposes and to support other malicious activities, including distraction, hacktivism, and extortion. An Endpoint DoS denies the availability of a service without saturating the network used to provide access to the service. Adversaries can target various layers of...",
+      "url": "https://attack.mitre.org/techniques/T1499",
+      "mitigations": [
+        {
+          "id": "M1037",
+          "name": "Filter Network Traffic",
+          "how": "Leverage services provided by Content Delivery Networks (CDN) or providers specializing in DoS mitigations to filter traffic upstream from services. Filter boundary traffic by blocking source addresses sourcing the attack, blocking ports that are being targeted, or blocking protocols being used for...",
+          "url": "https://attack.mitre.org/mitigations/M1037"
+        }
+      ]
+    },
+    "T1499.002": {
+      "id": "T1499.002",
+      "name": "Service Exhaustion Flood",
+      "tactics": [
+        "impact"
+      ],
+      "description": "Adversaries may target the different network services provided by systems to conduct a denial of service (DoS). Adversaries often target the availability of DNS and web services; however, others have been targeted as well. Web server software can be attacked through a variety of means, some of which apply generally while others are specific to the software being used to provide the service. One example of this type of attack is known as a simple HTTP flood, where an adversary sends a large number of HTTP requests to a web server to overwhelm it and/or an application that runs on top of it. This flood relies on raw volume to accomplish the objective, exhausting any of the various resources...",
+      "url": "https://attack.mitre.org/techniques/T1499/002",
+      "mitigations": [
+        {
+          "id": "M1037",
+          "name": "Filter Network Traffic",
+          "how": "Leverage services provided by Content Delivery Networks (CDN) or providers specializing in DoS mitigations to filter traffic upstream from services. Filter boundary traffic by blocking source addresses sourcing the attack, blocking ports that are being targeted, or blocking protocols being used for...",
+          "url": "https://attack.mitre.org/mitigations/M1037"
+        }
+      ]
+    }
+  }
+}

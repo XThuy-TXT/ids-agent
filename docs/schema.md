@@ -51,3 +51,4 @@ Ví dụ:
 - severity: low / medium / high.
 - attack_type: port_scan, ssh_bruteforce, web_attack, dos, benign (benign = lưu lượng bình thường).
 - attack_technique theo MITRE ATT&CK.
+- Quy tắc gán đáp án theo tiền tố tên luật: SCAN → port_scan, BRUTE_FORCE → ssh_bruteforce, WEB_SERVER → web_attack, DOS → dos. Luật POLICY nhắm vào cổng web (80, 443) → web_attack mức low; POLICY ở cổng khác → benign.
