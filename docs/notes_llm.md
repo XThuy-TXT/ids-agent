@@ -56,3 +56,35 @@ Ghi lại mỗi lần chạy agent: cấu hình, kết quả, nhận xét. Dùng
   yêu cầu chọn 2–3 biện pháp phù hợp nhất. Chạy lại chế độ có tra cứu, ghi kết quả vào "Lần 2".
 - Chốt đáp án sự cố 6 (`benign` hay `web_attack`) với file `labels_fake.json` của TV3.
 - Chạy cả hai chế độ trên `incidents_lab.json` khi TV1 có thêm các đợt brute force, SQLi, DoS.
+
+## Lần 2 – 16/12/2026: sửa prompt của cấu hình "có tra cứu"
+
+**Thay đổi** (chỉ sửa prompt trong `agent/analyze_tool.py`, phần kiểm tra giữ nguyên)
+- Thêm câu phân biệt: T1046 là dò quét dịch vụ trong mạng nội bộ; T1595 là trinh sát từ Internet bên ngoài.
+  IP nguồn là địa chỉ riêng (192.168.x.x, 10.x.x.x) thì chọn T1046.
+- Bước chọn biện pháp: chỉ chọn 2–3 biện pháp phù hợp nhất, không chép hết danh sách.
+- Kết quả: `data/results/agent_lookup_v2.json` (lần 1 giữ nguyên ở `agent_lookup.json` để so).
+
+**Kết quả** (cùng 9 sự cố giả, chấm với `answers.json`)
+
+| Chỉ số | Không tra cứu | Có tra cứu – lần 1 | Có tra cứu – lần 2 |
+|---|---|---|---|
+| Loại tấn công đúng | 9/9 | 9/9 | 8/9 |
+| Mã ATT&CK đúng | 5/8 | 5/8 | **8/8** |
+| Số biện pháp TB / sự cố (tối đa) | 0 | 3,4 (8) | 2,4 (3) |
+| Thời gian TB / sự cố | 0,9 giây | 13,4 giây | 11,7 giây |
+
+**Nhận xét**
+1. Một câu phân biệt trong prompt sửa được cả 3 sự cố quét cổng (1, 2, 7) từ T1595 về T1046. Mã ATT&CK đúng 8/8.
+   Lỗi ở lần 1 là do prompt thiếu hướng dẫn, không phải do công cụ tra cứu.
+2. Không còn sự cố nào chép hết danh sách biện pháp: tối đa 3, các biện pháp chọn ra hợp với dấu hiệu
+   (ví dụ quét cổng chọn M1030 Network Segmentation, M1031 Network Intrusion Prevention, M1042 Disable or Remove Feature).
+3. "Sai" duy nhất là sự cố 6 (ET POLICY Suspicious User-Agent): agent trả `benign`, `answers.json` ghi `web_attack`,
+   còn `labels_fake.json` của TV3 ghi `benign`. Đây là sự cố mơ hồ; nếu nhóm chốt `benign` thì kết quả là 9/9.
+4. Thời gian dao động lớn (1,8 đến 21,9 giây): 3 sự cố đầu nhanh, các sự cố sau chậm.
+   Củng cố giả thuyết chạm giới hạn token/phút của gói miễn phí Groq. Nên thử `--sleep` lớn hơn để kiểm chứng.
+
+**Việc tiếp theo**
+- Chốt đáp án sự cố 6 và dùng chung một file đáp án với TV3.
+- Thử `--sleep 10` để xem thời gian xử lý có đều lại không.
+- Chạy trên `incidents_lab.json` khi TV1 có thêm dữ liệu.

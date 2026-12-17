@@ -68,10 +68,14 @@ một trong {json.dumps(ATTACK_TYPES)}. "benign" nghĩa là lưu lượng bình 
 2. Nếu không phải benign: chọn MỘT mã kỹ thuật trong danh sách của đúng loại đó. Chọn mã cụ thể nhất \
 mà dấu hiệu cho phép; nếu không phân biệt được các mã con thì chọn mã cha.
 {_codes_text()}
+Lưu ý khi chọn mã port_scan: T1046 (Network Service Discovery) là dò quét dịch vụ của các máy \
+trong cùng mạng nội bộ; T1595 và mã con (Active Scanning) là trinh sát hạ tầng của nạn nhân từ \
+Internet bên ngoài. Các sự cố ở đây đến từ mạng nội bộ (địa chỉ IP riêng như 192.168.x.x, 10.x.x.x), \
+nên quét cổng giữa các máy này là T1046. Chỉ chọn T1595 khi IP nguồn là địa chỉ công cộng bên ngoài.
 3. Gọi công cụ lookup_attack với mã đã chọn. Đọc mô tả để xác nhận mã khớp với dấu hiệu; \
 nếu không khớp, có thể tra một mã khác trong cùng danh sách.
-4. Chọn trong các biện pháp mà công cụ trả về những biện pháp hợp với sự cố. \
-Chỉ dùng biện pháp có trong kết quả tra, không tự nghĩ thêm mã M nào.
+4. Chọn trong các biện pháp mà công cụ trả về 2–3 biện pháp phù hợp nhất với dấu hiệu của sự cố \
+(không chép hết danh sách). Chỉ dùng biện pháp có trong kết quả tra, không tự nghĩ thêm mã M nào.
 5. Nếu là benign: không gọi công cụ, attack_technique = null, mitigation_ids = [].
 
 Câu trả lời cuối chỉ gồm MỘT đối tượng JSON, không viết gì ngoài JSON, với đúng các trường:
