@@ -76,4 +76,20 @@ Ngày thực hiện: 10/12/2026 (UTC+7).
 - Múi giờ hiển thị: Asia/Ho_Chi_Minh (UTC+7).
 - Các nhật ký thu thập trước khi đồng bộ có thể bị sai lệch thời gian. Giữ nguyên timestamp gốc để bảo toàn dữ liệu thực nghiệm.
 
-| 18:33:02 | 18:33:10 | hydra -l testuser -P ~/pass_list.txt -t 4 ssh://192.168.56.101 | <IP Kali> | 192.168.56.101 | Brute Force SSH (16 lượt thử, bẻ khóa thành công: 12345) |
+## Kiểm thử SSH Brute Force (Hydra) – Tuần 2
+
+Ngày thực hiện: 17/12/2026 (UTC+7).
+
+| Giờ bắt đầu | Giờ kết thúc | Lệnh | IP nguồn | IP đích | Loại |
+|---|---|---|---|---|---|
+| 18:51:35 | 18:51:36 | hydra -l testuser -P ~/pass_list.txt -t 4 ssh://192.168.56.101 | 192.168.56.102 | 192.168.56.101 | Brute Force SSH |
+
+### Kết quả kiểm thử
+
+- Công cụ: Hydra v9.7, 4 luồng song song (-t 4), thử 16 mật khẩu với một tên đăng nhập (testuser).
+- Mật khẩu đúng được tìm ra: 12345 (bẻ khóa thành công, 1/1 mục tiêu).
+- Suricata ghi nhận 3 cảnh báo trùng thời điểm tấn công:
+  - ET SCAN LibSSH Based Frequent SSH Connections Likely BruteForce Attack (SID 2006546) — khớp đúng hành vi brute force.
+  - ET SCAN Potential SSH Scan (SID 2001219).
+  - ET SCAN Potential SSH Scan OUTBOUND (SID 2003068) — tên luật có chữ OUTBOUND nhưng trường direction vẫn ghi to_server (chiều vào), cần lưu ý khi đối chiếu.
+- Kết luận: Suricata phát hiện thành công đợt SSH Brute Force bằng Hydra trong môi trường kiểm thử.
