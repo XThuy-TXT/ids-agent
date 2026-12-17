@@ -93,3 +93,25 @@ Ngày thực hiện: 17/12/2026 (UTC+7).
   - ET SCAN Potential SSH Scan (SID 2001219).
   - ET SCAN Potential SSH Scan OUTBOUND (SID 2003068) — tên luật có chữ OUTBOUND nhưng trường direction vẫn ghi to_server (chiều vào), cần lưu ý khi đối chiếu.
 - Kết luận: Suricata phát hiện thành công đợt SSH Brute Force bằng Hydra trong môi trường kiểm thử.
+## Kiểm thử DoS (SYN Flood) – Tuần 2
+
+Ngày thực hiện: 17/12/2026 (UTC+7). Công cụ: hping3 (-S --flood -p 80), nhắm cổng 80 (Apache/DVWA) trên 192.168.56.101, nguồn tấn công 192.168.56.102 (Kali).
+
+### Lần 1 – Bộ luật mặc định (ET Open)
+
+- Không có luật nào gắn nhãn "DoS"/"Flood" được bắn ra.
+- Suricata ghi nhận khoảng 170.000 cảnh báo bất thường giao thức (STREAM anomaly) trong vài chục giây, chủ yếu hai loại: "SYN resend different seq" (88.558 lần) và "SYNACK resend with different ack" (81.170 lần).
+- Kết luận: bộ luật mặc định không có luật dựa trên ngưỡng để phát hiện SYN flood một cách tường minh; khối lượng cảnh báo bất thường khổng lồ là tín hiệu gián tiếp duy nhất.
+
+### Lần 2 – Sau khi thêm luật riêng (local.rules)
+
+Luật bổ sung:
+alert tcp any any -> $HOME_NET any (msg:"LOCAL DOS Possible SYN flood"; flow:to_server; flags:S; threshold: type both, track by_dst, count 200, seconds 5; classtype:attempted-dos; sid:9000001; rev:1;)
+
+| Giờ bắt đầu | Giờ kết thúc | Lệnh | IP nguồn | IP đích | Loại |
+|---|---|---|---|---|---|
+| 22:13:02 | 22:13:18 | sudo timeout 15 hping3 -S --flood -p 80 192.168.56.101 | 192.168.56.102 | 192.168.56.101 | DoS – SYN Flood |
+
+- Kết quả: luật "LOCAL DOS Possible SYN flood" (sid 9000001) bắn thành công 4 lần, cách đều nhau khoảng 5 giây (22:13:02, 22:13:07, 22:13:12, 22:13:18) — đúng với cấu hình ngưỡng 200 gói SYN/5 giây (threshold: type both).
+- Kết luận: việc bổ sung luật dựa trên ngưỡng giúp hệ thống đưa ra cảnh báo tường minh, chính xác về thời điểm và tần suất, thay vì chỉ dựa vào số lượng lớn cảnh báo bất thường giao thức chung chung.
+- Cập nhật 17/12/2026: trước khi kiểm thử SSH Brute Force, phát hiện đồng hồ Ubuntu lệch khoảng 11 tiếng (timedatectl báo System clock synchronized: no) dù Chrony đang cài sẵn. Nguyên nhân: lệnh timedatectl set-ntp false dùng để xử lý tạm thời đã vô tình tắt hẳn dịch vụ Chrony (hệ thống này dùng Chrony, không phải systemd-timesyncd, nên timedatectl điều khiển trực tiếp Chrony). Đã khắc phục bằng systemctl enable --now chrony, xác nhận lại qua chronyc tracking (Leap status: Normal). Các mốc giờ từ 18:51 trở đi (SSH Brute Force, DoS) đáng tin cậy.
