@@ -1,0 +1,141 @@
+[
+  {
+    "incident_id": 1,
+    "attack_type": "port_scan",
+    "severity": "high",
+    "attack_technique": "T1595.001",
+    "mitigation_ids": [
+      "M1056"
+    ],
+    "mitigation": "Giảm thiểu bằng cách hạn chế thông tin công khai và giám sát lưu lượng mạng (M1056).",
+    "explanation": "Có 340 cảnh báo “ET SCAN Nmap Scripting Engine” và các cổng 22, 80, 443 được quét liên tục, đây là dấu hiệu của quét IP block (T1595.001).",
+    "model": "openai/gpt-oss-20b+lookup",
+    "processing_ms": 7617
+  },
+  {
+    "incident_id": 2,
+    "attack_type": "port_scan",
+    "severity": "high",
+    "attack_technique": "T1595.002",
+    "mitigation_ids": [
+      "M1056"
+    ],
+    "mitigation": "Giảm thiểu bằng cách hạn chế thông tin công khai của máy chủ (M1056) – giảm bớt dữ liệu có thể thu thập được từ bên ngoài, chẳng hạn như ẩn banner, giới hạn truy cập mạng, và áp dụng các biện pháp bảo vệ mạng để ngăn chặn quét lỗ hổng.",
+    "explanation": "Có 25 cảnh báo trong 30 giây với chữ ký “ET SCAN Potential SSH Scan” và mục tiêu cổng 22, đây là dấu hiệu của một cuộc quét lỗ hổng SSH. MITRE ATT&CK xác định hành vi này là T1595.002 – Vulnerability Scanning.",
+    "model": "openai/gpt-oss-20b+lookup",
+    "processing_ms": 14397
+  },
+  {
+    "incident_id": 3,
+    "attack_type": "dos",
+    "severity": "high",
+    "attack_technique": "T1498.001",
+    "mitigation_ids": [
+      "M1037"
+    ],
+    "mitigation": "1. Áp dụng bộ lọc lưu lượng mạng (M1037) để chặn lưu lượng tấn công trước khi tới hệ thống mục tiêu.",
+    "explanation": "Có 500 cảnh báo liên quan đến NTP DDoS inbound, cho thấy tấn công Flood mạng. Mã T1498.001 (Direct Network Flood) khớp với dấu hiệu.",
+    "model": "openai/gpt-oss-20b+lookup",
+    "processing_ms": 13841
+  },
+  {
+    "incident_id": 4,
+    "attack_type": "web_attack",
+    "severity": "high",
+    "attack_technique": "T1190",
+    "mitigation_ids": [
+      "M1016",
+      "M1030",
+      "M1050"
+    ],
+    "mitigation": "1. M1016: Quét lỗ hổng thường xuyên và vá kịp thời (Vulnerability Scanning). 2. M1030: Phân đoạn mạng, đặt máy chủ web vào DMZ để hạn chế truy cập nội bộ. 3. M1050: Sử dụng Web Application Firewall (Exploit Protection) để chặn lưu lượng SQL Injection.",
+    "explanation": "Có 80 cảnh báo SQL Injection trên port 80, chứng tỏ kẻ tấn công đang khai thác lỗ hổng ứng dụng web. Điều này khớp với kỹ thuật T1190 – Exploit Public‑Facing Application.",
+    "model": "openai/gpt-oss-20b+lookup",
+    "processing_ms": 14391
+  },
+  {
+    "incident_id": 5,
+    "attack_type": "ssh_bruteforce",
+    "severity": "high",
+    "attack_technique": "T1110.001",
+    "mitigation_ids": [
+      "M1027",
+      "M1032",
+      "M1036",
+      "M1051"
+    ],
+    "mitigation": "1. Áp dụng chính sách mật khẩu mạnh (M1027) – đặt độ dài, độ phức tạp và thời hạn hợp lý.\n2. Bật xác thực đa yếu tố (M1032) – giảm rủi ro khi mật khẩu bị đoán.\n3. Thiết lập chính sách khóa tài khoản (M1036) – khóa tài khoản sau một số lần đăng nhập thất bại.\n4. Cập nhật phần mềm (M1051) – đảm bảo SSH và hệ thống bảo mật luôn được vá lỗi và hỗ trợ chính sách mật khẩu mạnh.",
+    "explanation": "Sự cố có 200 cảnh báo “ET BRUTE_FORCE SSH” trên cổng 22, chỉ ra tấn công thử mật khẩu (Password Guessing) đối với SSH.",
+    "model": "openai/gpt-oss-20b+lookup",
+    "processing_ms": 13905
+  },
+  {
+    "incident_id": 6,
+    "attack_type": "web_attack",
+    "severity": "high",
+    "attack_technique": "T1190",
+    "mitigation_ids": [
+      "M1016",
+      "M1026",
+      "M1030",
+      "M1035",
+      "M1037",
+      "M1048",
+      "M1050",
+      "M1051"
+    ],
+    "mitigation": "1. Thực hiện quét lỗ hổng thường xuyên (M1016). 2. Quản lý tài khoản đặc quyền (M1026). 3. Phân đoạn mạng, đặt DMZ (M1030). 4. Giới hạn truy cập tài nguyên qua mạng (M1035). 5. Lọc lưu lượng mạng (M1037). 6. Cách ly ứng dụng (M1048). 7. Bảo vệ khai thác (M1050). 8. Cập nhật phần mềm (M1051).",
+    "explanation": "Có 45 cảnh báo với User-Agent đáng ngờ gửi tới cổng 443, biểu thị khả năng khai thác lỗ hổng ứng dụng web. Điều này khớp với kỹ thuật T1190 – Exploit Public‑Facing Application.",
+    "model": "openai/gpt-oss-20b+lookup",
+    "processing_ms": 14192
+  },
+  {
+    "incident_id": 7,
+    "attack_type": "port_scan",
+    "severity": "high",
+    "attack_technique": "T1595.002",
+    "mitigation_ids": [
+      "M1056"
+    ],
+    "mitigation": "Giảm thiểu bằng cách hạn chế thông tin công khai và bảo vệ dữ liệu nhạy cảm (M1056).",
+    "explanation": "Có 120 cảnh báo liên quan đến inbound scan tới cổng MSSQL 1433, biểu hiện rõ ràng là quét lỗ hổng (Vulnerability Scanning).",
+    "model": "openai/gpt-oss-20b+lookup",
+    "processing_ms": 14125
+  },
+  {
+    "incident_id": 8,
+    "attack_type": "ssh_bruteforce",
+    "severity": "high",
+    "attack_technique": "T1110.001",
+    "mitigation_ids": [
+      "M1027",
+      "M1032",
+      "M1036",
+      "M1051"
+    ],
+    "mitigation": "1. Áp dụng chính sách mật khẩu mạnh (M1027). 2. Bật xác thực đa yếu tố (M1032). 3. Thiết lập chính sách khóa tài khoản sau nhiều lần đăng nhập thất bại (M1036). 4. Cập nhật phần mềm quản lý dịch vụ SSH lên phiên bản mới nhất (M1051).",
+    "explanation": "Sự cố có 55 cảnh báo “ET BRUTE_FORCE SSH” trên cổng 22 trong 2 phút, chứng tỏ kẻ tấn công đang thử đoán mật khẩu SSH. Điều này khớp với kỹ thuật MITRE T1110.001 – Password Guessing.",
+    "model": "openai/gpt-oss-20b+lookup",
+    "processing_ms": 14281
+  },
+  {
+    "incident_id": 9,
+    "attack_type": "web_attack",
+    "severity": "high",
+    "attack_technique": "T1190",
+    "mitigation_ids": [
+      "M1016",
+      "M1026",
+      "M1030",
+      "M1035",
+      "M1037",
+      "M1048",
+      "M1050",
+      "M1051"
+    ],
+    "mitigation": "1. Thực hiện quét lỗ hổng thường xuyên (M1016). 2. Quản lý tài khoản đặc quyền (M1026). 3. Phân đoạn mạng, đặt máy chủ web vào DMZ (M1030). 4. Giới hạn truy cập mạng tới tài nguyên (M1035). 5. Lọc lưu lượng mạng (M1037). 6. Cách ly ứng dụng (M1048). 7. Sử dụng WAF để bảo vệ (M1050). 8. Cập nhật phần mềm thường xuyên (M1051).",
+    "explanation": "Cảnh báo “ET WEB_SERVER SQL Injection Attempt” cho thấy kẻ tấn công đang cố gắng khai thác lỗ hổng SQL Injection trên máy chủ web, thuộc kỹ thuật T1190 – Exploit Public‑Facing Application.",
+    "model": "openai/gpt-oss-20b+lookup",
+    "processing_ms": 14198
+  }
+]
