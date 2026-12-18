@@ -241,6 +241,22 @@ Ngày thực hiện: 19/12/2026 (UTC+7). Mục tiêu: so sánh khả năng phát
 
 **Nhận xét**: Rule ngưỡng tự viết (threshold 200 gói/5 giây) tái kích hoạt gần như tỉ lệ thuận với thời lượng tấn công (~10s → 3 lần, ~90s → 17 lần, tương ứng ~1 lần/5 giây đúng thiết kế ngưỡng). Cảnh báo bất thường giao thức (STREAM anomaly) vẫn chiếm áp đảo ở cả 2 lượt, giống Kiểm thử 5. Vì các lần rule tái kích hoạt trong cùng 1 đợt DoS liên tục cách nhau gần như liên tục (gap ≈ 0), nguy cơ `group_incidents.py` tách nhầm 1 đợt DoS dài thành nhiều sự cố là thấp — sẽ kiểm chứng cụ thể ở bước Ngày 5.
 
+## Kiểm thử 11: SQL Injection nâng cao (Error-based, Time-based Blind) – Tuần 3
+
+**Mục tiêu**: Bổ sung các kỹ thuật SQL Injection khác ngoài boolean/UNION (Tuần 2), kiểm tra khả năng phát hiện của Suricata với các kỹ thuật này.
+
+**Môi trường**: DVWA (Security: Low), mục SQL Injection, Kali (192.168.56.102) → Ubuntu (192.168.56.101). Thực hiện qua `curl` (kèm cookie PHPSESSID+security) để đo chính xác thời gian phản hồi và nội dung trả về.
+
+| Kỹ thuật | Payload | Thời gian | Kết quả |
+|---|---|---|---|
+| Baseline | `id=1` | 02:35:34 | Phản hồi bình thường, 1.52s |
+| Time-based blind | `1' AND SLEEP(5)-- -` | 02:35:37 | Phản hồi mất 5.56s (chênh ~4s so với baseline) → xác nhận khai thác thành công dù không có dữ liệu trả về trực tiếp |
+| Error-based | `1' AND extractvalue(1,concat(0x7e,version()))-- -` | 02:37:39, 02:38:14 | HTTP 500, body rỗng (PHP `display_errors` tắt nên không trả lỗi cho client); log Apache (`/var/log/apache2/error.log`) ghi nhận lỗi XPATH kèm dữ liệu rò rỉ: `~11.8.6-MariaDB-5ubuntu0.1 fr...` — xác nhận khai thác THÀNH CÔNG về bản chất, chỉ bị chặn kênh hiển thị cho client |
+
+**Kết quả phát hiện của Suricata** (khung giờ 02:35–02:38): chỉ có 5 lần `ET HUNTING curl User-Agent to Dotted Quad` (cảnh báo chung do dùng `curl` truy cập thẳng bằng IP, không liên quan nội dung SQLi) — **không có signature SQL Injection chuyên biệt nào được kích hoạt** cho cả time-based lẫn error-based.
+
+**Nhận xét**: Khác với UNION-based ở Kiểm thử 6 (khớp đúng SID 2010963 nhờ chuỗi "SELECT USER" trong URI), các kỹ thuật error-based (`extractvalue`, `concat`, `version()`) và time-based (`SLEEP`) hoàn toàn né được bộ luật hiện tại — ruleset chỉ nhận diện SQLi qua một vài từ khóa/cấu trúc cụ thể, không tổng quát hoá cho các hàm SQL khác. Đây là lỗ hổng phát hiện (detection gap) đáng đưa vào báo cáo mục 1.2, cùng nhóm với phát hiện ở Kiểm thử 8 và 10.
+
 ## Tổng hợp kết quả
 
 | # | Loại tấn công | Công cụ | Suricata phát hiện? | Luật/SID chính | MITRE ATT&CK (tham khảo) |
