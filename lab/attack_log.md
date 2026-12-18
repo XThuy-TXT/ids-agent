@@ -162,6 +162,64 @@ Ngày thực hiện: 17/12/2026 (UTC+7). Duyệt các trang DVWA (trang chủ, I
 
 Không phát sinh cảnh báo giả (false positive) khi duyệt DVWA như người dùng bình thường, trên cùng nền tảng dùng để kiểm thử tấn công — kết quả đáng tin cậy hơn Kiểm thử 3 để làm mẫu baseline benign.
 
+## Kiểm thử 8: Quét cổng đa dạng (Nmap) – Tuần 3
+
+Ngày thực hiện: 19/12/2026 (UTC+7). Mục tiêu: so sánh khả năng phát hiện của Suricata với các kỹ thuật và tốc độ quét khác nhau, từ Kali (192.168.56.102) vào Ubuntu (192.168.56.101).
+
+| # | Giờ bắt đầu | Giờ kết thúc | Lệnh | Phát hiện |
+|---|---|---|---|---|
+| 1 | 01:11:05 | 01:11:36 | `sudo nmap -sS -T4 -p 1-1000 192.168.56.101` | Có (gián tiếp, qua luật DoS) |
+| 2 | 01:11:58 | 01:12:13 | `sudo nmap -sT -T4 -p 1-1000 192.168.56.101` | Có (gián tiếp, qua luật DoS) |
+| 3 | 01:12:22 | 01:12:40 | `sudo nmap -sV -T4 -p 1-1000 192.168.56.101` | Có (luật DoS + ET SCAN Nmap User-Agent) |
+| 4 | 01:12:46 | 01:13:39 | `sudo nmap -sV -T4 -p 22,80,443,3306 192.168.56.101` | Có (ET SCAN: SSH Scan, mySQL, Nmap User-Agent) |
+| 5 | 01:13:39 | ~01:13:42 | `sudo nmap -sS -T2 -p 22,80,443 192.168.56.101` | Không |
+| 6 | 01:17:39 | 01:19:00 | `sudo nmap -sU --top-ports 20 192.168.56.101` | Không |
+| 7 | 01:20:04 | 01:21:45 | `sudo nmap -sS -p- 192.168.56.101` (quét toàn bộ 65535 cổng) | Không |
+
+### Kết quả kiểm thử
+
+- Các lượt 1–3 (tốc độ `-T4` trên 1000 cổng) kích hoạt luật tự viết "LOCAL DOS Possible SYN flood" (sid 9000001) lúc 01:11:29, 01:12:07, 01:12:28 — **không phải vì có tấn công DoS thật**, mà vì luật này chỉ đếm số gói SYN tới cùng 1 IP đích trong 5 giây (`track by_dst`), không phân biệt được việc gửi SYN tới *nhiều cổng khác nhau* (quét cổng) với gửi SYN dồn dập vào *một cổng duy nhất* (ngập lụt DoS thật).
+- Lượt 3 và 4 (dùng `-sV`) còn bị phát hiện thêm bởi luật "ET SCAN Nmap Scripting Engine User-Agent Detected" / "ET SCAN Possible Nmap User-Agent Observed" — do script dò phiên bản của Nmap gửi kèm User-Agent đặc trưng khi thăm dò cổng 80.
+- Lượt 4 còn bị phát hiện bởi "ET SCAN Suspicious inbound to mySQL port 3306" và "ET SCAN Potential SSH Scan" — các luật này gắn cứng vào từng cổng dịch vụ cụ thể (22, 3306...), không phải cơ chế quét cổng tổng quát.
+- Lượt 5 (tốc độ `-T2`, chậm), lượt 6 (UDP) và lượt 7 (quét toàn bộ 65535 cổng, tốc độ mặc định) — **không bị phát hiện bởi bất kỳ luật nào**.
+
+### Kết luận
+
+- Bộ luật ET Open không có cơ chế phát hiện quét cổng theo tần suất (rate-based) tổng quát; các luật "SCAN" chỉ phản ứng với dấu hiệu cụ thể (User-Agent của Nmap, hoặc cổng dịch vụ nhạy cảm được liệt kê sẵn).
+- Luật DoS tự viết (ngưỡng 200 gói SYN/5 giây, chỉ theo IP đích) vô tình kiêm luôn việc phát hiện quét cổng tốc độ cao — nhầm lẫn giữa hai loại tấn công `port_scan` và `dos` do luật thiếu điều kiện phân biệt theo *số cổng đích khác nhau* trong cùng cửa sổ thời gian.
+- Quét chậm (`-T2`) và quét toàn bộ cổng với tốc độ mặc định đều né được cả 2 cơ chế phát hiện hiện có — minh chứng cho hạn chế của IDS dựa theo ngưỡng/chữ ký trước kẻ tấn công kiên nhẫn.
+- Ghi chú cho việc "thử ngưỡng" (Ngày 5): cần cân nhắc bổ sung điều kiện đếm số cổng đích khác nhau vào luật DoS để tách rõ 2 loại tấn công này.
+
+## Kiểm thử 9: Brute Force SSH (Hydra) – đa dạng tham số – Tuần 3
+
+**Mục tiêu**: Kiểm tra khả năng phát hiện của Suricata khi brute force SSH được thực hiện với các tham số khác nhau (số luồng, số tài khoản, kích thước wordlist).
+
+**Môi trường**: Kali (192.168.56.102) → Ubuntu (192.168.56.101), cổng 22, tài khoản hợp lệ `testuser` / mật khẩu `12345`.
+
+**Công cụ**: Hydra v9.7
+
+| # | Tham số | Lệnh | Thời gian | Kết quả Hydra |
+|---|---------|------|-----------|----------------|
+| 1 | 1 luồng, wordlist nhỏ (16 mật khẩu) | `hydra -l testuser -P pass_list.txt -t 1 ssh://192.168.56.101` | 01:40:12–01:40:36 | Tìm đúng `12345` |
+| 2 | 16 luồng, wordlist nhỏ | `hydra -l testuser -P pass_list.txt -t 16 ssh://192.168.56.101` | 01:41:42–01:41:50 | Tìm đúng `12345`; 2/16 kết nối bị server reset |
+| 3 | Tài khoản không tồn tại (`admin`), 4 luồng | `hydra -l admin -P pass_list.txt -t 4 ssh://192.168.56.101` | 01:47:43–01:47:56 | 0 mật khẩu đúng (đúng kỳ vọng) |
+| 4 | Nhiều tài khoản (`testuser/admin/root/guest`), 4 luồng | `hydra -L user_list.txt -P pass_list.txt -t 4 ssh://192.168.56.101` | 01:59:24–01:59:59 | Tìm đúng `testuser/12345`; không chạy hết các tài khoản còn lại do bị server chặn giữa chừng (xem Nhận xét) |
+| 5 | Wordlist lớn hơn (40 mật khẩu), 4 luồng | `hydra -l testuser -P pass_list_big.txt -t 4 ssh://192.168.56.101` | 01:49:07–01:49:38 | Tìm đúng `12345` |
+
+**Phát hiện ngoài Suricata**: Lượt 2 (16 luồng) kích hoạt cơ chế chống brute-force tích hợp trong OpenSSH (`PerSourcePenalties`), xác nhận qua `auth.log`: *"srclimit_penalise: 192.168.56.102/32: activating ipv4 penalty of 20 seconds"*. Các lượt chạy ngay sau đó bị reset kết nối ngay lập tức và phải chạy lại sau khi đợi. Lượt 4 (nhiều tài khoản song song) tái hiện hiện tượng này nhiều lần ngay cả khi đã giãn cách — cho thấy thử nhiều username cùng lúc dễ kích hoạt lại cơ chế phạt hơn so với 1 username.
+
+**Kết quả phát hiện của Suricata** (khung giờ 01:39–02:01, tổng 78 alert từ 192.168.56.102):
+
+| Signature | Số lượng |
+|---|---|
+| SURICATA SSH invalid banner | 42 |
+| ET SCAN Potential SSH Scan OUTBOUND | 18 |
+| SURICATA Applayer Detect protocol only one direction | 8 |
+| ET SCAN LibSSH Based Frequent SSH Connections Likely BruteForce Attack | 7 |
+| ET SCAN Potential SSH Scan | 3 |
+
+**Nhận xét**: Trái với Nmap (nhiều kiểu scan né được phát hiện), Hydra bị Suricata phát hiện tốt — có hẳn rule chuyên biệt cho brute force SSH (`ET SCAN LibSSH Based Frequent SSH Connections Likely BruteForce Attack`). Rule "Potential SSH Scan" có xu hướng fire nhiều hơn ở lượt nhiều tài khoản, vì hành vi dò nhiều username trông giống scan dịch vụ. Ngoài tầng Suricata, máy nạn nhân còn có lớp phòng thủ host-level độc lập (`PerSourcePenalties` của OpenSSH) tự chặn kết nối khi brute force dồn dập — đáng đưa vào báo cáo mục 1.2 như minh họa phòng thủ nhiều lớp, không chỉ riêng IDS mạng.
+
 ## Tổng hợp kết quả
 
 | # | Loại tấn công | Công cụ | Suricata phát hiện? | Luật/SID chính | MITRE ATT&CK (tham khảo) |
