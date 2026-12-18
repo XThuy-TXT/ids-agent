@@ -220,6 +220,27 @@ Ngày thực hiện: 19/12/2026 (UTC+7). Mục tiêu: so sánh khả năng phát
 
 **Nhận xét**: Trái với Nmap (nhiều kiểu scan né được phát hiện), Hydra bị Suricata phát hiện tốt — có hẳn rule chuyên biệt cho brute force SSH (`ET SCAN LibSSH Based Frequent SSH Connections Likely BruteForce Attack`). Rule "Potential SSH Scan" có xu hướng fire nhiều hơn ở lượt nhiều tài khoản, vì hành vi dò nhiều username trông giống scan dịch vụ. Ngoài tầng Suricata, máy nạn nhân còn có lớp phòng thủ host-level độc lập (`PerSourcePenalties` của OpenSSH) tự chặn kết nối khi brute force dồn dập — đáng đưa vào báo cáo mục 1.2 như minh họa phòng thủ nhiều lớp, không chỉ riêng IDS mạng.
 
+## Kiểm thử 10: DoS (SYN Flood) – thời lượng khác nhau – Tuần 3
+
+**Mục tiêu**: So sánh số lần rule ngưỡng tự viết (SID 9000001) tái kích hoạt theo thời lượng tấn công khác nhau, phục vụ việc chỉnh gap threshold ở `group_incidents.py` (nhiệm vụ Ngày 5).
+
+**Môi trường/Công cụ**: giống Kiểm thử 5 — `hping3 -S --flood -p 80`, Kali (192.168.56.102) → Ubuntu (192.168.56.101), bọc thêm `timeout <giây>` để kiểm soát thời lượng chính xác.
+
+| # | Thời lượng | Lệnh | Thời gian | Số gói gửi |
+|---|---|---|---|---|
+| 1 | Ngắn (~10s) | `sudo timeout 10 hping3 -S --flood -p 80 192.168.56.101` | 02:12:52–02:13:05 | 202.335 gói |
+| 2 | Dài (~90s) | `sudo timeout 90 hping3 -S --flood -p 80 192.168.56.101` | 02:16:09–02:17:40 | 681.537 gói |
+
+**Kết quả phát hiện Suricata**:
+
+| Signature | Lượt ngắn (~10s) | Lượt dài (~90s) |
+|---|---|---|
+| SURICATA STREAM 3way handshake SYN resend different seq on SYN recv | 4.448 | 168.947 |
+| SURICATA STREAM ESTABLISHED SYN resend with different seq | 8 | 244 |
+| LOCAL DOS Possible SYN flood (SID 9000001) | 3 | 17 |
+
+**Nhận xét**: Rule ngưỡng tự viết (threshold 200 gói/5 giây) tái kích hoạt gần như tỉ lệ thuận với thời lượng tấn công (~10s → 3 lần, ~90s → 17 lần, tương ứng ~1 lần/5 giây đúng thiết kế ngưỡng). Cảnh báo bất thường giao thức (STREAM anomaly) vẫn chiếm áp đảo ở cả 2 lượt, giống Kiểm thử 5. Vì các lần rule tái kích hoạt trong cùng 1 đợt DoS liên tục cách nhau gần như liên tục (gap ≈ 0), nguy cơ `group_incidents.py` tách nhầm 1 đợt DoS dài thành nhiều sự cố là thấp — sẽ kiểm chứng cụ thể ở bước Ngày 5.
+
 ## Tổng hợp kết quả
 
 | # | Loại tấn công | Công cụ | Suricata phát hiện? | Luật/SID chính | MITRE ATT&CK (tham khảo) |
