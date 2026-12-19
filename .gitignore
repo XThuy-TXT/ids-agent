@@ -35,3 +35,6 @@ pyvenv.cfg
 # OS
 .DS_Store
 Thumbs.db
+
+# SQLite (file tam)
+*.db-journal

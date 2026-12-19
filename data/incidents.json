@@ -1,0 +1,229 @@
+[
+  {
+    "incident_id": 1,
+    "src_ip": "192.168.56.10",
+    "dst_ip": "192.168.56.20",
+    "start": "2026-11-20T09:01:00",
+    "end": "2026-11-20T09:03:03",
+    "alert_count": 42,
+    "signatures": [
+      "ET SCAN Suspicious inbound to common port (synthetic)",
+      "ET SCAN Possible Nmap User-Agent Observed"
+    ],
+    "dest_ports": [
+      21,
+      22,
+      23,
+      25,
+      53,
+      80,
+      110,
+      139,
+      443,
+      445,
+      3306,
+      3389,
+      5432,
+      8080
+    ],
+    "context": {
+      "signature_counts": {
+        "ET SCAN Suspicious inbound to common port (synthetic)": 36,
+        "ET SCAN Possible Nmap User-Agent Observed": 6
+      },
+      "signature_ids": [
+        9000001,
+        9000002
+      ],
+      "categories": [
+        "Attempted Information Leak"
+      ],
+      "max_severity": 2,
+      "protocols": [
+        "TCP"
+      ],
+      "app_protos": [],
+      "actions": {
+        "allowed": 42
+      },
+      "distinct_src_ports": 42,
+      "duration_seconds": 123,
+      "http_urls": [],
+      "http_user_agents": [],
+      "http_hostnames": []
+    }
+  },
+  {
+    "incident_id": 2,
+    "src_ip": "192.168.56.31",
+    "dst_ip": "192.168.56.20",
+    "start": "2026-11-20T10:10:00",
+    "end": "2026-11-20T10:13:56",
+    "alert_count": 60,
+    "signatures": [
+      "SURICATA-LOCAL SSH brute force attempt (synthetic)",
+      "ET SCAN Potential SSH Scan OUTBOUND (synthetic)"
+    ],
+    "dest_ports": [
+      22
+    ],
+    "context": {
+      "signature_counts": {
+        "SURICATA-LOCAL SSH brute force attempt (synthetic)": 54,
+        "ET SCAN Potential SSH Scan OUTBOUND (synthetic)": 6
+      },
+      "signature_ids": [
+        9000010,
+        9000011
+      ],
+      "categories": [
+        "Attempted Administrator Privilege Gain"
+      ],
+      "max_severity": 1,
+      "protocols": [
+        "TCP"
+      ],
+      "app_protos": [
+        "ssh"
+      ],
+      "actions": {
+        "allowed": 60
+      },
+      "distinct_src_ports": 60,
+      "duration_seconds": 236,
+      "http_urls": [],
+      "http_user_agents": [],
+      "http_hostnames": []
+    }
+  },
+  {
+    "incident_id": 3,
+    "src_ip": "192.168.56.30",
+    "dst_ip": "192.168.56.20",
+    "start": "2026-11-20T10:30:00",
+    "end": "2026-11-20T10:31:24",
+    "alert_count": 15,
+    "signatures": [
+      "ET WEB_SERVER SQL Injection Attempt (synthetic)",
+      "ET WEB_SERVER Possible SQL Injection Attempt UNION SELECT (synthetic)"
+    ],
+    "dest_ports": [
+      80
+    ],
+    "context": {
+      "signature_counts": {
+        "ET WEB_SERVER SQL Injection Attempt (synthetic)": 10,
+        "ET WEB_SERVER Possible SQL Injection Attempt UNION SELECT (synthetic)": 5
+      },
+      "signature_ids": [
+        9000020,
+        9000021,
+        9000022
+      ],
+      "categories": [
+        "Web Application Attack"
+      ],
+      "max_severity": 1,
+      "protocols": [
+        "TCP"
+      ],
+      "app_protos": [
+        "http"
+      ],
+      "actions": {
+        "allowed": 15
+      },
+      "distinct_src_ports": 15,
+      "duration_seconds": 84,
+      "http_urls": [
+        "/dvwa/vulnerabilities/sqli/?id=1%27%20OR%20%271%27=%271&Submit=Submit",
+        "/dvwa/vulnerabilities/sqli/?id=1%20UNION%20SELECT%20user,password%20FROM%20users--",
+        "/dvwa/vulnerabilities/sqli/?id=1%27%20AND%20SLEEP(5)--"
+      ],
+      "http_user_agents": [
+        "sqlmap/1.8#stable (https://sqlmap.org)"
+      ],
+      "http_hostnames": [
+        "192.168.56.20"
+      ]
+    }
+  },
+  {
+    "incident_id": 4,
+    "src_ip": "192.168.56.10",
+    "dst_ip": "192.168.56.20",
+    "start": "2026-11-20T11:05:00",
+    "end": "2026-11-20T11:05:08",
+    "alert_count": 5,
+    "signatures": [
+      "ET SCAN Suspicious inbound to common port (synthetic)"
+    ],
+    "dest_ports": [
+      22,
+      80,
+      443,
+      8080,
+      8443
+    ],
+    "context": {
+      "signature_counts": {
+        "ET SCAN Suspicious inbound to common port (synthetic)": 5
+      },
+      "signature_ids": [
+        9000001
+      ],
+      "categories": [
+        "Attempted Information Leak"
+      ],
+      "max_severity": 2,
+      "protocols": [
+        "TCP"
+      ],
+      "app_protos": [],
+      "actions": {
+        "allowed": 5
+      },
+      "distinct_src_ports": 5,
+      "duration_seconds": 8,
+      "http_urls": [],
+      "http_user_agents": [],
+      "http_hostnames": []
+    }
+  },
+  {
+    "incident_id": 5,
+    "src_ip": "192.168.56.50",
+    "dst_ip": "192.168.56.20",
+    "start": "2026-11-20T11:30:00",
+    "end": "2026-11-20T11:30:03",
+    "alert_count": 4,
+    "signatures": [
+      "ET SCAN ICMP PING (synthetic)"
+    ],
+    "dest_ports": [],
+    "context": {
+      "signature_counts": {
+        "ET SCAN ICMP PING (synthetic)": 4
+      },
+      "signature_ids": [
+        9000030
+      ],
+      "categories": [
+        "Misc activity"
+      ],
+      "max_severity": 3,
+      "protocols": [
+        "ICMP"
+      ],
+      "app_protos": [],
+      "actions": {
+        "allowed": 4
+      },
+      "distinct_src_ports": 0,
+      "duration_seconds": 3,
+      "http_urls": [],
+      "http_user_agents": [],
+      "http_hostnames": []
+    }
+  }
+]
