@@ -34,18 +34,14 @@ Chỉ cần `--reset` khi `schema.sql` thay đổi; các lần nạp sau chạy 
 
 ## Pipeline: từ eve.json đến sự cố
 ```powershell
-# gom alert Suricata thành sự cố (dùng file mẫu tổng hợp, hoặc eve.json thật từ lab)
-python pipeline\build_incidents.py data\sample\eve_sample.jsonl -o data\incidents.json
-python pipeline\build_incidents.py C:\duong\dan\eve.json --window 120 --min-alerts 3
+# 1. lọc cảnh báo từ eve.json ra CSV
+python pipeline\parse_eve.py data\sample\eve_sample.json -o data\alerts.csv
+# 2. gom cảnh báo thành sự cố
+python pipeline\group_incidents.py data\alerts.csv -o data\sample\incidents_lab.json --gap 5
 
-python app\load_incidents.py data\incidents.json   # nạp vào CSDL
-
-python -m unittest discover pipeline               # chạy kiểm thử
+python app\load_incidents.py data\sample\incidents_lab.json   # nạp vào CSDL
 ```
-- `--window`: số giây tối đa giữa hai alert liên tiếp trong cùng sự cố (mặc định 300).
-- `--min-alerts`: bỏ các sự cố quá nhỏ (giảm nhiễu).
-- `--start-id`: incident_id bắt đầu, tránh trùng với sự cố đã có.
-- `data/sample/eve_sample.jsonl` là dữ liệu **tổng hợp** (SID dải 9000000+) để thử; cần thay bằng log thật từ lab.
+- `--gap`: số phút tối đa giữa hai cảnh báo liên tiếp trong cùng sự cố (mặc định 5). Ghi chú chọn ngưỡng: `docs/notes_pipeline.md`.
 
 ## Đánh giá: baseline và evaluate
 ```powershell
