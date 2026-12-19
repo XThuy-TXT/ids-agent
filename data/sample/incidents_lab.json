@@ -1,0 +1,459 @@
+[
+  {
+    "src_ip": "fe80:0000:0000:0000:19d4:e468:7c84:958d",
+    "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0016",
+    "start": "2026-11-14T18:23:54.245615",
+    "end": "2026-11-14T18:23:54.245615",
+    "alert_count": 1,
+    "signatures": [
+      "LOCAL TEST ICMP"
+    ],
+    "dest_ports": [],
+    "incident_id": 1
+  },
+  {
+    "src_ip": "fe80:0000:0000:0000:0a00:27ff:fea5:df2b",
+    "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0002",
+    "start": "2026-11-14T18:24:00.404233",
+    "end": "2026-11-14T18:31:30.968818",
+    "alert_count": 4,
+    "signatures": [
+      "LOCAL TEST ICMP"
+    ],
+    "dest_ports": [],
+    "incident_id": 2
+  },
+  {
+    "src_ip": "fe80:0000:0000:0000:19d4:e468:7c84:958d",
+    "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0016",
+    "start": "2026-11-14T18:38:54.675279",
+    "end": "2026-11-14T18:38:54.675279",
+    "alert_count": 1,
+    "signatures": [
+      "LOCAL TEST ICMP"
+    ],
+    "dest_ports": [],
+    "incident_id": 3
+  },
+  {
+    "src_ip": "fe80:0000:0000:0000:0a00:27ff:fea5:df2b",
+    "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0002",
+    "start": "2026-11-14T18:40:27.029288",
+    "end": "2026-11-14T18:40:27.029288",
+    "alert_count": 1,
+    "signatures": [
+      "LOCAL TEST ICMP"
+    ],
+    "dest_ports": [],
+    "incident_id": 4
+  },
+  {
+    "src_ip": "fe80:0000:0000:0000:19d4:e468:7c84:958d",
+    "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0016",
+    "start": "2026-11-14T18:47:44.102793",
+    "end": "2026-11-14T18:47:44.102793",
+    "alert_count": 1,
+    "signatures": [
+      "LOCAL TEST ICMP"
+    ],
+    "dest_ports": [],
+    "incident_id": 5
+  },
+  {
+    "src_ip": "fe80:0000:0000:0000:19d4:e468:7c84:958d",
+    "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0016",
+    "start": "2026-11-14T18:53:54.314957",
+    "end": "2026-11-14T18:53:54.314957",
+    "alert_count": 1,
+    "signatures": [
+      "LOCAL TEST ICMP"
+    ],
+    "dest_ports": [],
+    "incident_id": 6
+  },
+  {
+    "src_ip": "192.168.56.102",
+    "dst_ip": "192.168.56.101",
+    "start": "2026-12-03T17:19:14.479905",
+    "end": "2026-12-03T17:19:24.902363",
+    "alert_count": 10,
+    "signatures": [
+      "SURICATA ICMPv4 unknown code",
+      "SURICATA TCP wscale over maximum"
+    ],
+    "dest_ports": [
+      1
+    ],
+    "incident_id": 7
+  },
+  {
+    "src_ip": "192.168.56.101",
+    "dst_ip": "192.168.56.102",
+    "start": "2026-12-03T17:19:14.480070",
+    "end": "2026-12-03T17:19:24.674776",
+    "alert_count": 5,
+    "signatures": [
+      "SURICATA ICMPv4 unknown code"
+    ],
+    "dest_ports": [],
+    "incident_id": 8
+  },
+  {
+    "src_ip": "192.168.56.102",
+    "dst_ip": "192.168.56.101",
+    "start": "2026-12-03T17:36:13.327332",
+    "end": "2026-12-03T17:38:03.236730",
+    "alert_count": 33,
+    "signatures": [
+      "ET SCAN NMAP OS Detection Probe",
+      "ET SCAN Potential SSH Scan",
+      "ET SCAN Potential SSH Scan OUTBOUND",
+      "ET SCAN Potential VNC Scan 5800-5820",
+      "ET SCAN Suspicious inbound to MSSQL port 1433",
+      "ET SCAN Suspicious inbound to Oracle SQL port 1521",
+      "ET SCAN Suspicious inbound to PostgreSQL port 5432",
+      "ET SCAN Suspicious inbound to mySQL port 3306",
+      "GPL ICMP PING *NIX",
+      "SURICATA ICMPv4 unknown code",
+      "SURICATA TCP wscale over maximum"
+    ],
+    "dest_ports": [
+      1,
+      22,
+      1433,
+      1521,
+      3306,
+      5432,
+      5815,
+      41527
+    ],
+    "incident_id": 9
+  },
+  {
+    "src_ip": "192.168.56.101",
+    "dst_ip": "192.168.56.102",
+    "start": "2026-12-03T17:37:52.101144",
+    "end": "2026-12-03T17:38:02.134152",
+    "alert_count": 5,
+    "signatures": [
+      "SURICATA ICMPv4 unknown code"
+    ],
+    "dest_ports": [],
+    "incident_id": 10
+  },
+  {
+    "src_ip": "192.168.56.102",
+    "dst_ip": "192.168.56.101",
+    "start": "2026-12-10T08:46:57.988294",
+    "end": "2026-12-10T08:47:00.003484",
+    "alert_count": 3,
+    "signatures": [
+      "GPL ICMP PING *NIX"
+    ],
+    "dest_ports": [],
+    "incident_id": 11
+  },
+  {
+    "src_ip": "192.168.56.102",
+    "dst_ip": "192.168.56.101",
+    "start": "2026-12-10T11:44:39.900753",
+    "end": "2026-12-10T11:44:39.900753",
+    "alert_count": 1,
+    "signatures": [
+      "ET HUNTING curl User-Agent to Dotted Quad"
+    ],
+    "dest_ports": [
+      8080
+    ],
+    "incident_id": 12
+  },
+  {
+    "src_ip": "192.168.56.101",
+    "dst_ip": "192.168.56.102",
+    "start": "2026-12-10T11:51:58.160648",
+    "end": "2026-12-10T11:51:58.160648",
+    "alert_count": 1,
+    "signatures": [
+      "ET INFO Unconfigured nginx Access"
+    ],
+    "dest_ports": [
+      50994
+    ],
+    "incident_id": 13
+  },
+  {
+    "src_ip": "192.168.56.102",
+    "dst_ip": "192.168.56.101",
+    "start": "2026-12-10T11:52:25.412657",
+    "end": "2026-12-10T11:52:25.412657",
+    "alert_count": 1,
+    "signatures": [
+      "ET HUNTING curl User-Agent to Dotted Quad"
+    ],
+    "dest_ports": [
+      8080
+    ],
+    "incident_id": 14
+  },
+  {
+    "src_ip": "192.168.56.102",
+    "dst_ip": "192.168.56.101",
+    "start": "2026-12-10T16:14:09.351602",
+    "end": "2026-12-10T16:14:09.351602",
+    "alert_count": 1,
+    "signatures": [
+      "ET HUNTING curl User-Agent to Dotted Quad"
+    ],
+    "dest_ports": [
+      8080
+    ],
+    "incident_id": 15
+  },
+  {
+    "src_ip": "192.168.56.102",
+    "dst_ip": "192.168.56.101",
+    "start": "2026-12-17T07:06:24.930544",
+    "end": "2026-12-17T07:06:24.930544",
+    "alert_count": 1,
+    "signatures": [
+      "SURICATA HTTP compression bomb"
+    ],
+    "dest_ports": [
+      80
+    ],
+    "incident_id": 16
+  },
+  {
+    "src_ip": "192.168.56.101",
+    "dst_ip": "192.168.56.102",
+    "start": "2026-12-17T07:06:25.040263",
+    "end": "2026-12-17T07:07:51.240725",
+    "alert_count": 3,
+    "signatures": [
+      "SURICATA HTTP Response excessive header repetition",
+      "SURICATA HTTP compression bomb"
+    ],
+    "dest_ports": [
+      45530,
+      55714
+    ],
+    "incident_id": 17
+  },
+  {
+    "src_ip": "192.168.56.102",
+    "dst_ip": "192.168.56.101",
+    "start": "2026-12-17T07:24:56.634900",
+    "end": "2026-12-17T07:24:56.807465",
+    "alert_count": 3,
+    "signatures": [
+      "ET SCAN LibSSH Based Frequent SSH Connections Likely BruteForce Attack",
+      "ET SCAN Potential SSH Scan",
+      "ET SCAN Potential SSH Scan OUTBOUND"
+    ],
+    "dest_ports": [
+      22
+    ],
+    "incident_id": 18
+  },
+  {
+    "src_ip": "192.168.56.102",
+    "dst_ip": "192.168.56.101",
+    "start": "2026-12-17T18:51:35.642527",
+    "end": "2026-12-17T18:51:35.704835",
+    "alert_count": 3,
+    "signatures": [
+      "ET SCAN LibSSH Based Frequent SSH Connections Likely BruteForce Attack",
+      "ET SCAN Potential SSH Scan",
+      "ET SCAN Potential SSH Scan OUTBOUND"
+    ],
+    "dest_ports": [
+      22
+    ],
+    "incident_id": 19
+  },
+  {
+    "src_ip": "192.168.56.102",
+    "dst_ip": "192.168.56.101",
+    "start": "2026-12-17T22:13:02.436397",
+    "end": "2026-12-17T22:13:18.315976",
+    "alert_count": 4,
+    "signatures": [
+      "LOCAL DOS Possible SYN flood"
+    ],
+    "dest_ports": [
+      80
+    ],
+    "incident_id": 20
+  },
+  {
+    "src_ip": "192.168.56.101",
+    "dst_ip": "192.168.56.102",
+    "start": "2026-12-17T22:30:06.571935",
+    "end": "2026-12-17T22:30:06.571935",
+    "alert_count": 1,
+    "signatures": [
+      "SURICATA HTTP Response excessive header repetition"
+    ],
+    "dest_ports": [
+      41448
+    ],
+    "incident_id": 21
+  },
+  {
+    "src_ip": "192.168.56.102",
+    "dst_ip": "192.168.56.101",
+    "start": "2026-12-17T22:31:25.649491",
+    "end": "2026-12-17T22:31:25.649491",
+    "alert_count": 1,
+    "signatures": [
+      "ET WEB_SERVER SELECT USER SQL Injection Attempt in URI"
+    ],
+    "dest_ports": [
+      80
+    ],
+    "incident_id": 22
+  },
+  {
+    "src_ip": "192.168.56.101",
+    "dst_ip": "192.168.56.102",
+    "start": "2026-12-17T22:35:11.911913",
+    "end": "2026-12-17T22:35:12.095981",
+    "alert_count": 2,
+    "signatures": [
+      "SURICATA HTTP Response excessive header repetition"
+    ],
+    "dest_ports": [
+      55972
+    ],
+    "incident_id": 23
+  },
+  {
+    "src_ip": "192.168.56.102",
+    "dst_ip": "192.168.56.101",
+    "start": "2026-12-19T01:11:29.765648",
+    "end": "2026-12-19T01:13:29.479581",
+    "alert_count": 22,
+    "signatures": [
+      "ET SCAN Nmap Scripting Engine User-Agent Detected (Nmap Scripting Engine)",
+      "ET SCAN Possible Nmap User-Agent Observed",
+      "ET SCAN Potential SSH Scan",
+      "ET SCAN Potential SSH Scan OUTBOUND",
+      "ET SCAN Suspicious inbound to mySQL port 3306",
+      "LOCAL DOS Possible SYN flood"
+    ],
+    "dest_ports": [
+      22,
+      80,
+      155,
+      818,
+      998,
+      3306
+    ],
+    "incident_id": 24
+  },
+  {
+    "src_ip": "192.168.56.102",
+    "dst_ip": "192.168.56.101",
+    "start": "2026-12-19T01:41:39.921367",
+    "end": "2026-12-19T01:42:05.807597",
+    "alert_count": 14,
+    "signatures": [
+      "ET SCAN LibSSH Based Frequent SSH Connections Likely BruteForce Attack",
+      "ET SCAN Potential SSH Scan",
+      "ET SCAN Potential SSH Scan OUTBOUND",
+      "SURICATA Applayer Detect protocol only one direction",
+      "SURICATA SSH invalid banner"
+    ],
+    "dest_ports": [
+      22
+    ],
+    "incident_id": 25
+  },
+  {
+    "src_ip": "192.168.56.102",
+    "dst_ip": "192.168.56.101",
+    "start": "2026-12-19T01:47:40.451544",
+    "end": "2026-12-19T01:49:37.736542",
+    "alert_count": 17,
+    "signatures": [
+      "ET SCAN LibSSH Based Frequent SSH Connections Likely BruteForce Attack",
+      "ET SCAN Potential SSH Scan",
+      "ET SCAN Potential SSH Scan OUTBOUND",
+      "SURICATA Applayer Detect protocol only one direction",
+      "SURICATA SSH invalid banner"
+    ],
+    "dest_ports": [
+      22
+    ],
+    "incident_id": 26
+  },
+  {
+    "src_ip": "192.168.56.102",
+    "dst_ip": "192.168.56.101",
+    "start": "2026-12-19T01:59:21.300663",
+    "end": "2026-12-19T01:59:53.189439",
+    "alert_count": 6,
+    "signatures": [
+      "ET SCAN LibSSH Based Frequent SSH Connections Likely BruteForce Attack",
+      "ET SCAN Potential SSH Scan",
+      "SURICATA Applayer Detect protocol only one direction"
+    ],
+    "dest_ports": [
+      22
+    ],
+    "incident_id": 27
+  },
+  {
+    "src_ip": "192.168.56.102",
+    "dst_ip": "192.168.56.101",
+    "start": "2026-12-19T02:12:51.740285",
+    "end": "2026-12-19T02:16:27.948600",
+    "alert_count": 27,
+    "signatures": [
+      "LOCAL DOS Possible SYN flood",
+      "SURICATA STREAM 3way handshake SYN resend different seq on SYN recv",
+      "SURICATA STREAM ESTABLISHED SYN resend with different seq"
+    ],
+    "dest_ports": [
+      80
+    ],
+    "incident_id": 28
+  },
+  {
+    "src_ip": "192.168.56.102",
+    "dst_ip": "192.168.56.101",
+    "start": "2026-12-19T02:35:31.960789",
+    "end": "2026-12-19T02:38:14.176551",
+    "alert_count": 5,
+    "signatures": [
+      "ET HUNTING curl User-Agent to Dotted Quad"
+    ],
+    "dest_ports": [
+      80
+    ],
+    "incident_id": 29
+  },
+  {
+    "src_ip": "192.168.56.102",
+    "dst_ip": "192.168.56.101",
+    "start": "2026-12-19T02:45:48.357966",
+    "end": "2026-12-19T02:46:02.544501",
+    "alert_count": 24,
+    "signatures": [
+      "ET SCAN Sqlmap SQL Injection Scan",
+      "ET WEB_SERVER /etc/passwd Detected in URI",
+      "ET WEB_SERVER Attempt To Access MSSQL xp_cmdshell Stored Procedure Via URI",
+      "ET WEB_SERVER Possible Attempt to Get SQL Server Version in URI using SELECT VERSION",
+      "ET WEB_SERVER Possible MySQL SQLi Attempt Information Schema Access",
+      "ET WEB_SERVER Possible SQL Injection Attempt UNION SELECT in HTTP URI",
+      "ET WEB_SERVER Possible SQL Injection SELECT CAST in HTTP URI",
+      "ET WEB_SERVER Possible SQL Injection WAITFOR DELAY in HTTP URI",
+      "ET WEB_SERVER SQL Injection Select Sleep Time Delay",
+      "ET WEB_SERVER Script tag in URI Possible Cross Site Scripting Attempt"
+    ],
+    "dest_ports": [
+      80
+    ],
+    "incident_id": 30
+  }
+]

@@ -35,6 +35,5 @@ pyvenv.cfg
 # OS
 .DS_Store
 Thumbs.db
-
-# SQLite (file tam)
-*.db-journal
+# Du lieu MITRE ATT&CK (file lon, khong commit)
+data/attack/

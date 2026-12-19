@@ -1,0 +1,101 @@
+[
+  {
+    "incident_id": 1,
+    "attack_type": "port_scan",
+    "severity": "high",
+    "attack_technique": "T1046",
+    "mitigation_ids": [],
+    "mitigation": "Cấm truy cập từ IP nguồn, áp dụng firewall rules, triển khai IDS/IPS để chặn các yêu cầu quét, và ghi nhận log để phân tích thêm.",
+    "explanation": "Có 340 cảnh báo liên quan đến “ET SCAN Nmap Scripting Engine” và mục tiêu là các cổng 22, 80, 443, đây là dấu hiệu của một cuộc quét cổng mạng.",
+    "model": "openai/gpt-oss-20b",
+    "processing_ms": 979
+  },
+  {
+    "incident_id": 2,
+    "attack_type": "port_scan",
+    "severity": "medium",
+    "attack_technique": "T1046",
+    "mitigation_ids": [],
+    "mitigation": "Cấm truy cập port 22 từ IP nguồn, triển khai firewall rule block, sử dụng fail2ban hoặc IDS để ghi nhận và chặn IP sau một số lần thử, đồng thời cập nhật hệ thống để giảm độ nhạy của dịch vụ SSH.",
+    "explanation": "Có 25 cảnh báo trong 30 giây với chữ ký “ET SCAN Potential SSH Scan” và chỉ mục tiêu port 22, đây là dấu hiệu của một cuộc quét mạng (port scan) nhằm xác định dịch vụ SSH.",
+    "model": "openai/gpt-oss-20b",
+    "processing_ms": 741
+  },
+  {
+    "incident_id": 3,
+    "attack_type": "dos",
+    "severity": "high",
+    "attack_technique": "T1496",
+    "mitigation_ids": [],
+    "mitigation": "Chặn lưu lượng tới cổng 123, áp dụng rate limiting, cập nhật firewall rules, và triển khai hệ thống phòng chống DDoS.",
+    "explanation": "Có 500 cảnh báo liên quan đến NTP DDoS inbound, đây là dấu hiệu của cuộc tấn công DoS bằng phương pháp tăng cường NTP.",
+    "model": "openai/gpt-oss-20b",
+    "processing_ms": 749
+  },
+  {
+    "incident_id": 4,
+    "attack_type": "web_attack",
+    "severity": "high",
+    "attack_technique": "T1059.001",
+    "mitigation_ids": [],
+    "mitigation": "Cấm truy cập từ IP nguồn, áp dụng WAF để chặn SQL Injection, cập nhật patch bảo mật, kiểm tra và sửa mã nguồn web, giám sát log thường xuyên.",
+    "explanation": "Có 80 cảnh báo trong 1 phút với chữ ký “ET WEB_SERVER SQL Injection Attempt” trên cổng 80, cho thấy một cuộc tấn công SQL Injection mạnh mẽ vào máy chủ web.",
+    "model": "openai/gpt-oss-20b",
+    "processing_ms": 1286
+  },
+  {
+    "incident_id": 5,
+    "attack_type": "ssh_bruteforce",
+    "severity": "high",
+    "attack_technique": "T1110.001",
+    "mitigation_ids": [],
+    "mitigation": "Chặn địa chỉ IP nguồn, áp dụng chính sách khóa tài khoản sau vài lần đăng nhập thất bại, triển khai xác thực đa yếu tố và giới hạn tốc độ đăng nhập.",
+    "explanation": "Có 200 cảnh báo “ET BRUTE_FORCE SSH” trong 10 phút, chỉ tới port 22, cho thấy kẻ tấn công đang thực hiện thử mật khẩu SSH nhiều lần.",
+    "model": "openai/gpt-oss-20b",
+    "processing_ms": 664
+  },
+  {
+    "incident_id": 6,
+    "attack_type": "web_attack",
+    "severity": "medium",
+    "attack_technique": "T1071.001",
+    "mitigation_ids": [],
+    "mitigation": "Cập nhật bộ lọc User-Agent, chặn các request không hợp lệ, kiểm tra và giới hạn truy cập HTTPS, triển khai WAF và giám sát lưu lượng web.",
+    "explanation": "Có 45 cảnh báo liên quan đến User-Agent đáng ngờ gửi tới cổng 443, biểu hiện của cuộc tấn công web (ví dụ: phishing, tải malware qua HTTPS).",
+    "model": "openai/gpt-oss-20b",
+    "processing_ms": 801
+  },
+  {
+    "incident_id": 7,
+    "attack_type": "port_scan",
+    "severity": "high",
+    "attack_technique": "T1046",
+    "mitigation_ids": [],
+    "mitigation": "Cấm truy cập cổng 1433 từ IP nguồn, triển khai firewall rules, giám sát và ghi log, cập nhật patch bảo mật MSSQL, và thực hiện kiểm tra bảo mật mạng định kỳ.",
+    "explanation": "Có 120 cảnh báo liên quan đến cổng MSSQL 1433, biểu hiện là quét cổng inbound, phù hợp với hành vi quét dịch vụ mạng.",
+    "model": "openai/gpt-oss-20b",
+    "processing_ms": 760
+  },
+  {
+    "incident_id": 8,
+    "attack_type": "ssh_bruteforce",
+    "severity": "high",
+    "attack_technique": "T1110.001",
+    "mitigation_ids": [],
+    "mitigation": "Chặn IP nguồn, áp dụng tường lửa, giới hạn số lần đăng nhập, bật xác thực đa yếu tố và ghi nhận nhật ký để điều tra.",
+    "explanation": "Có 55 cảnh báo “ET BRUTE_FORCE SSH” trong 2 phút, chỉ tới port 22, cho thấy kẻ tấn công đang thực hiện thử mật khẩu SSH nhiều lần.",
+    "model": "openai/gpt-oss-20b",
+    "processing_ms": 838
+  },
+  {
+    "incident_id": 9,
+    "attack_type": "web_attack",
+    "severity": "high",
+    "attack_technique": "T1055",
+    "mitigation_ids": [],
+    "mitigation": "Cấm truy cập từ IP nguồn, áp dụng firewall rules, triển khai WAF, patch hệ thống, và kiểm tra mã nguồn để ngăn chặn SQL Injection.",
+    "explanation": "Có 12 cảnh báo trong vòng 1 phút với chữ ký “ET WEB_SERVER SQL Injection Attempt”, cho thấy một cuộc tấn công SQL Injection đang diễn ra trên các port 80/443.",
+    "model": "openai/gpt-oss-20b",
+    "processing_ms": 1135
+  }
+]
