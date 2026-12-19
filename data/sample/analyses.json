@@ -1,0 +1,140 @@
+[
+  {
+    "incident_id": 1,
+    "attack_type": "port_scan",
+    "severity": "medium",
+    "attack_technique": "T1046",
+    "mitigation_ids": [
+      "M1031",
+      "M1030",
+      "M1042"
+    ],
+    "mitigation": "Đóng các cổng/dịch vụ không cần thiết, bật chế độ IPS trên Suricata để chặn IP quét, phân vùng mạng cho máy chủ.",
+    "explanation": "Có dấu hiệu quét nhiều cổng dịch vụ.",
+    "model": "manual-sample",
+    "processing_ms": null,
+    "status": "pending"
+  },
+  {
+    "incident_id": 2,
+    "attack_type": "port_scan",
+    "severity": "medium",
+    "attack_technique": "T1046",
+    "mitigation_ids": [
+      "M1031",
+      "M1030",
+      "M1042"
+    ],
+    "mitigation": "Đóng các cổng/dịch vụ không cần thiết, bật chế độ IPS trên Suricata để chặn IP quét, phân vùng mạng cho máy chủ.",
+    "explanation": "Có dấu hiệu quét dịch vụ SSH.",
+    "model": "manual-sample",
+    "processing_ms": null,
+    "status": "pending"
+  },
+  {
+    "incident_id": 3,
+    "attack_type": "dos",
+    "severity": "high",
+    "attack_technique": "T1498",
+    "mitigation_ids": [
+      "M1037"
+    ],
+    "mitigation": "Lọc lưu lượng ở biên: chặn IP nguồn, giới hạn tốc độ gói NTP, tắt lệnh monlist trên máy chủ NTP.",
+    "explanation": "Số lượng cảnh báo lớn tập trung vào dịch vụ NTP.",
+    "model": "manual-sample",
+    "processing_ms": null,
+    "status": "pending"
+  },
+  {
+    "incident_id": 4,
+    "attack_type": "web_attack",
+    "severity": "high",
+    "attack_technique": "T1190",
+    "mitigation_ids": [
+      "M1050",
+      "M1051",
+      "M1016"
+    ],
+    "mitigation": "Bật WAF (ModSecurity) chặn payload SQL injection, vá và cập nhật ứng dụng web, quét lỗ hổng định kỳ.",
+    "explanation": "Có dấu hiệu tấn công vào dịch vụ web.",
+    "model": "manual-sample",
+    "processing_ms": null,
+    "status": "pending"
+  },
+  {
+    "incident_id": 5,
+    "attack_type": "ssh_bruteforce",
+    "severity": "high",
+    "attack_technique": "T1110",
+    "mitigation_ids": [
+      "M1036",
+      "M1032",
+      "M1027"
+    ],
+    "mitigation": "Khóa IP sau nhiều lần đăng nhập sai (fail2ban), dùng khóa SSH thay mật khẩu, áp dụng chính sách mật khẩu mạnh.",
+    "explanation": "Có nhiều cảnh báo liên quan đến SSH.",
+    "model": "manual-sample",
+    "processing_ms": null,
+    "status": "pending"
+  },
+  {
+    "incident_id": 6,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "Không cần xử lý; theo dõi thêm nếu IP này xuất hiện lại.",
+    "explanation": "Chỉ có cảnh báo POLICY về User-Agent lạ tới HTTPS, không có payload khai thác hay hành vi quét rõ ràng; xếp vào lưu lượng bình thường (cần theo dõi thêm).",
+    "model": "manual-sample",
+    "processing_ms": null,
+    "status": "pending"
+  },
+  {
+    "incident_id": 7,
+    "attack_type": "port_scan",
+    "severity": "medium",
+    "attack_technique": "T1046",
+    "mitigation_ids": [
+      "M1031",
+      "M1030",
+      "M1042"
+    ],
+    "mitigation": "Đóng các cổng/dịch vụ không cần thiết, bật chế độ IPS trên Suricata để chặn IP quét, phân vùng mạng cho máy chủ.",
+    "explanation": "Có dấu hiệu quét cổng MSSQL.",
+    "model": "manual-sample",
+    "processing_ms": null,
+    "status": "pending"
+  },
+  {
+    "incident_id": 8,
+    "attack_type": "ssh_bruteforce",
+    "severity": "high",
+    "attack_technique": "T1110",
+    "mitigation_ids": [
+      "M1036",
+      "M1032",
+      "M1027"
+    ],
+    "mitigation": "Khóa IP sau nhiều lần đăng nhập sai (fail2ban), dùng khóa SSH thay mật khẩu, áp dụng chính sách mật khẩu mạnh.",
+    "explanation": "Có dấu hiệu SSH brute force.",
+    "model": "manual-sample",
+    "processing_ms": null,
+    "status": "pending"
+  },
+  {
+    "incident_id": 9,
+    "attack_type": "web_attack",
+    "severity": "high",
+    "attack_technique": "T1190",
+    "mitigation_ids": [
+      "M1050",
+      "M1051",
+      "M1016"
+    ],
+    "mitigation": "Bật WAF (ModSecurity) chặn payload SQL injection, vá và cập nhật ứng dụng web, quét lỗ hổng định kỳ.",
+    "explanation": "Có dấu hiệu SQL injection trên dịch vụ web.",
+    "model": "manual-sample",
+    "processing_ms": null,
+    "status": "pending"
+  }
+]

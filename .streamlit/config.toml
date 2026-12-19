@@ -1,0 +1,13 @@
+[theme]
+base = "light"
+primaryColor = "#16202A"
+backgroundColor = "#EDF0F2"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#16202A"
+borderColor = "#D3DAE0"
+baseRadius = "6px"
+font = "'Be Vietnam Pro':https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap, sans-serif"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap, monospace"
+
+[client]
+toolbarMode = "minimal"
