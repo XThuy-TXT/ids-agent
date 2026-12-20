@@ -48,7 +48,7 @@ Ví dụ:
 
 ## Quy ước
 - Timestamp ISO 8601, không timezone.
-- severity: low / medium / high.
+- severity: low / medium / high. Agent không để LLM chọn: code suy ra từ attack_type (port_scan → low, ssh_bruteforce và web_attack → medium, dos → high, benign → low), xem docs/notes_llm.md ngày 19/12/2026.
 - attack_type: port_scan, ssh_bruteforce, web_attack, dos, benign (benign = lưu lượng bình thường).
 - attack_technique theo MITRE ATT&CK.
 - Quy tắc gán đáp án theo tiền tố tên luật: SCAN → port_scan, BRUTE_FORCE → ssh_bruteforce, WEB_SERVER → web_attack, DOS → dos. Luật POLICY nhắm vào cổng web (80, 443) → web_attack mức low; POLICY ở cổng khác → benign.

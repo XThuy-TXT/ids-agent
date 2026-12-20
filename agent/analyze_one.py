@@ -17,9 +17,26 @@ MODEL = "openai/gpt-oss-20b"
 ATTACK_TYPES = ["port_scan", "ssh_bruteforce", "web_attack", "dos", "benign"]
 SEVERITIES = ["low", "medium", "high"]
 REQUIRED_FIELDS = [
-    "incident_id", "attack_type", "severity",
+    "incident_id", "attack_type",
     "attack_technique", "explanation", "mitigation",
 ]
+
+# Mức độ suy ra từ loại tấn công, theo giai đoạn tấn công trong ATT&CK:
+# trinh sát -> low, cố xâm nhập -> medium, gây gián đoạn dịch vụ -> high.
+# LLM không chọn severity; code điền sau khi kết quả đã qua validate.
+SEVERITY_BY_TYPE = {
+    "port_scan": "low",        # Reconnaissance / Discovery
+    "ssh_bruteforce": "medium",  # Credential Access
+    "web_attack": "medium",    # Initial Access
+    "dos": "high",             # Impact
+    "benign": "low",
+}
+
+
+def add_severity(result):
+    """Điền severity theo attack_type. Gọi sau khi validate đã qua."""
+    result["severity"] = SEVERITY_BY_TYPE[result["attack_type"]]
+    return result
 
 SYSTEM_PROMPT = f"""Bạn là chuyên viên an ninh mạng. Bạn nhận một sự cố ở dạng JSON, \
 gồm các cảnh báo của Suricata đã được gom lại.
@@ -27,7 +44,6 @@ Hãy phân tích và chỉ trả lời bằng MỘT đối tượng JSON, không
 gồm đúng các trường sau:
 - incident_id: số nguyên, giữ nguyên như đầu vào
 - attack_type: một trong {json.dumps(ATTACK_TYPES)}
-- severity: một trong {json.dumps(SEVERITIES)}
 - attack_technique: mã kỹ thuật MITRE ATT&CK, ví dụ "T1046"
 - explanation: giải thích ngắn bằng tiếng Việt vì sao bạn kết luận như vậy
 - mitigation: cách xử lý bằng tiếng Việt
@@ -79,8 +95,6 @@ def validate(result, incident_id):
         errors.append(f"incident_id sai: nhận {got_id!r}, cần {incident_id}")
     if result["attack_type"] not in ATTACK_TYPES:
         errors.append(f"attack_type không hợp lệ: {result['attack_type']!r}")
-    if result["severity"] not in SEVERITIES:
-        errors.append(f"severity không hợp lệ: {result['severity']!r}")
     technique = result["attack_technique"]
     if not isinstance(technique, str) or not re.fullmatch(r"T\d{4}(\.\d{3})?", technique):
         errors.append(f"attack_technique không đúng dạng Txxxx: {technique!r}")
@@ -116,6 +130,7 @@ def main():
         print("Model trả về:", raw)
         sys.exit(1)
 
+    add_severity(result)
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
 

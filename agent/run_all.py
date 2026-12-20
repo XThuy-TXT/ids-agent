@@ -11,7 +11,7 @@ from pathlib import Path
 
 import groq
 
-from analyze_one import call_llm, validate
+from analyze_one import add_severity, call_llm, validate
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 INCIDENTS_PATH = BASE_DIR / "data" / "sample" / "incidents_fake.json"
@@ -35,7 +35,7 @@ def analyze(incident):
     errors = validate(result, incident["incident_id"])
     if errors:
         return None, "; ".join(errors)
-    return result, None
+    return add_severity(result), None
 
 
 def save_analysis(conn, incident_id, result):

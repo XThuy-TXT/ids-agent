@@ -48,6 +48,7 @@ def analyze_without_lookup(incident):
     if errors:
         return None, "; ".join(errors), trace
 
+    analyze_one.add_severity(result)
     result["mitigation_ids"] = []  # cấu hình này không có mã biện pháp từ ATT&CK
     result["model"] = analyze_one.MODEL
     result["processing_ms"] = elapsed
