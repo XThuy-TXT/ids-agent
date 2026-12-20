@@ -38,7 +38,7 @@ LABELS = [
      "note": "Kiem thu 4: SSH Brute Force (Hydra) - Tuan 2"},
     {"src_ip": "192.168.56.102", "dst_ip": "192.168.56.101",
      "start": "2026-12-17T22:13:02", "end": "2026-12-17T22:13:18",
-     "attack_type": "dos", "attack_technique": "T1498",
+     "attack_type": "dos", "attack_technique": "T1499.001",
      "note": "Kiem thu 5 (Lan 2): DoS SYN Flood voi luat tu viet - Tuan 2"},
     {"src_ip": "192.168.56.102", "dst_ip": "192.168.56.101",
      "start": "2026-12-17T22:30:00", "end": "2026-12-17T22:30:10",
@@ -108,11 +108,11 @@ LABELS = [
     # --- Tuan 3: DoS thoi luong (Kiem thu 10) ---
     {"src_ip": "192.168.56.102", "dst_ip": "192.168.56.101",
      "start": "2026-12-19T02:12:52", "end": "2026-12-19T02:13:05",
-     "attack_type": "dos", "attack_technique": "T1498",
+     "attack_type": "dos", "attack_technique": "T1499.001",
      "note": "Kiem thu 10.1: DoS ngan (~10s)"},
     {"src_ip": "192.168.56.102", "dst_ip": "192.168.56.101",
      "start": "2026-12-19T02:16:09", "end": "2026-12-19T02:17:40",
-     "attack_type": "dos", "attack_technique": "T1498",
+     "attack_type": "dos", "attack_technique": "T1499.001",
      "note": "Kiem thu 10.2: DoS dai (~90s)"},
 
     # --- Tuan 3: SQLi nang cao (Kiem thu 11) ---
@@ -130,6 +130,14 @@ LABELS = [
      "start": "2026-12-19T02:45:46", "end": "2026-12-19T02:46:07",
      "attack_type": "web_attack", "attack_technique": "T1190",
      "note": "Kiem thu 12: SQLi tu dong bang sqlmap"},
+         {"src_ip": "192.168.56.102", "dst_ip": "192.168.56.101",
+     "start": "2026-12-03T17:19:14", "end": "2026-12-03T17:19:25",
+     "attack_type": "port_scan", "attack_technique": "T1046",
+     "note": "Kiem thu 1 (so bo): Nmap do OS/host truoc luot chinh thuc - Tuan 1"},
+    {"src_ip": "192.168.56.102", "dst_ip": "192.168.56.101",
+     "start": "2026-12-17T07:24:56", "end": "2026-12-17T07:24:57",
+     "attack_type": "ssh_bruteforce", "attack_technique": "T1110",
+     "note": "Kiem thu 4 (lan dau, gio bi lech dong ho): Hydra SSH Brute Force - Tuan 2"},
 ]
 
 
