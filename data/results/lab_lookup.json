@@ -1,0 +1,385 @@
+[
+  {
+    "incident_id": 2,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "Không cần biện pháp xử lý đặc biệt",
+    "explanation": "Cảnh báo ICMP multicast trong mạng nội bộ, không biểu hiện dấu hiệu tấn công.",
+    "model": "openai/gpt-oss-20b+lookup",
+    "processing_ms": 778
+  },
+  {
+    "incident_id": 5,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "Không cần biện pháp xử lý đặc biệt.",
+    "explanation": "Cảnh báo là ICMP multicast trong mạng nội bộ, không biểu hiện tấn công.",
+    "model": "openai/gpt-oss-20b+lookup",
+    "processing_ms": 401
+  },
+  {
+    "incident_id": 6,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "Không cần biện pháp xử lý đặc biệt.",
+    "explanation": "Cảnh báo là ICMP LOCAL TEST, không có dấu hiệu tấn công mạng. Đây là lưu lượng bình thường trong mạng nội bộ.",
+    "model": "openai/gpt-oss-20b+lookup",
+    "processing_ms": 428
+  },
+  {
+    "incident_id": 7,
+    "attack_type": "port_scan",
+    "severity": "low",
+    "attack_technique": "T1046",
+    "mitigation_ids": [
+      "M1030",
+      "M1031",
+      "M1042"
+    ],
+    "mitigation": "1. Áp dụng phân đoạn mạng (M1030) để giới hạn phạm vi quét. 2. Sử dụng hệ thống phát hiện/ngăn chặn xâm nhập mạng (M1031) để phát hiện và chặn các hoạt động quét. 3. Tắt hoặc gỡ bỏ các dịch vụ không cần thiết (M1042) để giảm bề mặt tấn công.",
+    "explanation": "Các cảnh báo ICMPv4 unknown code và TCP wscale over maximum trên mạng nội bộ cho thấy hành vi quét cổng giữa các máy trong cùng mạng, phù hợp với kỹ thuật T1046 – Network Service Discovery.",
+    "model": "openai/gpt-oss-20b+lookup",
+    "processing_ms": 1482
+  },
+  {
+    "incident_id": 8,
+    "attack_type": "port_scan",
+    "severity": "low",
+    "attack_technique": "T1046",
+    "mitigation_ids": [
+      "M1030",
+      "M1031",
+      "M1042"
+    ],
+    "mitigation": "1. Áp dụng phân đoạn mạng (M1030) để giới hạn phạm vi quét.\n2. Sử dụng hệ thống phát hiện/ngăn chặn xâm nhập mạng (M1031) để phát hiện và chặn các hoạt động quét.\n3. Tắt hoặc gỡ bỏ các dịch vụ không cần thiết (M1042) để giảm bề mặt tấn công.",
+    "explanation": "Cảnh báo ICMPv4 unknown code giữa hai IP nội bộ cho thấy có quét dịch vụ mạng nội bộ (port scan).",
+    "model": "openai/gpt-oss-20b+lookup",
+    "processing_ms": 865
+  },
+  {
+    "incident_id": 9,
+    "attack_type": "port_scan",
+    "severity": "low",
+    "attack_technique": "T1046",
+    "mitigation_ids": [
+      "M1030",
+      "M1031",
+      "M1042"
+    ],
+    "mitigation": "1. Áp dụng mạng phân đoạn (M1030) để giới hạn phạm vi quét giữa các subnet.\n2. Triển khai hệ thống phát hiện/ngăn chặn xâm nhập mạng (M1031) để phát hiện và chặn các gói quét.\n3. Tắt hoặc gỡ bỏ các dịch vụ không cần thiết (M1042) để giảm bề mặt tấn công.",
+    "explanation": "Cảnh báo cho thấy nguồn 192.168.56.102 đang quét nhiều cổng (22, 1433, 1521, 3306, 5432, 5815) và gửi ICMP ping, biểu thị hành vi quét dịch vụ nội bộ. Điều này khớp với kỹ thuật T1046 – Network Service Discovery.",
+    "model": "openai/gpt-oss-20b+lookup",
+    "processing_ms": 2242
+  },
+  {
+    "incident_id": 10,
+    "attack_type": "port_scan",
+    "severity": "low",
+    "attack_technique": "T1046",
+    "mitigation_ids": [
+      "M1030",
+      "M1031",
+      "M1042"
+    ],
+    "mitigation": "1. Áp dụng phân đoạn mạng (M1030) để giới hạn phạm vi quét.\n2. Sử dụng hệ thống phát hiện/ngăn chặn xâm nhập mạng (M1031) để phát hiện và chặn các hoạt động quét.\n3. Tắt hoặc gỡ bỏ các dịch vụ không cần thiết (M1042) để giảm bề mặt tấn công.",
+    "explanation": "Cảnh báo ICMPv4 unknown code giữa hai IP nội bộ cho thấy có quét dịch vụ mạng nội bộ (port scan).",
+    "model": "openai/gpt-oss-20b+lookup",
+    "processing_ms": 1502
+  },
+  {
+    "incident_id": 11,
+    "attack_type": "port_scan",
+    "severity": "low",
+    "attack_technique": "T1046",
+    "mitigation_ids": [
+      "M1030",
+      "M1031",
+      "M1042"
+    ],
+    "mitigation": "1. Áp dụng phân đoạn mạng (M1030) để giới hạn phạm vi quét.\n2. Sử dụng hệ thống phát hiện/ngăn chặn xâm nhập mạng (M1031) để phát hiện và chặn các hoạt động quét.\n3. Tắt hoặc gỡ bỏ các dịch vụ không cần thiết (M1042) để giảm bề mặt tấn công.",
+    "explanation": "Cảnh báo ICMP PING từ IP nội bộ cho thấy hành vi quét dịch vụ mạng nội bộ, phù hợp với kỹ thuật T1046 (Network Service Discovery).",
+    "model": "openai/gpt-oss-20b+lookup",
+    "processing_ms": 1534
+  },
+  {
+    "incident_id": 12,
+    "attack_type": "web_attack",
+    "severity": "medium",
+    "attack_technique": "T1190",
+    "mitigation_ids": [
+      "M1016",
+      "M1030",
+      "M1050"
+    ],
+    "mitigation": "1. M1016 – Quét lỗ hổng: Thường xuyên quét các hệ thống có thể bị khai thác để phát hiện và vá lỗi kịp thời. 2. M1030 – Phân đoạn mạng: Đặt các máy chủ web vào vùng DMZ hoặc tách riêng khỏi mạng nội bộ để hạn chế phạm vi lan truyền. 3. M1050 – Bảo vệ khai thác: Sử dụng Web Application Firewall (WAF) để lọc và chặn lưu lượng đáng ngờ trước khi tới ứng dụng.",
+    "explanation": "Cảnh báo từ Suricata cho thấy một yêu cầu curl với User-Agent dạng Dotted Quad gửi tới cổng 8080 trong mạng nội bộ, biểu hiện của một cuộc tấn công khai thác ứng dụng web (Exploit Public‑Facing Application).",
+    "model": "openai/gpt-oss-20b+lookup",
+    "processing_ms": 1040
+  },
+  {
+    "incident_id": 13,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "Không cần biện pháp xử lý đặc biệt.",
+    "explanation": "Cảnh báo chỉ ghi nhận truy cập thông tin vào trang mặc định của nginx, không có dấu hiệu tấn công thực tế.",
+    "model": "openai/gpt-oss-20b+lookup",
+    "processing_ms": 493
+  },
+  {
+    "incident_id": 14,
+    "attack_type": "web_attack",
+    "severity": "medium",
+    "attack_technique": "T1190",
+    "mitigation_ids": [
+      "M1016",
+      "M1030",
+      "M1051"
+    ],
+    "mitigation": "1. Thực hiện quét lỗ hổng (M1016) để phát hiện và vá các lỗ hổng trong ứng dụng web.\n2. Cách ly mạng (M1030) bằng cách đặt ứng dụng web vào DMZ hoặc vùng mạng riêng biệt để hạn chế truy cập.\n3. Cập nhật phần mềm (M1051) thường xuyên để áp dụng các bản vá bảo mật cho ứng dụng web.",
+    "explanation": "Cảnh báo từ Suricata cho thấy một yêu cầu curl tới port 8080 với User-Agent dạng “Dotted Quad”, biểu thị hành vi khai thác ứng dụng web. Vì nguồn IP là địa chỉ nội bộ (192.168.x.x) nên đây là tấn công nội bộ vào ứng dụng web, phù hợp với kỹ thuật T1190 – Exploit Public‑Facing Application.",
+    "model": "openai/gpt-oss-20b+lookup",
+    "processing_ms": 1276
+  },
+  {
+    "incident_id": 15,
+    "attack_type": "web_attack",
+    "severity": "medium",
+    "attack_technique": "T1190",
+    "mitigation_ids": [
+      "M1016",
+      "M1030",
+      "M1050"
+    ],
+    "mitigation": "1. M1016 – Quét lỗ hổng (định kỳ quét các hệ thống có thể bị khai thác) (M1016)\n2. M1030 – Phân đoạn mạng (đặt các máy chủ web vào DMZ hoặc vùng riêng biệt) (M1030)\n3. M1050 – Bảo vệ khai thác (sử dụng WAF để hạn chế lưu lượng khai thác) (M1050)",
+    "explanation": "Cảnh báo từ Suricata cho thấy một yêu cầu curl tới port 8080 với User-Agent dạng Dotted Quad, biểu thị hành vi khai thác ứng dụng web. Vì nguồn IP là địa chỉ nội bộ, đây là tấn công khai thác ứng dụng web (web_attack) và phù hợp với kỹ thuật T1190 – Exploit Public‑Facing Application.",
+    "model": "openai/gpt-oss-20b+lookup",
+    "processing_ms": 1207
+  },
+  {
+    "incident_id": 16,
+    "attack_type": "web_attack",
+    "severity": "medium",
+    "attack_technique": "T1190",
+    "mitigation_ids": [
+      "M1050",
+      "M1051",
+      "M1035"
+    ],
+    "mitigation": "M1050 (Exploit Protection): Sử dụng Web Application Firewall để ngăn chặn lưu lượng tấn công. M1051 (Update Software): Cập nhật thường xuyên phần mềm web để vá các lỗ hổng. M1035 (Limit Access to Resource Over Network): Giới hạn quyền truy cập tới dịch vụ web chỉ cho những địa chỉ cần thiết.",
+    "explanation": "Sự kiện xảy ra trong mạng nội bộ với nguồn 192.168.56.102, đích 192.168.56.101, port 80 và cảnh báo “SURICATA HTTP compression bomb” cho thấy một cuộc tấn công khai thác ứng dụng web (web attack).",
+    "model": "openai/gpt-oss-20b+lookup",
+    "processing_ms": 9300
+  },
+  {
+    "incident_id": 17,
+    "attack_type": "web_attack",
+    "severity": "medium",
+    "attack_technique": "T1190",
+    "mitigation_ids": [
+      "M1050",
+      "M1016",
+      "M1035"
+    ],
+    "mitigation": "1. Cài đặt và cấu hình Web Application Firewall (WAF) để chặn các yêu cầu có header lặp lại hoặc payload lớn (M1050). 2. Thực hiện quét lỗ hổng thường xuyên và vá kịp thời các hệ thống công khai (M1016). 3. Giới hạn quyền truy cập tới các dịch vụ công khai, chỉ cho phép những IP cần thiết (M1035).",
+    "explanation": "Sự cố gồm cảnh báo “HTTP Response excessive header repetition” và “HTTP compression bomb” cho thấy kẻ tấn công đang cố gắng khai thác lỗ hổng trong ứng dụng web để gửi dữ liệu lớn, gây lỗi hoặc làm gián đoạn dịch vụ. Điều này khớp với kỹ thuật T1190 – Exploit Public‑Facing Application.",
+    "model": "openai/gpt-oss-20b+lookup",
+    "processing_ms": 7407
+  },
+  {
+    "incident_id": 18,
+    "attack_type": "ssh_bruteforce",
+    "severity": "medium",
+    "attack_technique": "T1110.001",
+    "mitigation_ids": [
+      "M1027",
+      "M1032",
+      "M1036"
+    ],
+    "mitigation": "1. Áp dụng chính sách mật khẩu mạnh (M1027) – đặt độ dài, độ phức tạp và thời hạn mật khẩu. 2. Bật xác thực đa yếu tố (M1032) – giảm rủi ro khi mật khẩu bị đoán. 3. Thiết lập chính sách khóa tài khoản sau nhiều lần đăng nhập thất bại (M1036) – ngăn chặn việc thử mật khẩu liên tục.",
+    "explanation": "Các cảnh báo cho thấy nhiều kết nối SSH từ IP nội bộ tới port 22, với chuỗi “Frequent SSH Connections Likely BruteForce Attack” và “Potential SSH Scan”. Điều này phù hợp với hành vi thử mật khẩu (Password Guessing) – một dạng brute‑force SSH.",
+    "model": "openai/gpt-oss-20b+lookup",
+    "processing_ms": 7815
+  },
+  {
+    "incident_id": 19,
+    "attack_type": "ssh_bruteforce",
+    "severity": "medium",
+    "attack_technique": "T1110.001",
+    "mitigation_ids": [
+      "M1027",
+      "M1032",
+      "M1036"
+    ],
+    "mitigation": "1. Áp dụng chính sách mật khẩu mạnh (M1027) – đặt độ dài, độ phức tạp và thời hạn hợp lý. 2. Bật xác thực đa yếu tố (M1032) – giảm rủi ro khi mật khẩu bị đoán. 3. Thiết lập chính sách khóa tài khoản sau nhiều lần đăng nhập thất bại (M1036) – ngăn chặn việc thử mật khẩu liên tục.",
+    "explanation": "Các cảnh báo “Potential SSH Scan” và “Frequent SSH Connections Likely BruteForce Attack” cho thấy nguồn 192.168.56.102 đang thực hiện nhiều kết nối SSH tới 192.168.56.101, đặc trưng của tấn công thử mật khẩu. Mã T1110.001 (Password Guessing) khớp với dấu hiệu này.",
+    "model": "openai/gpt-oss-20b+lookup",
+    "processing_ms": 7568
+  },
+  {
+    "incident_id": 20,
+    "attack_type": "dos",
+    "severity": "high",
+    "attack_technique": "T1499.001",
+    "mitigation_ids": [
+      "M1037"
+    ],
+    "mitigation": "Sử dụng bộ lọc lưu lượng mạng để chặn các gói SYN từ nguồn đáng ngờ (M1037).",
+    "explanation": "Sự cố ghi nhận SYN flood nội bộ, phù hợp với kỹ thuật T1499.001 (OS Exhaustion Flood).",
+    "model": "openai/gpt-oss-20b+lookup",
+    "processing_ms": 7192
+  },
+  {
+    "incident_id": 21,
+    "attack_type": "web_attack",
+    "severity": "medium",
+    "attack_technique": "T1190",
+    "mitigation_ids": [
+      "M1016",
+      "M1030",
+      "M1051"
+    ],
+    "mitigation": "1. M1016 – Quét lỗ hổng (định kỳ quét và vá các lỗ hổng trên hệ thống). 2. M1030 – Phân đoạn mạng (đặt máy chủ web vào DMZ hoặc vùng mạng riêng biệt). 3. M1051 – Cập nhật phần mềm (đảm bảo các ứng dụng web luôn được patch).",
+    "explanation": "Cảnh báo “SURICATA HTTP Response excessive header repetition” xuất hiện trên mạng nội bộ, cho thấy có thể có hành vi khai thác lỗ hổng ứng dụng web (web attack). Mã T1190 – Exploit Public‑Facing Application – phù hợp với dấu hiệu này.",
+    "model": "openai/gpt-oss-20b+lookup",
+    "processing_ms": 7569
+  },
+  {
+    "incident_id": 22,
+    "attack_type": "web_attack",
+    "severity": "medium",
+    "attack_technique": "T1190",
+    "mitigation_ids": [
+      "M1016",
+      "M1030",
+      "M1050"
+    ],
+    "mitigation": "1. Thực hiện quét lỗ hổng (M1016) để phát hiện và vá kịp thời.\n2. Cách ly mạng (M1030) bằng cách đặt máy chủ web vào DMZ hoặc vùng mạng riêng biệt.\n3. Bảo vệ ứng dụng (M1050) bằng WAF và cập nhật phần mềm thường xuyên.",
+    "explanation": "Cảnh báo là SQL Injection trong URI, biểu hiện tấn công khai thác ứng dụng web.",
+    "model": "openai/gpt-oss-20b+lookup",
+    "processing_ms": 7650
+  },
+  {
+    "incident_id": 23,
+    "attack_type": "dos",
+    "severity": "high",
+    "attack_technique": "T1499.002",
+    "mitigation_ids": [
+      "M1037"
+    ],
+    "mitigation": "Sử dụng biện pháp \"Filter Network Traffic\" (M1037) để chặn lưu lượng từ nguồn đáng ngờ hoặc giới hạn số lượng yêu cầu tới dịch vụ web, giảm tải và ngăn chặn tấn công.",
+    "explanation": "Cảnh báo \"SURICATA HTTP Response excessive header repetition\" cho thấy máy chủ nhận nhiều yêu cầu HTTP với header lặp lại, biểu hiện của một cuộc tấn công Service Exhaustion Flood (T1499.002).",
+    "model": "openai/gpt-oss-20b+lookup",
+    "processing_ms": 7258
+  },
+  {
+    "incident_id": 24,
+    "attack_type": "port_scan",
+    "severity": "low",
+    "attack_technique": "T1046",
+    "mitigation_ids": [
+      "M1030",
+      "M1031",
+      "M1042"
+    ],
+    "mitigation": "1. Áp dụng mạng phân đoạn (M1030) để giới hạn phạm vi quét giữa các subnet.\n2. Triển khai hệ thống phát hiện/ngăn chặn xâm nhập mạng (M1031) để phát hiện và chặn các gói quét.\n3. Tắt hoặc gỡ bỏ các dịch vụ không cần thiết (M1042) để giảm bề mặt tấn công.",
+    "explanation": "Các cảnh báo cho thấy nguồn 192.168.56.102 đang quét nhiều cổng (22, 80, 155, 818, 998, 3306) trên máy đích 192.168.56.101, cùng với dấu hiệu Nmap và SYN flood nội bộ, phù hợp với hành vi quét dịch vụ mạng nội bộ – T1046.",
+    "model": "openai/gpt-oss-20b+lookup",
+    "processing_ms": 8026
+  },
+  {
+    "incident_id": 25,
+    "attack_type": "ssh_bruteforce",
+    "severity": "medium",
+    "attack_technique": "T1110.001",
+    "mitigation_ids": [
+      "M1027",
+      "M1032",
+      "M1036"
+    ],
+    "mitigation": "1. Áp dụng chính sách mật khẩu mạnh (M1027) – đặt độ dài, độ phức tạp và thời hạn hết hạn hợp lý.\n2. Bật xác thực đa yếu tố (M1032) – giảm khả năng truy cập ngay cả khi mật khẩu bị đoán.\n3. Thiết lập chính sách khóa tài khoản sau nhiều lần đăng nhập thất bại (M1036) – ngăn chặn việc thử mật khẩu liên tục và tránh gây dịch vụ từ chối.",
+    "explanation": "Các cảnh báo cho thấy nhiều kết nối SSH từ IP nội bộ tới port 22 với banner không hợp lệ và dấu hiệu “Frequent SSH Connections Likely BruteForce Attack” – đây là dấu hiệu của việc thử mật khẩu lặp đi lặp lại. Mã kỹ thuật phù hợp là T1110.001 (Password Guessing).",
+    "model": "openai/gpt-oss-20b+lookup",
+    "processing_ms": 7931
+  },
+  {
+    "incident_id": 26,
+    "attack_type": "ssh_bruteforce",
+    "severity": "medium",
+    "attack_technique": "T1110.001",
+    "mitigation_ids": [
+      "M1027",
+      "M1032",
+      "M1036"
+    ],
+    "mitigation": "- M1027: Đặt chính sách mật khẩu mạnh và tuân thủ NIST để giảm khả năng đoán mật khẩu.\n- M1032: Bật xác thực đa yếu tố (MFA) cho tài khoản SSH, đặc biệt là các tài khoản quan trọng.\n- M1036: Thiết lập chính sách khóa tài khoản sau một số lần đăng nhập thất bại để ngăn chặn quá trình thử mật khẩu liên tục.",
+    "explanation": "Các cảnh báo cho thấy nhiều kết nối SSH từ IP nội bộ tới port 22 với banner không hợp lệ và dấu hiệu “Frequent SSH Connections Likely BruteForce Attack” – đây là dấu hiệu của việc thử mật khẩu lặp đi lặp lại. Mã kỹ thuật phù hợp là T1110.001 (Password Guessing).",
+    "model": "openai/gpt-oss-20b+lookup",
+    "processing_ms": 7413
+  },
+  {
+    "incident_id": 27,
+    "attack_type": "ssh_bruteforce",
+    "severity": "medium",
+    "attack_technique": "T1110.001",
+    "mitigation_ids": [
+      "M1027",
+      "M1032",
+      "M1036"
+    ],
+    "mitigation": "1. Áp dụng chính sách mật khẩu mạnh và chính sách khóa tài khoản sau nhiều lần thử sai (M1027). 2. Bật xác thực đa yếu tố cho SSH (M1032). 3. Thiết lập chính sách khóa tài khoản sau số lần thử sai nhất định (M1036).",
+    "explanation": "Các cảnh báo cho thấy nhiều kết nối SSH tới cổng 22 từ cùng một IP nội bộ, với dấu hiệu “Frequent SSH Connections Likely BruteForce Attack” và “Potential SSH Scan”. Điều này khẳng định hành vi thử mật khẩu lặp đi lặp lại – phù hợp với kỹ thuật Password Guessing (T1110.001).",
+    "model": "openai/gpt-oss-20b+lookup",
+    "processing_ms": 9602
+  },
+  {
+    "incident_id": 28,
+    "attack_type": "dos",
+    "severity": "high",
+    "attack_technique": "T1499.001",
+    "mitigation_ids": [
+      "M1037"
+    ],
+    "mitigation": "Sử dụng bộ lọc lưu lượng mạng để chặn các gói SYN từ nguồn đáng ngờ (M1037).",
+    "explanation": "Sự kiện có nhiều cảnh báo liên quan đến SYN flood và 3-way handshake bị trễ, chỉ ra tấn công DoS bằng cách làm cạn tài nguyên hệ điều hành (OS Exhaustion Flood).",
+    "model": "openai/gpt-oss-20b+lookup",
+    "processing_ms": 7325
+  },
+  {
+    "incident_id": 29,
+    "attack_type": "port_scan",
+    "severity": "low",
+    "attack_technique": "T1046",
+    "mitigation_ids": [
+      "M1030",
+      "M1031",
+      "M1042"
+    ],
+    "mitigation": "1. Áp dụng mạng phân đoạn (M1030) để giới hạn phạm vi quét giữa các subnet.\n2. Sử dụng hệ thống phát hiện/ngăn chặn xâm nhập mạng (M1031) để phát hiện và chặn các hoạt động quét.\n3. Tắt hoặc gỡ bỏ các dịch vụ không cần thiết (M1042) để giảm bề mặt tấn công.",
+    "explanation": "Cảnh báo từ Suricata cho thấy nhiều lần truy cập port 80 giữa hai IP nội bộ, cùng với signature “curl User-Agent to Dotted Quad” – đây là dấu hiệu của việc quét dịch vụ mạng nội bộ. Phân loại là port_scan và kỹ thuật phù hợp là T1046 (Network Service Discovery).",
+    "model": "openai/gpt-oss-20b+lookup",
+    "processing_ms": 7819
+  },
+  {
+    "incident_id": 30,
+    "attack_type": "web_attack",
+    "severity": "medium",
+    "attack_technique": "T1190",
+    "mitigation_ids": [
+      "M1050",
+      "M1030",
+      "M1051"
+    ],
+    "mitigation": "- M1050: Sử dụng Web Application Firewall (WAF) để chặn lưu lượng tấn công (M1050). - M1030: Phân đoạn mạng, đặt máy chủ web vào DMZ hoặc vùng riêng biệt để hạn chế truy cập (M1030). - M1051: Cập nhật thường xuyên phần mềm máy chủ web và cơ sở dữ liệu để vá các lỗ hổng (M1051).",
+    "explanation": "Các cảnh báo cho thấy nhiều nỗ lực tấn công SQL injection và XSS trên máy chủ web nội bộ, phù hợp với kỹ thuật Exploit Public‑Facing Application (T1190).",
+    "model": "openai/gpt-oss-20b+lookup",
+    "processing_ms": 7694
+  }
+]

@@ -10,16 +10,13 @@ Cách chạy (từ thư mục gốc ids-agent/, venv đang bật):
 Cấu hình "agent không tra cứu" vẫn là analyze_one.py, giữ nguyên để so sánh.
 """
 import json
-import os
 import re
 import sys
 import time
 
-from dotenv import load_dotenv
-from groq import Groq
-
 import attack_lookup
-from analyze_one import ATTACK_TYPES, MODEL, add_severity, load_incident
+import llm_provider
+from analyze_one import ATTACK_TYPES, MODEL, NOISE_HINT, add_severity, check_text_fields, load_incident
 
 MAX_TOOL_ROUNDS = 3  # tối đa 3 lượt gọi công cụ cho một sự cố, đỡ tốn hạn mức
 
@@ -79,7 +76,8 @@ T1499.001; làm ngập băng thông bằng lưu lượng lớn là T1498.001; l�
 nếu không khớp, có thể tra một mã khác trong cùng danh sách.
 4. Chọn trong các biện pháp mà công cụ trả về 2–3 biện pháp phù hợp nhất với dấu hiệu của sự cố \
 (không chép hết danh sách). Chỉ dùng biện pháp có trong kết quả tra, không tự nghĩ thêm mã M nào.
-5. Nếu là benign: không gọi công cụ, attack_technique = null, mitigation_ids = [].
+5. Nếu là benign: không gọi công cụ, attack_technique = null, mitigation_ids = [], mitigation = "".
+{NOISE_HINT}
 
 Câu trả lời cuối chỉ gồm MỘT đối tượng JSON, không viết gì ngoài JSON, với đúng các trường:
 - incident_id: số nguyên, giữ nguyên như đầu vào
@@ -104,20 +102,11 @@ def _parse_json(text):
         raise
 
 
-def _create(client, messages, **extra):
-    return client.chat.completions.create(
-        model=MODEL, messages=messages, temperature=0,
-        reasoning_effort="low", max_completion_tokens=2000, **extra,
-    )
-
-
 def call_agent(incident):
     """Chạy vòng lặp tool calling cho một sự cố.
 
     Trả về (chuỗi trả lời cuối, vết) với vết = {"lookups": [...], "llm_calls": n}.
     """
-    load_dotenv()
-    client = Groq(api_key=os.getenv("GROQ_API_KEY"))
     messages = [
         {"role": "system", "content": SYSTEM_PROMPT},
         {"role": "user", "content": json.dumps(incident, ensure_ascii=False)},
@@ -126,8 +115,7 @@ def call_agent(incident):
 
     for _ in range(MAX_TOOL_ROUNDS + 1):
         allow_tools = len(trace["lookups"]) < MAX_TOOL_ROUNDS
-        extra = {"tools": TOOLS, "tool_choice": "auto"} if allow_tools else {}
-        msg = _create(client, messages, **extra).choices[0].message
+        msg = llm_provider.chat(messages, tools=TOOLS if allow_tools else None)
         trace["llm_calls"] += 1
         if not getattr(msg, "tool_calls", None):
             return msg.content or "", trace
@@ -165,9 +153,7 @@ def validate(result, incident_id, lookups):
     attack_type = result["attack_type"]
     if attack_type not in ATTACK_TYPES:
         errors.append(f"attack_type không hợp lệ: {attack_type!r}")
-    for field in ("explanation", "mitigation"):
-        if not isinstance(result[field], str) or not result[field].strip():
-            errors.append(f"{field} rỗng hoặc không phải chữ")
+    errors += check_text_fields(result, attack_type == "benign")
 
     technique, mit_ids = result["attack_technique"], result["mitigation_ids"]
     if not isinstance(mit_ids, list):
