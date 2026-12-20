@@ -19,12 +19,12 @@ from dotenv import load_dotenv
 from groq import Groq
 
 import attack_lookup
-from analyze_one import ATTACK_TYPES, MODEL, SEVERITIES, load_incident
+from analyze_one import ATTACK_TYPES, MODEL, add_severity, load_incident
 
 MAX_TOOL_ROUNDS = 3  # tối đa 3 lượt gọi công cụ cho một sự cố, đỡ tốn hạn mức
 
 REQUIRED_FIELDS = [
-    "incident_id", "attack_type", "severity", "attack_technique",
+    "incident_id", "attack_type", "attack_technique",
     "mitigation_ids", "explanation", "mitigation",
 ]
 
@@ -72,6 +72,9 @@ Lưu ý khi chọn mã port_scan: T1046 (Network Service Discovery) là dò qué
 trong cùng mạng nội bộ; T1595 và mã con (Active Scanning) là trinh sát hạ tầng của nạn nhân từ \
 Internet bên ngoài. Các sự cố ở đây đến từ mạng nội bộ (địa chỉ IP riêng như 192.168.x.x, 10.x.x.x), \
 nên quét cổng giữa các máy này là T1046. Chỉ chọn T1595 khi IP nguồn là địa chỉ công cộng bên ngoài.
+Lưu ý khi chọn mã dos: SYN flood, ACK flood (làm cạn bảng trạng thái kết nối TCP của máy đích) là \
+T1499.001; làm ngập băng thông bằng lưu lượng lớn là T1498.001; làm cạn tài nguyên của dịch vụ web \
+(ví dụ HTTP flood) là T1499.002.
 3. Gọi công cụ lookup_attack với mã đã chọn. Đọc mô tả để xác nhận mã khớp với dấu hiệu; \
 nếu không khớp, có thể tra một mã khác trong cùng danh sách.
 4. Chọn trong các biện pháp mà công cụ trả về 2–3 biện pháp phù hợp nhất với dấu hiệu của sự cố \
@@ -81,7 +84,6 @@ nếu không khớp, có thể tra một mã khác trong cùng danh sách.
 Câu trả lời cuối chỉ gồm MỘT đối tượng JSON, không viết gì ngoài JSON, với đúng các trường:
 - incident_id: số nguyên, giữ nguyên như đầu vào
 - attack_type: như bước 1
-- severity: một trong {json.dumps(SEVERITIES)}
 - attack_technique: mã đã tra ở bước 3, hoặc null nếu benign
 - mitigation_ids: danh sách mã M10xx đã chọn ở bước 4
 - explanation: giải thích ngắn bằng tiếng Việt, dựa trên dấu hiệu và mô tả kỹ thuật đã tra
@@ -163,8 +165,6 @@ def validate(result, incident_id, lookups):
     attack_type = result["attack_type"]
     if attack_type not in ATTACK_TYPES:
         errors.append(f"attack_type không hợp lệ: {attack_type!r}")
-    if result["severity"] not in SEVERITIES:
-        errors.append(f"severity không hợp lệ: {result['severity']!r}")
     for field in ("explanation", "mitigation"):
         if not isinstance(result[field], str) or not result[field].strip():
             errors.append(f"{field} rỗng hoặc không phải chữ")
@@ -210,6 +210,7 @@ def analyze(incident):
     errors = validate(result, incident["incident_id"], trace["lookups"])
     if errors:
         return None, "; ".join(errors), trace
+    add_severity(result)
     result["model"] = MODEL + "+lookup"
     result["processing_ms"] = elapsed
     return result, None, trace

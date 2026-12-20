@@ -99,3 +99,37 @@ Ghi lại mỗi lần chạy agent: cấu hình, kết quả, nhận xét. Dùng
 - Hệ quả: lần 2 agent trả `benign` cho sự cố 6 nên loại tấn công là 8/9 (mã ATT&CK vẫn 8/8).
   Nhận xét cho báo cáo: agent đánh giá sự cố mơ hồ nhẹ tay hơn nhóm, người vận hành vẫn cần xem lại.
 - Cần TV3 sửa sự cố 6 trong `data/sample/labels_fake.json` thành `web_attack` cho khớp.
+
+## Quyết định – 19/12/2026: mức độ (severity) suy ra từ loại tấn công
+
+- LLM không chọn `severity` nữa. Sau khi kết quả qua `validate`, hàm `add_severity` trong `agent/analyze_one.py`
+  điền mức độ theo bảng cố định; áp dụng cho cả hai cấu hình (không tra cứu / có tra cứu) và `run_all.py`.
+
+| attack_type | Giai đoạn tấn công (tactic ATT&CK) | severity |
+|---|---|---|
+| port_scan | Trinh sát (Reconnaissance, Discovery) | low |
+| ssh_bruteforce | Cố xâm nhập (Credential Access) | medium |
+| web_attack | Cố xâm nhập (Initial Access) | medium |
+| dos | Gây gián đoạn dịch vụ (Impact) | high |
+| benign | Không phải tấn công | low |
+
+- Căn cứ: Nhóm suy ra mức độ theo giai đoạn tấn công trong ATT&CK: trinh sát thấp, cố xâm nhập trung bình,
+  gây gián đoạn cao. Đây là quy ước đơn giản hóa; thực tế còn phải xét mức thành công và giá trị tài sản theo
+  NIST SP 800-61, nhóm ghi điều này ở phần hạn chế và hướng phát triển.
+- Lý do không để LLM chọn: prompt cũ không có tiêu chí nên LLM chọn theo cảm tính (sự cố 1, quét cổng nội bộ,
+  bị gán `high`); tính bằng code thì kết quả ổn định giữa các lần chạy và luôn khớp bảng.
+- Hệ quả: severity đúng khi và chỉ khi attack_type đúng, nên không đo độ chính xác severity riêng
+  (đề cương cũng không có chỉ số này).
+- Đã cân nhắc: lấy theo `alert.severity` của Suricata (1–3). Gác lại vì cần TV1 thêm trường vào định dạng sự cố.
+
+## Quyết định – 20/12/2026: thêm T1499.001 vào danh sách mã (18 → 19)
+
+- SYN flood (kiểu DoS duy nhất trong lab, hping3) khớp nhất với T1499.001 OS Exhaustion Flood: trang ATT&CK
+  của mã này nêu rõ SYN flood và ACK flood. Danh sách 18 mã cũ không có mã này nên agent chỉ chọn được mã cha.
+- Đã thêm vào nhóm `dos` trong `agent/build_techniques.py`, chạy lại ra `techniques.json` 19 kỹ thuật
+  (ATT&CK 20.1). 18 mã cũ không đổi; T1499.001 có 1 biện pháp (M1037 Filter Network Traffic), đã có sẵn
+  trong bộ, nên tổng số biện pháp vẫn là 25. Vẫn trong khoảng 15–20 kỹ thuật của đề cương.
+- Prompt `analyze_tool.py` thêm câu phân biệt mã dos: SYN/ACK flood → T1499.001; ngập băng thông → T1498.001;
+  cạn tài nguyên dịch vụ web (HTTP flood) → T1499.002.
+- Cần TV1 sửa đáp án SYN flood trong `lab/make_labels.py` / `data/labels_lab.json` từ T1498 thành T1499.001,
+  nếu không cách chấm theo kỹ thuật gốc sẽ tính T1499.001 là sai (T1499 ≠ T1498).
