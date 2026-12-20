@@ -14,7 +14,7 @@ from pathlib import Path
 
 from db import BASE_DIR, DB_PATH, get_connection, init_db
 
-DEFAULT_INCIDENTS_PATH = BASE_DIR / "data" / "sample" / "incidents_fake.json"
+DEFAULT_INCIDENTS_PATH = BASE_DIR / "data" / "sample" / "incidents_lab.json"
 
 
 def load_incidents(conn: sqlite3.Connection, path: Path) -> int:

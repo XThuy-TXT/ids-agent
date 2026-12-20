@@ -1,7 +1,8 @@
 # Sơ đồ ER – CSDL `app/ids.db` (báo cáo mục 2.5)
 
-Hai bảng, quan hệ **1 – 0..1**: mỗi sự cố có tối đa một kết quả phân tích hiện hành
+Ba bảng. `incidents` – `analyses` quan hệ **1 – 0..1**: mỗi sự cố có tối đa một kết quả phân tích hiện hành
 (`analyses.incident_id` là khóa ngoại và UNIQUE). Xóa sự cố thì kết quả phân tích bị xóa theo (ON DELETE CASCADE).
+`incidents` – `alerts` quan hệ **1 – n**: các cảnh báo gốc Suricata thuộc sự cố (tuần 4).
 
 GitHub và VS Code (tiện ích Markdown Preview Mermaid) vẽ trực tiếp khối dưới đây.
 Để xuất ảnh cho báo cáo: dán khối `mermaid` vào https://mermaid.live, hoặc dán khối `dbml` vào https://dbdiagram.io.
@@ -9,6 +10,7 @@ GitHub và VS Code (tiện ích Markdown Preview Mermaid) vẽ trực tiếp kh�
 ```mermaid
 erDiagram
     incidents ||--o| analyses : "được phân tích bởi"
+    incidents ||--o{ alerts : "gồm các cảnh báo"
 
     incidents {
         INTEGER incident_id PK
@@ -36,6 +38,21 @@ erDiagram
         TEXT    status           "pending | confirmed | rejected"
         TEXT    created_at
         TEXT    reviewed_at      "lúc người vận hành duyệt"
+    }
+
+    alerts {
+        INTEGER alert_id PK
+        INTEGER incident_id FK
+        TEXT    ts           "ISO 8601, giờ VN"
+        TEXT    src_ip
+        INTEGER src_port
+        TEXT    dest_ip
+        INTEGER dest_port
+        TEXT    proto
+        INTEGER signature_id "SID luật Suricata"
+        TEXT    signature
+        TEXT    category
+        INTEGER severity     "1 cao nhất .. 4"
     }
 ```
 
@@ -67,6 +84,21 @@ Table analyses {
   created_at text [not null]
   reviewed_at text
 }
+
+Table alerts {
+  alert_id integer [pk, increment]
+  incident_id integer [not null, ref: > incidents.incident_id]
+  ts text [not null, note: 'ISO 8601, giờ Việt Nam']
+  src_ip text [not null]
+  src_port integer
+  dest_ip text [not null]
+  dest_port integer
+  proto text
+  signature_id integer
+  signature text
+  category text
+  severity integer [note: '1 = nghiêm trọng nhất']
+}
 ```
 
 ## Ràng buộc chính
@@ -79,3 +111,5 @@ Table analyses {
 | `UNIQUE (incident_id)` | analyses | Nạp lại không nhân đôi; một kết quả hiện hành / sự cố |
 | `CHECK attack_type IN (...)`, `CHECK severity IN (...)`, `CHECK status IN (...)` | analyses | Đúng bộ giá trị cả nhóm đã chốt |
 | Chỉ mục `status`, `severity` | analyses | Lọc nhanh trên dashboard |
+| `FOREIGN KEY incident_id → incidents ON DELETE CASCADE` | alerts | Xóa sự cố thì xóa luôn cảnh báo gốc |
+| `UNIQUE (incident_id, ts, signature_id, src_port, dest_port)` | alerts | Nạp lại cùng eve.json không nhân đôi |

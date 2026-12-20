@@ -129,15 +129,20 @@ def load_labels(labels_path: Path, incidents_path: Optional[Path]) -> Dict[int, 
     for inc in json.loads(incidents_path.read_text(encoding="utf-8")):
         s = parse_time(_get(inc, "start", "start_time"))
         e = parse_time(_get(inc, "end", "end_time"))
-        best, best_overlap = None, -1.0
+        # Uu tien dot tan cong hon dot benign: khung benign thuong dai (vd duyet web 17 phut)
+        # va bao trum ca dot tan cong ngan chay xen giua; trong cung nhom thi chon dot chong lan nhieu nhat.
+        best, best_key = None, None
         for w in windows:
             if w["src"] and w["src"] != inc["src_ip"]:
                 continue
             if w["dst"] and w["dst"] != inc["dst_ip"]:
                 continue
             overlap = (min(e, w["end"]) - max(s, w["start"])).total_seconds()
-            if overlap >= 0 and overlap > best_overlap:  # >= 0: su co 1 canh bao van tinh
-                best, best_overlap = w, overlap
+            if overlap < 0:  # >= 0: su co 1 canh bao van tinh
+                continue
+            key = (w["attack_type"] != "benign", overlap)
+            if best_key is None or key > best_key:
+                best, best_key = w, key
         labels[int(inc["incident_id"])] = (
             {"attack_type": best["attack_type"], "attack_technique": best["attack_technique"]}
             if best else {"attack_type": "benign", "attack_technique": None}

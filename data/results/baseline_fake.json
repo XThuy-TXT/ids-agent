@@ -12,7 +12,7 @@
     "mitigation": "Đóng cổng/dịch vụ không cần thiết, bật IPS chặn IP quét, phân vùng mạng.",
     "explanation": "Luật Suricata \"ET SCAN Nmap Scripting Engine\" (340 cảnh báo) chứa từ khóa \"SCAN\" → port_scan.",
     "model": "baseline-suricata",
-    "processing_ms": 1,
+    "processing_ms": 0,
     "status": "pending"
   },
   {

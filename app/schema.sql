@@ -40,3 +40,26 @@ CREATE TABLE IF NOT EXISTS analyses (
 
 CREATE INDEX IF NOT EXISTS idx_analyses_status   ON analyses(status);
 CREATE INDEX IF NOT EXISTS idx_analyses_severity ON analyses(severity);
+
+-- Canh bao goc cua tung su co (tuan 4): de nguoi van hanh doi chieu bang chung.
+-- Nap bang app/load_alerts.py tu eve.json, gan vao su co cung cap IP va nam trong khung gio.
+CREATE TABLE IF NOT EXISTS alerts (
+    alert_id      INTEGER PRIMARY KEY AUTOINCREMENT,
+    incident_id   INTEGER NOT NULL,
+    ts            TEXT    NOT NULL,              -- ISO 8601, gio Viet Nam (cung mui gio voi incidents)
+    src_ip        TEXT    NOT NULL,
+    src_port      INTEGER,
+    dest_ip       TEXT    NOT NULL,
+    dest_port     INTEGER,
+    proto         TEXT,
+    signature_id  INTEGER,
+    signature     TEXT,
+    category      TEXT,
+    severity      INTEGER,                       -- muc do cua Suricata: 1 cao nhat .. 4
+    UNIQUE (incident_id, ts, signature_id, src_port, dest_port),
+    FOREIGN KEY (incident_id)
+        REFERENCES incidents(incident_id)
+        ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_alerts_incident ON alerts(incident_id);

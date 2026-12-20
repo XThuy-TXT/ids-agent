@@ -25,6 +25,7 @@ def init_db(conn: sqlite3.Connection, reset: bool = False) -> None:
     if reset:
         conn.executescript(
             """
+            DROP TABLE IF EXISTS alerts;
             DROP TABLE IF EXISTS analyses;
             DROP TABLE IF EXISTS incidents;
             """

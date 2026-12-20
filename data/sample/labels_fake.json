@@ -26,7 +26,7 @@
   },
   {
     "incident_id": 6,
-    "attack_type": "benign",
+    "attack_type": "web_attack",
     "attack_technique": null
   },
   {

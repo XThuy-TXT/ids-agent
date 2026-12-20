@@ -288,6 +288,12 @@ ol.mit .id { font-family: var(--mono); font-size: .8rem; color: var(--slate); }
 
 .empty { padding: 2rem 1.5rem; border: 1px dashed var(--rule); border-radius: 10px; color: var(--slate); line-height: 1.6; }
 .empty b { color: var(--ink); }
+
+/* ---------- Tuan 4: su co moi / muc cao cho duyet ---------- */
+.qi.urgent { background: var(--sev-high-bg); border-color: var(--sev-high); }
+.qi.urgent.sel { box-shadow: inset 0 0 0 1px var(--sev-high); }
+.st-pill.new { border-color: var(--ink); background: var(--ink); color: var(--paper); font-weight: 600; }
+.refresh-note { color: var(--muted); font-size: .82rem; }
 </style>
 """
 )
@@ -334,6 +340,43 @@ def load_data() -> pd.DataFrame:
         conn.close()
 
 
+def load_alerts_for(incident_id: int) -> pd.DataFrame:
+    """Canh bao goc cua mot su co (bang alerts, nap bang app/load_alerts.py)."""
+    conn = get_connection()
+    try:
+        return pd.read_sql_query(
+            """
+            SELECT ts, signature, signature_id, severity, proto,
+                   src_ip, src_port, dest_ip, dest_port, category
+            FROM alerts WHERE incident_id = ? ORDER BY ts
+            """,
+            conn,
+            params=(incident_id,),
+        )
+    except Exception:  # CSDL cu chua co bang alerts
+        return pd.DataFrame()
+    finally:
+        conn.close()
+
+
+def db_fingerprint() -> tuple:
+    """Thay doi khi co su co / ket qua phan tich moi hoac trang thai duoc duyet."""
+    conn = get_connection()
+    try:
+        return tuple(conn.execute(
+            """
+            SELECT (SELECT COUNT(*) FROM incidents),
+                   (SELECT COALESCE(MAX(incident_id), 0) FROM incidents),
+                   (SELECT COUNT(*) FROM analyses),
+                   (SELECT COALESCE(MAX(analysis_id), 0) FROM analyses),
+                   (SELECT COALESCE(MAX(created_at), '') FROM analyses),
+                   (SELECT COALESCE(MAX(reviewed_at), '') FROM analyses)
+            """
+        ).fetchone())
+    finally:
+        conn.close()
+
+
 def set_status(analysis_id: int, status: str) -> None:
     conn = get_connection()
     try:
@@ -357,6 +400,23 @@ def set_status(analysis_id: int, status: str) -> None:
 
 
 df = load_data()
+
+# Su co moi: xuat hien sau lan tai dau tien cua phien nay, giu nhan "Mới" den khi mo xem.
+current_ids = set(int(x) for x in df["incident_id"])
+if "seen_ids" not in st.session_state:
+    st.session_state["seen_ids"] = current_ids
+    st.session_state["new_ids"] = set()
+else:
+    arrived = current_ids - st.session_state["seen_ids"]
+    if arrived:
+        st.session_state["new_ids"] |= arrived
+        st.session_state["seen_ids"] |= arrived
+        n_high = int(df[df["incident_id"].isin(arrived) & (df["severity"] == "high")].shape[0])
+        st.toast(
+            f"Có {len(arrived)} sự cố mới" + (f", {n_high} mức cao" if n_high else ""),
+            icon=":material/notification_important:" if n_high else ":material/notifications:",
+        )
+new_ids = st.session_state["new_ids"] & current_ids
 
 # Thu tu hang doi: viec can lam truoc dung dau.
 # Cho duyet -> chua phan tich -> da duyet; trong moi nhom: muc do cao truoc, roi moi nhat truoc.
@@ -411,7 +471,29 @@ st.html(
 )
 
 
-st.page_link("pages/1_Thong_ke.py", label="Xem trang Thống kê", icon=":material/bar_chart:")
+REFRESH_SECONDS = 15
+
+nav1, nav2 = st.columns([3, 2], vertical_alignment="center")
+nav1.page_link("pages/1_Thong_ke.py", label="Xem trang Thống kê", icon=":material/bar_chart:")
+auto_refresh = nav2.toggle(
+    f"Tự làm mới mỗi {REFRESH_SECONDS} giây",
+    value=True,
+    key="auto_refresh",
+    help="Tự tải lại khi pipeline nạp sự cố mới hoặc agent ghi kết quả mới vào CSDL.",
+)
+
+
+@st.fragment(run_every=REFRESH_SECONDS if auto_refresh else None)
+def watch_db() -> None:
+    """Chay ngam theo chu ky; chi tai lai ca trang khi CSDL thay doi."""
+    fp = db_fingerprint()
+    last = st.session_state.get("db_fp")
+    st.session_state["db_fp"] = fp
+    if last is not None and fp != last:
+        st.rerun(scope="app")
+
+
+watch_db()
 
 # =========================
 # 5. Chon su co dang xem
@@ -441,6 +523,7 @@ if selected is not None:
 
 def pick(incident_id: int) -> None:
     st.session_state["selected"] = incident_id
+    st.session_state.get("new_ids", set()).discard(incident_id)
 
 
 def next_pending_after(incident_id: int) -> int | None:
@@ -528,12 +611,16 @@ with left:
                 cls.append("sel")
             if status in ("confirmed", "rejected"):
                 cls.append("done")
+            if sev == "high" and status == "pending":
+                cls.append("urgent")
             badge = (
                 f'<span class="sev sev-{sev}">{SEVERITY_VI[sev]}</span>'
                 if sev != "none" else '<span class="st-pill">Chờ AI phân tích</span>'
             )
             if status in ("confirmed", "rejected"):
                 badge += f'<span class="st-pill {status}">{STATUS_VI[status]}</span>'
+            if iid in new_ids:
+                badge = '<span class="st-pill new">Mới</span>' + badge
             with st.container(key=f"row-{iid}"):
                 st.html(
                     f"""
@@ -753,6 +840,36 @@ with right:
         if ctx:
             with st.expander("Xem dữ liệu gốc gửi cho agent (JSON)"):
                 st.json(ctx)
+
+        raw_alerts = load_alerts_for(iid)
+        with st.expander(f"Cảnh báo gốc từ eve.json ({len(raw_alerts)})", expanded=False):
+            if raw_alerts.empty:
+                st.html(
+                    '<p class="qnote">Chưa nạp cảnh báo gốc cho sự cố này. Chạy '
+                    '<span class="mono">python app/load_alerts.py đường/dẫn/eve.json</span> '
+                    "sau khi đã nạp sự cố.</p>"
+                )
+            else:
+                view = raw_alerts.assign(
+                    ts=raw_alerts["ts"].map(lambda v: fmt_time(v)),
+                    src=raw_alerts["src_ip"] + ":" + raw_alerts["src_port"].map(lambda p: "" if pd.isna(p) else str(int(p))),
+                    dst=raw_alerts["dest_ip"] + ":" + raw_alerts["dest_port"].map(lambda p: "" if pd.isna(p) else str(int(p))),
+                )[["ts", "signature", "signature_id", "severity", "proto", "src", "dst"]]
+                st.dataframe(
+                    view,
+                    hide_index=True,
+                    width="stretch",
+                    height=min(38 + 35 * len(view), 360),
+                    column_config={
+                        "ts": "Thời điểm",
+                        "signature": st.column_config.TextColumn("Luật Suricata", width="large"),
+                        "signature_id": st.column_config.NumberColumn("SID", format="%d"),
+                        "severity": st.column_config.NumberColumn("Mức Suricata", help="1 = nghiêm trọng nhất", format="%d"),
+                        "proto": "Giao thức",
+                        "src": "Nguồn",
+                        "dst": "Đích",
+                    },
+                )
 
     # ---- 7.4 Bien phap xu ly ----
     if has_analysis:

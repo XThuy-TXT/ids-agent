@@ -28,9 +28,12 @@ pip install -r requirements.txt
 
 python app\load_incidents.py --reset   # tạo lại CSDL theo schema mới + nạp incident
 python app\load_analyses.py            # nạp kết quả phân tích (có kiểm tra MITRE)
+python app\load_alerts.py data\sample\eve_sample.json   # nạp cảnh báo gốc để xem trong trang chi tiết
 streamlit run app\dashboard.py
 ```
 Chỉ cần `--reset` khi `schema.sql` thay đổi; các lần nạp sau chạy lại bao nhiêu lần cũng không bị nhân đôi dữ liệu.
+
+Dashboard tự làm mới mỗi 15 giây khi CSDL có sự cố hoặc kết quả phân tích mới (tắt được bằng công tắc ở đầu trang). Sự cố mới có nhãn **Mới**; sự cố mức cao đang chờ duyệt được tô đỏ trong hàng đợi.
 
 ## Pipeline: từ eve.json đến sự cố
 ```powershell
