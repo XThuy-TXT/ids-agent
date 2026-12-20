@@ -103,9 +103,11 @@
       1
     ],
     "incident_id": 7,
-    "ground_truth_attack_type": null,
-    "ground_truth_technique": null,
-    "ground_truth_notes": []
+    "ground_truth_attack_type": "port_scan",
+    "ground_truth_technique": "T1046",
+    "ground_truth_notes": [
+      "Kiem thu 1 (so bo): Nmap do OS/host truoc luot chinh thuc - Tuan 1"
+    ]
   },
   {
     "src_ip": "192.168.56.101",
@@ -309,9 +311,11 @@
       22
     ],
     "incident_id": 18,
-    "ground_truth_attack_type": null,
-    "ground_truth_technique": null,
-    "ground_truth_notes": []
+    "ground_truth_attack_type": "ssh_bruteforce",
+    "ground_truth_technique": "T1110",
+    "ground_truth_notes": [
+      "Kiem thu 4 (lan dau, gio bi lech dong ho): Hydra SSH Brute Force - Tuan 2"
+    ]
   },
   {
     "src_ip": "192.168.56.102",
@@ -348,7 +352,7 @@
     ],
     "incident_id": 20,
     "ground_truth_attack_type": "dos",
-    "ground_truth_technique": "T1498",
+    "ground_truth_technique": "T1499.001",
     "ground_truth_notes": [
       "Kiem thu 5 (Lan 2): DoS SYN Flood voi luat tu viet - Tuan 2",
       "Kiem thu 7: Duyet DVWA binh thuong (benign)"
@@ -523,7 +527,7 @@
     ],
     "incident_id": 28,
     "ground_truth_attack_type": "dos",
-    "ground_truth_technique": "T1498",
+    "ground_truth_technique": "T1499.001",
     "ground_truth_notes": [
       "Kiem thu 10.1: DoS ngan (~10s)",
       "Kiem thu 10.2: DoS dai (~90s)"

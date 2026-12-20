@@ -17,6 +17,11 @@ Ngày thực hiện: 03/12/2026. Công cụ: Nmap 7.99.
 |---|---|---|---|---|---|
 | 17:36:32 | 17:38:58 | Nmap | 192.168.56.102 | 192.168.56.101 | Quét cổng và nhận diện dịch vụ |
 
+**Ghi chú bổ sung (giải đáp câu hỏi của TV2 — sự cố 7):** trước lượt quét chính thức, có chạy một lượt Nmap dò OS/host
+sơ bộ lúc 17:19:14–17:19:24 (chưa ghi vào bảng vì lúc đó chưa coi là "kiểm thử chính thức"). Lượt này sinh 2 cảnh báo
+("SURICATA ICMPv4 unknown code", "SURICATA TCP wscale over maximum") — khớp với sự cố 7 trong `incidents_lab.json`.
+Mốc giờ kiểm thử chính thức dùng trong bảng tổng hợp vẫn là 17:36:32 trở đi.
+
 ### Kết quả kiểm thử
 
 Tổng số cảnh báo ET SCAN: 20 (8 loại quy tắc), lưu trong fast.log/eve.json. Mẫu xuất ra eve_sample.json: 40 cảnh báo, chương trình Python phân tích thành công toàn bộ.
@@ -64,6 +69,11 @@ Ngày thực hiện: 17/12/2026 (UTC+7).
 | Giờ bắt đầu | Giờ kết thúc | Lệnh | IP nguồn | IP đích | Loại |
 |---|---|---|---|---|---|
 | 18:51:35 | 18:51:36 | hydra -l testuser -P ~/pass_list.txt -t 4 ssh://192.168.56.101 | 192.168.56.102 | 192.168.56.101 | Brute Force SSH |
+
+**Ghi chú bổ sung (giải đáp câu hỏi của TV2 — sự cố 18):** trước khi phát hiện lỗi lệch đồng hồ ~11 tiếng, nhóm đã
+chạy thử Hydra một lần, bị ghi log sai giờ lúc 07:24:56 (thay vì giờ thật gần 18:51) — khớp với sự cố 18 trong
+`incidents_lab.json` (3 cảnh báo LibSSH BruteForce/SSH Scan, cổng 22). Mốc giờ 07:24:56 không đáng tin cậy, không
+dùng để đối chiếu; mốc chính thức dùng trong bảng tổng hợp là 18:51:35–18:51:36 (sau khi đã đồng bộ lại đồng hồ).
 
 ### Kết quả kiểm thử
 
@@ -234,13 +244,13 @@ Trái ngược Kiểm thử 11, sqlmap bị phát hiện rất mạnh — gồm 
 | 2 | SSH hợp lệ (benign) | ssh | Không có cảnh báo tấn công | — | — |
 | 3 | Web hợp lệ qua Nginx (benign) | curl | Không có cảnh báo tấn công | — | — |
 | 4 | SSH Brute Force | Hydra | Có | SID 2006546 | TA0006 Credential Access – T1110 |
-| 5 | DoS SYN Flood | hping3 | Không (mặc định) / Có (luật tự viết) | SID 9000001 | TA0040 Impact – T1498 |
+| 5 | DoS SYN Flood | hping3 | Không (mặc định) / Có (luật tự viết) | SID 9000001 | TA0040 Impact – T1499.001 |
 | 6a | SQL Injection (UNION-based) | Trình duyệt/DVWA | Có | SID 2010963 | TA0001 Initial Access – T1190 (metadata luật) |
 | 6b | SQL Injection (boolean-based) | Trình duyệt/DVWA | Không | — | TA0001 Initial Access – T1190 |
 | 7 | Web hợp lệ qua DVWA (benign) | Trình duyệt | Không có cảnh báo tấn công | — | — |
 | 8 | Quét cổng đa dạng (7 biến thể) | Nmap | Có (3/7, gồm nhầm với luật DoS) | SID 9000001 (nhầm) + ET SCAN (User-Agent/cổng dịch vụ) | TA0007 Discovery – T1046 |
 | 9 | SSH Brute Force đa tham số (5 biến thể) | Hydra | Có (cả 5) | SID 2006546-nhóm + ET SCAN SSH Scan | TA0006 Credential Access – T1110 |
-| 10 | DoS thời lượng khác nhau (2 biến thể) | hping3 | Có (cả 2, qua luật tự viết) | SID 9000001 | TA0040 Impact – T1498 |
+| 10 | DoS thời lượng khác nhau (2 biến thể) | hping3 | Có (cả 2, qua luật tự viết) | SID 9000001 | TA0040 Impact – T1499.001 |
 | 11 | SQL Injection nâng cao (time/error-based) | curl | Không | — | TA0001 Initial Access – T1190 |
 | 12 | SQL Injection tự động | sqlmap | Có (rất mạnh, có tool-fingerprint) | ET SCAN Sqlmap + nhiều ET WEB_SERVER | TA0001 Initial Access – T1190 |
 
