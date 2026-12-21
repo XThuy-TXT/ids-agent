@@ -1,0 +1,278 @@
+{
+  "_note": "Bang tra cuu MITRE ATT&CK rut gon, sinh bang app/sync_mitre_reference.py tu agent/techniques.json (ATT&CK 20.1). Truong 'vi' cua bien phap viet tay, script giu nguyen khi chay lai.",
+  "techniques": {
+    "T1021.004": {
+      "name": "SSH",
+      "tactic": "Lateral Movement",
+      "mitigations": [
+        "M1018",
+        "M1032",
+        "M1042"
+      ]
+    },
+    "T1046": {
+      "name": "Network Service Discovery",
+      "tactic": "Discovery",
+      "mitigations": [
+        "M1030",
+        "M1031",
+        "M1042"
+      ]
+    },
+    "T1059": {
+      "name": "Command and Scripting Interpreter",
+      "tactic": "Execution",
+      "mitigations": [
+        "M1021",
+        "M1026",
+        "M1033",
+        "M1038",
+        "M1040",
+        "M1042",
+        "M1045",
+        "M1047",
+        "M1049"
+      ]
+    },
+    "T1059.004": {
+      "name": "Unix Shell",
+      "tactic": "Execution",
+      "mitigations": [
+        "M1038"
+      ]
+    },
+    "T1078": {
+      "name": "Valid Accounts",
+      "tactic": "Stealth, Persistence, Privilege Escalation, Initial Access",
+      "mitigations": [
+        "M1013",
+        "M1015",
+        "M1017",
+        "M1018",
+        "M1026",
+        "M1027",
+        "M1032",
+        "M1036"
+      ]
+    },
+    "T1110": {
+      "name": "Brute Force",
+      "tactic": "Credential Access",
+      "mitigations": [
+        "M1018",
+        "M1027",
+        "M1032",
+        "M1036"
+      ]
+    },
+    "T1110.001": {
+      "name": "Password Guessing",
+      "tactic": "Credential Access",
+      "mitigations": [
+        "M1027",
+        "M1032",
+        "M1036",
+        "M1051"
+      ]
+    },
+    "T1110.003": {
+      "name": "Password Spraying",
+      "tactic": "Credential Access",
+      "mitigations": [
+        "M1027",
+        "M1032",
+        "M1036"
+      ]
+    },
+    "T1110.004": {
+      "name": "Credential Stuffing",
+      "tactic": "Credential Access",
+      "mitigations": [
+        "M1018",
+        "M1027",
+        "M1032",
+        "M1036"
+      ]
+    },
+    "T1190": {
+      "name": "Exploit Public-Facing Application",
+      "tactic": "Initial Access",
+      "mitigations": [
+        "M1016",
+        "M1026",
+        "M1030",
+        "M1035",
+        "M1037",
+        "M1048",
+        "M1050",
+        "M1051"
+      ]
+    },
+    "T1498": {
+      "name": "Network Denial of Service",
+      "tactic": "Impact",
+      "mitigations": [
+        "M1037"
+      ]
+    },
+    "T1498.001": {
+      "name": "Direct Network Flood",
+      "tactic": "Impact",
+      "mitigations": [
+        "M1037"
+      ]
+    },
+    "T1499": {
+      "name": "Endpoint Denial of Service",
+      "tactic": "Impact",
+      "mitigations": [
+        "M1037"
+      ]
+    },
+    "T1499.001": {
+      "name": "OS Exhaustion Flood",
+      "tactic": "Impact",
+      "mitigations": [
+        "M1037"
+      ]
+    },
+    "T1499.002": {
+      "name": "Service Exhaustion Flood",
+      "tactic": "Impact",
+      "mitigations": [
+        "M1037"
+      ]
+    },
+    "T1505.003": {
+      "name": "Web Shell",
+      "tactic": "Persistence",
+      "mitigations": [
+        "M1018",
+        "M1042"
+      ]
+    },
+    "T1595": {
+      "name": "Active Scanning",
+      "tactic": "Reconnaissance",
+      "mitigations": [
+        "M1056"
+      ]
+    },
+    "T1595.001": {
+      "name": "Scanning IP Blocks",
+      "tactic": "Reconnaissance",
+      "mitigations": [
+        "M1056"
+      ]
+    },
+    "T1595.002": {
+      "name": "Vulnerability Scanning",
+      "tactic": "Reconnaissance",
+      "mitigations": [
+        "M1056"
+      ]
+    }
+  },
+  "mitigations": {
+    "M1013": {
+      "name": "Application Developer Guidance",
+      "vi": ""
+    },
+    "M1015": {
+      "name": "Active Directory Configuration",
+      "vi": ""
+    },
+    "M1016": {
+      "name": "Vulnerability Scanning",
+      "vi": "Quét lỗ hổng định kỳ cho các ứng dụng public và vá trước khi bị khai thác."
+    },
+    "M1017": {
+      "name": "User Training",
+      "vi": ""
+    },
+    "M1018": {
+      "name": "User Account Management",
+      "vi": "Quản lý vòng đời tài khoản, vô hiệu hóa tài khoản không dùng."
+    },
+    "M1021": {
+      "name": "Restrict Web-Based Content",
+      "vi": ""
+    },
+    "M1026": {
+      "name": "Privileged Account Management",
+      "vi": "Chạy dịch vụ với quyền tối thiểu để hạn chế thiệt hại nếu bị khai thác."
+    },
+    "M1027": {
+      "name": "Password Policies",
+      "vi": "Áp dụng chính sách mật khẩu mạnh (độ dài, không dùng lại) theo hướng dẫn NIST."
+    },
+    "M1030": {
+      "name": "Network Segmentation",
+      "vi": "Phân vùng mạng, đặt máy chủ public trong DMZ, tách khỏi mạng nội bộ."
+    },
+    "M1031": {
+      "name": "Network Intrusion Prevention",
+      "vi": "Dùng IDS/IPS (Suricata chế độ IPS) để phát hiện và chặn lưu lượng quét/tấn công."
+    },
+    "M1032": {
+      "name": "Multi-factor Authentication",
+      "vi": "Bật xác thực đa yếu tố; với SSH dùng khóa công khai thay mật khẩu."
+    },
+    "M1033": {
+      "name": "Limit Software Installation",
+      "vi": ""
+    },
+    "M1035": {
+      "name": "Limit Access to Resource Over Network",
+      "vi": ""
+    },
+    "M1036": {
+      "name": "Account Use Policies",
+      "vi": "Khóa tài khoản/IP sau nhiều lần đăng nhập sai (vd fail2ban cho SSH)."
+    },
+    "M1037": {
+      "name": "Filter Network Traffic",
+      "vi": "Lọc lưu lượng ở biên: chặn IP nguồn, giới hạn tốc độ, chặn cổng/giao thức bị lạm dụng (vd NTP monlist)."
+    },
+    "M1038": {
+      "name": "Execution Prevention",
+      "vi": ""
+    },
+    "M1040": {
+      "name": "Behavior Prevention on Endpoint",
+      "vi": ""
+    },
+    "M1042": {
+      "name": "Disable or Remove Feature or Program",
+      "vi": "Tắt các dịch vụ và đóng các cổng không cần thiết."
+    },
+    "M1045": {
+      "name": "Code Signing",
+      "vi": ""
+    },
+    "M1047": {
+      "name": "Audit",
+      "vi": ""
+    },
+    "M1048": {
+      "name": "Application Isolation and Sandboxing",
+      "vi": "Cô lập ứng dụng web (container, sandbox) để giới hạn phạm vi khi bị khai thác."
+    },
+    "M1049": {
+      "name": "Antivirus/Antimalware",
+      "vi": ""
+    },
+    "M1050": {
+      "name": "Exploit Protection",
+      "vi": "Dùng WAF (vd ModSecurity) để chặn payload khai thác như SQL injection."
+    },
+    "M1051": {
+      "name": "Update Software",
+      "vi": "Cập nhật, vá phần mềm public thường xuyên."
+    },
+    "M1056": {
+      "name": "Pre-compromise",
+      "vi": "Giảm thông tin lộ ra ngoài (banner, phiên bản) và giám sát hoạt động trinh sát."
+    }
+  }
+}

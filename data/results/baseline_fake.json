@@ -1,0 +1,140 @@
+[
+  {
+    "incident_id": 1,
+    "attack_type": "port_scan",
+    "severity": "medium",
+    "attack_technique": "T1046",
+    "mitigation_ids": [
+      "M1031",
+      "M1030",
+      "M1042"
+    ],
+    "mitigation": "Đóng cổng/dịch vụ không cần thiết, bật IPS chặn IP quét, phân vùng mạng.",
+    "explanation": "Luật Suricata \"ET SCAN Nmap Scripting Engine\" (340 cảnh báo) chứa từ khóa \"SCAN\" → port_scan.",
+    "model": "baseline-suricata",
+    "processing_ms": 0,
+    "status": "pending"
+  },
+  {
+    "incident_id": 2,
+    "attack_type": "port_scan",
+    "severity": "medium",
+    "attack_technique": "T1046",
+    "mitigation_ids": [
+      "M1031",
+      "M1030",
+      "M1042"
+    ],
+    "mitigation": "Đóng cổng/dịch vụ không cần thiết, bật IPS chặn IP quét, phân vùng mạng.",
+    "explanation": "Luật Suricata \"ET SCAN Potential SSH Scan\" (25 cảnh báo) chứa từ khóa \"SCAN\" → port_scan.",
+    "model": "baseline-suricata",
+    "processing_ms": 0,
+    "status": "pending"
+  },
+  {
+    "incident_id": 3,
+    "attack_type": "dos",
+    "severity": "high",
+    "attack_technique": "T1498",
+    "mitigation_ids": [
+      "M1037"
+    ],
+    "mitigation": "Lọc lưu lượng ở biên: chặn IP nguồn, giới hạn tốc độ.",
+    "explanation": "Luật Suricata \"ET DOS Possible NTP DDoS Inbound\" (500 cảnh báo) chứa từ khóa \"DOS\" → dos.",
+    "model": "baseline-suricata",
+    "processing_ms": 0,
+    "status": "pending"
+  },
+  {
+    "incident_id": 4,
+    "attack_type": "web_attack",
+    "severity": "high",
+    "attack_technique": "T1190",
+    "mitigation_ids": [
+      "M1050",
+      "M1051",
+      "M1016"
+    ],
+    "mitigation": "Bật WAF chặn payload, vá ứng dụng web, quét lỗ hổng định kỳ.",
+    "explanation": "Luật Suricata \"ET WEB_SERVER SQL Injection Attempt\" (80 cảnh báo) chứa từ khóa \"WEB_SERVER\" → web_attack.",
+    "model": "baseline-suricata",
+    "processing_ms": 0,
+    "status": "pending"
+  },
+  {
+    "incident_id": 5,
+    "attack_type": "ssh_bruteforce",
+    "severity": "high",
+    "attack_technique": "T1110",
+    "mitigation_ids": [
+      "M1036",
+      "M1032",
+      "M1027"
+    ],
+    "mitigation": "Khóa IP sau nhiều lần đăng nhập sai (fail2ban), dùng khóa SSH, mật khẩu mạnh.",
+    "explanation": "Luật Suricata \"ET BRUTE_FORCE SSH\" (200 cảnh báo) chứa từ khóa \"BRUTE\" → ssh_bruteforce.",
+    "model": "baseline-suricata",
+    "processing_ms": 0,
+    "status": "pending"
+  },
+  {
+    "incident_id": 6,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "Không cần xử lý.",
+    "explanation": "Không luật nào khớp quy tắc tấn công (vd chỉ có cảnh báo POLICY/INFO) nên xếp benign.",
+    "model": "baseline-suricata",
+    "processing_ms": 0,
+    "status": "pending"
+  },
+  {
+    "incident_id": 7,
+    "attack_type": "port_scan",
+    "severity": "medium",
+    "attack_technique": "T1046",
+    "mitigation_ids": [
+      "M1031",
+      "M1030",
+      "M1042"
+    ],
+    "mitigation": "Đóng cổng/dịch vụ không cần thiết, bật IPS chặn IP quét, phân vùng mạng.",
+    "explanation": "Luật Suricata \"ET SCAN Suspicious inbound to MSSQL port 1433\" (120 cảnh báo) chứa từ khóa \"SCAN\" → port_scan.",
+    "model": "baseline-suricata",
+    "processing_ms": 0,
+    "status": "pending"
+  },
+  {
+    "incident_id": 8,
+    "attack_type": "ssh_bruteforce",
+    "severity": "high",
+    "attack_technique": "T1110",
+    "mitigation_ids": [
+      "M1036",
+      "M1032",
+      "M1027"
+    ],
+    "mitigation": "Khóa IP sau nhiều lần đăng nhập sai (fail2ban), dùng khóa SSH, mật khẩu mạnh.",
+    "explanation": "Luật Suricata \"ET BRUTE_FORCE SSH\" (55 cảnh báo) chứa từ khóa \"BRUTE\" → ssh_bruteforce.",
+    "model": "baseline-suricata",
+    "processing_ms": 0,
+    "status": "pending"
+  },
+  {
+    "incident_id": 9,
+    "attack_type": "web_attack",
+    "severity": "high",
+    "attack_technique": "T1190",
+    "mitigation_ids": [
+      "M1050",
+      "M1051",
+      "M1016"
+    ],
+    "mitigation": "Bật WAF chặn payload, vá ứng dụng web, quét lỗ hổng định kỳ.",
+    "explanation": "Luật Suricata \"ET WEB_SERVER SQL Injection Attempt\" (12 cảnh báo) chứa từ khóa \"WEB_SERVER\" → web_attack.",
+    "model": "baseline-suricata",
+    "processing_ms": 0,
+    "status": "pending"
+  }
+]

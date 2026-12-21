@@ -1,0 +1,47 @@
+[
+  {
+    "incident_id": 1,
+    "attack_type": "port_scan",
+    "attack_technique": "T1046"
+  },
+  {
+    "incident_id": 2,
+    "attack_type": "port_scan",
+    "attack_technique": "T1046"
+  },
+  {
+    "incident_id": 3,
+    "attack_type": "dos",
+    "attack_technique": "T1498"
+  },
+  {
+    "incident_id": 4,
+    "attack_type": "web_attack",
+    "attack_technique": "T1190"
+  },
+  {
+    "incident_id": 5,
+    "attack_type": "ssh_bruteforce",
+    "attack_technique": "T1110"
+  },
+  {
+    "incident_id": 6,
+    "attack_type": "web_attack",
+    "attack_technique": null
+  },
+  {
+    "incident_id": 7,
+    "attack_type": "port_scan",
+    "attack_technique": "T1046"
+  },
+  {
+    "incident_id": 8,
+    "attack_type": "ssh_bruteforce",
+    "attack_technique": "T1110"
+  },
+  {
+    "incident_id": 9,
+    "attack_type": "web_attack",
+    "attack_technique": "T1190"
+  }
+]
