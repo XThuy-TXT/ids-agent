@@ -4,8 +4,15 @@
 Sự cố khớp một đợt trong attack_log có đáp án; sự cố không khớp đợt nào có đáp án null
 (nhiễu, cảnh báo giao thức, lưu lượng không ghi trong log) và được thống kê riêng, không tính điểm.
 
+Cảnh báo giả: sự cố benign theo đáp án (đáp án benign, hoặc không khớp đợt tấn công nào trong attack_log)
+mà cấu hình gán là tấn công. Sự cố lỗi cũng tính là cảnh báo giả (người vận hành vẫn thấy cảnh báo gốc).
+Cấu hình "chỉ Suricata" bắn cảnh báo cho mọi sự cố, nên mọi sự cố benign đều là cảnh báo giả.
+Mức giảm = (cảnh báo giả của chỉ Suricata - của agent) / của chỉ Suricata.
+Sự cố còn chờ xác nhận đáp án có thể loại khỏi chỉ số này bằng --pending (mặc định không loại sự cố nào).
+
 Cách chạy (từ thư mục gốc ids-agent/):
     python agent/score_lab.py data/results/lab_nolookup.json data/results/lab_lookup.json
+    python agent/score_lab.py ... --pending 7,18    # loại các sự cố chờ xác nhận khỏi chỉ số cảnh báo giả
 """
 import argparse
 import json
@@ -28,7 +35,16 @@ def load_results(path):
     return results, errors
 
 
-def score(name, results, errors, truth):
+def false_alarms(results, truth, pending):
+    """Trả về (số cảnh báo giả của agent, số sự cố benign) trên tập sự cố benign."""
+    benign = [t for t in truth
+              if t["incident_id"] not in pending and t["ground_truth_attack_type"] in (None, "benign")]
+    fa = sum(1 for t in benign
+             if results.get(t["incident_id"], {}).get("attack_type", "lỗi") != "benign")
+    return fa, len(benign)
+
+
+def score(name, results, errors, truth, pending):
     labeled = [t for t in truth if t["ground_truth_attack_type"]]
     unlabeled = [t for t in truth if not t["ground_truth_attack_type"]]
 
@@ -65,15 +81,25 @@ def score(name, results, errors, truth):
 
     got = Counter(results[t["incident_id"]]["attack_type"] if t["incident_id"] in results else "lỗi"
                   for t in unlabeled)
-    print(f"\nKhông có đáp án ({len(unlabeled)} sự cố, không tính điểm), agent gán: "
+    print(f"\nKhông có đáp án ({len(unlabeled)} sự cố), agent gán: "
           + ", ".join(f"{k} {v}" for k, v in got.most_common()))
+
+    fa, n_benign = false_alarms(results, truth, pending)
+    if n_benign:
+        reduction = (n_benign - fa) / n_benign * 100
+        print(f"\nCảnh báo giả trên {n_benign} sự cố benign"
+              + (f" (không tính sự cố chờ xác nhận {sorted(pending)})" if pending else "") + ":")
+        print(f"- Chỉ Suricata: {n_benign}/{n_benign} · Agent: {fa}/{n_benign} · Mức giảm: {reduction:.0f}%")
 
 
 def main():
     parser = argparse.ArgumentParser(description="Chấm tạm kết quả agent trên dữ liệu lab")
     parser.add_argument("results", nargs="+", help="các file kết quả của analyze_batch.py")
     parser.add_argument("--truth", default="data/sample/matched_lab.json", help="file đáp án đã ghép")
+    parser.add_argument("--pending", default="",
+                        help="sự cố chờ xác nhận đáp án, không tính vào cảnh báo giả (ví dụ 7,18)")
     args = parser.parse_args()
+    pending = {int(x) for x in args.pending.split(",") if x.strip()}
 
     truth = json.loads(Path(args.truth).read_text(encoding="utf-8"))
     if any(t["ground_truth_attack_type"] == "dos" and base(t["ground_truth_technique"]) == "T1498"
@@ -82,7 +108,7 @@ def main():
               "cho tới khi TV1 sửa đáp án.")
     for path in args.results:
         results, errors = load_results(path)
-        score(Path(path).name, results, errors, truth)
+        score(Path(path).name, results, errors, truth, pending)
 
 
 if __name__ == "__main__":
