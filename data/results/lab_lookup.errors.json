@@ -1,0 +1,17 @@
+[
+  {
+    "incident_id": 1,
+    "error": "mitigation rỗng hoặc không phải chữ",
+    "raw": "{\"incident_id\":1,\"attack_type\":\"benign\",\"attack_technique\":null,\"mitigation_ids\":[],\"explanation\":\"Cảnh báo là ICMP LOCAL TEST, không biểu hiện tấn công mạng. Không cần biện pháp giảm thiểu.\",\"mitigation\":\"\"}"
+  },
+  {
+    "incident_id": 3,
+    "error": "mitigation rỗng hoặc không phải chữ",
+    "raw": "{\"incident_id\":3,\"attack_type\":\"benign\",\"attack_technique\":null,\"mitigation_ids\":[],\"explanation\":\"Cảnh báo là \\\"LOCAL TEST ICMP\\\" – một thông điệp kiểm tra nội bộ, không biểu hiện dấu hiệu tấn công mạng. Do đó, không cần phân loại attack technique và biện pháp giảm thiểu.\",\"mitigation\":\"\"}"
+  },
+  {
+    "incident_id": 4,
+    "error": "mitigation rỗng hoặc không phải chữ",
+    "raw": "{\"incident_id\":4,\"attack_type\":\"benign\",\"attack_technique\":null,\"mitigation_ids\":[],\"explanation\":\"Sự kiện là một gói ICMP thử nghiệm nội bộ (LOCAL TEST ICMP) giữa địa chỉ link-local và multicast all-nodes, không có dấu hiệu tấn công.\",\"mitigation\":\"\"}"
+  }
+]

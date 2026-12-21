@@ -9,9 +9,9 @@ import sqlite3
 import time
 from pathlib import Path
 
-import groq
+import llm_provider
 
-from analyze_one import call_llm, validate
+from analyze_one import add_severity, call_llm, validate
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 INCIDENTS_PATH = BASE_DIR / "data" / "sample" / "incidents_fake.json"
@@ -24,8 +24,8 @@ def analyze(incident):
     """Phân tích một sự cố. Trả về (kết quả, lỗi): đúng một trong hai là None."""
     try:
         raw = call_llm(incident)
-    except groq.APIError as e:
-        return None, f"Groq từ chối: {e}"
+    except llm_provider.API_ERRORS as e:
+        return None, f"{llm_provider.PROVIDER} từ chối: {e}"
     try:
         result = json.loads(raw)
     except json.JSONDecodeError as e:
@@ -35,7 +35,7 @@ def analyze(incident):
     errors = validate(result, incident["incident_id"])
     if errors:
         return None, "; ".join(errors)
-    return result, None
+    return add_severity(result), None
 
 
 def save_analysis(conn, incident_id, result):

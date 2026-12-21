@@ -25,6 +25,7 @@
       "T1498",
       "T1498.001",
       "T1499",
+      "T1499.001",
       "T1499.002"
     ],
     "benign": []
@@ -541,6 +542,23 @@
       ],
       "description": "Adversaries may perform Endpoint Denial of Service (DoS) attacks to degrade or block the availability of services to users. Endpoint DoS can be performed by exhausting the system resources those services are hosted on or exploiting the system to cause a persistent crash condition. Example services include websites, email services, DNS, and web-based applications. Adversaries have been observed conducting DoS attacks for political purposes and to support other malicious activities, including distraction, hacktivism, and extortion. An Endpoint DoS denies the availability of a service without saturating the network used to provide access to the service. Adversaries can target various layers of...",
       "url": "https://attack.mitre.org/techniques/T1499",
+      "mitigations": [
+        {
+          "id": "M1037",
+          "name": "Filter Network Traffic",
+          "how": "Leverage services provided by Content Delivery Networks (CDN) or providers specializing in DoS mitigations to filter traffic upstream from services. Filter boundary traffic by blocking source addresses sourcing the attack, blocking ports that are being targeted, or blocking protocols being used for...",
+          "url": "https://attack.mitre.org/mitigations/M1037"
+        }
+      ]
+    },
+    "T1499.001": {
+      "id": "T1499.001",
+      "name": "OS Exhaustion Flood",
+      "tactics": [
+        "impact"
+      ],
+      "description": "Adversaries may launch a denial of service (DoS) attack targeting an endpoint's operating system (OS). A system's OS is responsible for managing the finite resources as well as preventing the entire system from being overwhelmed by excessive demands on its capacity. These attacks do not need to exhaust the actual resources on a system; the attacks may simply exhaust the limits and available resources that an OS self-imposes. Different ways to achieve this exist, including TCP state-exhaustion attacks such as SYN floods and ACK floods. With SYN floods, excessive amounts of SYN packets are sent, but the 3-way TCP handshake is never completed. Because each OS has a maximum number of concurrent...",
+      "url": "https://attack.mitre.org/techniques/T1499/001",
       "mitigations": [
         {
           "id": "M1037",

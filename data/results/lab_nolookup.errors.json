@@ -1,0 +1,12 @@
+[
+  {
+    "incident_id": 20,
+    "error": "attack_technique không đúng dạng Txxxx: 'T1498.1'",
+    "raw": "{\"incident_id\":20,\"attack_type\":\"dos\",\"attack_technique\":\"T1498.1\",\"explanation\":\"Cảnh báo \\\"LOCAL DOS Possible SYN flood\\\" cho thấy một cuộc tấn công tấn công dịch vụ bằng cách gửi nhiều gói SYN tới cổng 80, gây quá tải tài nguyên mạng. Điều này phù hợp với kỹ thuật MITRE ATT&CK T1498.1 – SYN Flood.\",\"mitigation\":\"1. Bật tường lửa hoặc bộ lọc gói để giới hạn số lượng gói SYN tới cổng 80 trong một khoảng thời gian nhất định. 2. Sử dụng công cụ phát hiện và phòng chống DoS (IDS/IPS) để chặn lưu lượng đáng ngờ. 3. Cấu hình hệ thống máy chủ để giảm độ nhạy với SYN flood (tăng thời gian timeout, sử dụng SYN cookies). 4. Theo dõi log và cảnh báo thường xuyên để phát hiện sớm các cuộc tấn công DoS.\"}"
+  },
+  {
+    "incident_id": 28,
+    "error": "attack_technique không đúng dạng Txxxx: 'T1498.1'",
+    "raw": "{\"incident_id\":28,\"attack_type\":\"dos\",\"attack_technique\":\"T1498.1\",\"explanation\":\"Các cảnh báo cho thấy nhiều gói SYN được gửi tới cổng 80 với các số thứ tự khác nhau, biểu hiện của một cuộc tấn công SYN flood, một dạng tấn công DoS.\",\"mitigation\":\"Cài đặt bộ lọc tường lửa để giới hạn tốc độ SYN, triển khai hệ thống phát hiện và ngăn chặn tấn công DoS (IDS/IPS), và cấu hình máy chủ để phản hồi SYN-ACK nhanh chóng hoặc sử dụng SYN cookies để giảm tải.\"}"
+  }
+]

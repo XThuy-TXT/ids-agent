@@ -99,3 +99,111 @@ Ghi lại mỗi lần chạy agent: cấu hình, kết quả, nhận xét. Dùng
 - Hệ quả: lần 2 agent trả `benign` cho sự cố 6 nên loại tấn công là 8/9 (mã ATT&CK vẫn 8/8).
   Nhận xét cho báo cáo: agent đánh giá sự cố mơ hồ nhẹ tay hơn nhóm, người vận hành vẫn cần xem lại.
 - Cần TV3 sửa sự cố 6 trong `data/sample/labels_fake.json` thành `web_attack` cho khớp.
+
+## Quyết định – 19/12/2026: mức độ (severity) suy ra từ loại tấn công
+
+- LLM không chọn `severity` nữa. Sau khi kết quả qua `validate`, hàm `add_severity` trong `agent/analyze_one.py`
+  điền mức độ theo bảng cố định; áp dụng cho cả hai cấu hình (không tra cứu / có tra cứu) và `run_all.py`.
+
+| attack_type | Giai đoạn tấn công (tactic ATT&CK) | severity |
+|---|---|---|
+| port_scan | Trinh sát (Reconnaissance, Discovery) | low |
+| ssh_bruteforce | Cố xâm nhập (Credential Access) | medium |
+| web_attack | Cố xâm nhập (Initial Access) | medium |
+| dos | Gây gián đoạn dịch vụ (Impact) | high |
+| benign | Không phải tấn công | low |
+
+- Căn cứ: Nhóm suy ra mức độ theo giai đoạn tấn công trong ATT&CK: trinh sát thấp, cố xâm nhập trung bình,
+  gây gián đoạn cao. Đây là quy ước đơn giản hóa; thực tế còn phải xét mức thành công và giá trị tài sản theo
+  NIST SP 800-61, nhóm ghi điều này ở phần hạn chế và hướng phát triển.
+- Lý do không để LLM chọn: prompt cũ không có tiêu chí nên LLM chọn theo cảm tính (sự cố 1, quét cổng nội bộ,
+  bị gán `high`); tính bằng code thì kết quả ổn định giữa các lần chạy và luôn khớp bảng.
+- Hệ quả: severity đúng khi và chỉ khi attack_type đúng, nên không đo độ chính xác severity riêng
+  (đề cương cũng không có chỉ số này).
+- Đã cân nhắc: lấy theo `alert.severity` của Suricata (1–3). Gác lại vì cần TV1 thêm trường vào định dạng sự cố.
+
+## Quyết định – 20/12/2026: thêm T1499.001 vào danh sách mã (18 → 19)
+
+- SYN flood (kiểu DoS duy nhất trong lab, hping3) khớp nhất với T1499.001 OS Exhaustion Flood: trang ATT&CK
+  của mã này nêu rõ SYN flood và ACK flood. Danh sách 18 mã cũ không có mã này nên agent chỉ chọn được mã cha.
+- Đã thêm vào nhóm `dos` trong `agent/build_techniques.py`, chạy lại ra `techniques.json` 19 kỹ thuật
+  (ATT&CK 20.1). 18 mã cũ không đổi; T1499.001 có 1 biện pháp (M1037 Filter Network Traffic), đã có sẵn
+  trong bộ, nên tổng số biện pháp vẫn là 25. Vẫn trong khoảng 15–20 kỹ thuật của đề cương.
+- Prompt `analyze_tool.py` thêm câu phân biệt mã dos: SYN/ACK flood → T1499.001; ngập băng thông → T1498.001;
+  cạn tài nguyên dịch vụ web (HTTP flood) → T1499.002.
+- Cần TV1 sửa đáp án SYN flood trong `lab/make_labels.py` / `data/labels_lab.json` từ T1498 thành T1499.001,
+  nếu không cách chấm theo kỹ thuật gốc sẽ tính T1499.001 là sai (T1499 ≠ T1498).
+
+## Lần 3 – 20/12/2026: chạy lần đầu trên dữ liệu lab thật (bộ phát triển)
+
+**Thiết lập**
+- Dữ liệu: `data/sample/incidents_lab.json` (30 sự cố), đáp án `data/sample/matched_lab.json`
+  (12 sự cố khớp đợt trong `attack_log.md`, 18 sự cố không khớp đợt nào → không chấm).
+- Code: nhánh `feature/severity-rule` (severity bằng code, 19 mã có T1499.001). `--sleep 10`.
+- Chấm: `python agent/score_lab.py data/results/lab_nolookup.json data/results/lab_lookup.json`.
+
+**Kết quả (12 sự cố có đáp án)**
+
+| Chỉ số | Không tra cứu | Có tra cứu |
+|---|---|---|
+| Loại tấn công đúng | 9/12 | 10/12 |
+| Mã ATT&CK đúng (kỹ thuật gốc) | 6/11 | 8/11 (10/11 nếu đáp án DoS là T1499.001) |
+| Sự cố lỗi / 30 | 2 | 3 |
+| Thời gian TB | 0,9 giây | 4,8 giây |
+| 18 sự cố không đáp án gán benign | 10 | 4 |
+
+**Nhận xét**
+1. Có tra cứu tốt hơn ở mã ATT&CK: không tra cứu bịa T1071.001, T1059.001 cho tấn công web và trả mã sai dạng
+   `T1498.1` cho DoS (2 sự cố lỗi). Có tra cứu chọn T1499.001 cho cả 2 sự cố SYN flood, chỉ bị chấm sai vì đáp án cũ.
+2. 3 lỗi của cấu hình có tra cứu (sự cố 1, 3, 4) do code: benign trả `mitigation` rỗng nhưng `validate` bắt buộc có chữ.
+3. Sự cố 15 (benign, curl hợp lệ) và 29 (SQLi time-based) có cùng một cảnh báo duy nhất
+   `ET HUNTING curl User-Agent to Dotted Quad` → không thể phân biệt từ dữ liệu sự cố. Lỗ hổng phát hiện của
+   Suricata (đã ghi ở Kiểm thử 11), đưa vào mục 3.5.3, không sửa bằng prompt.
+4. Có tra cứu báo động giả nhiều trên nhiễu: `SURICATA ICMPv4 unknown code` → port_scan, `HTTP compression bomb`
+   → web_attack, `excessive header repetition` → dos; nhiều sự cố đi từ máy nạn nhân sang máy tấn công (gói phản hồi).
+5. Không tra cứu trả benign kèm mã T1046 (mâu thuẫn); prompt không dặn và `validate` không kiểm tra.
+6. Sự cố 18 (brute force SSH 17/12 07:24) không khớp đợt nào trong `attack_log.md` → hỏi TV1.
+
+**Sửa sau lần 3** (áp cho cả hai cấu hình để so sánh công bằng)
+- `validate`: benign được phép `mitigation` rỗng; benign phải có `attack_technique` null (thêm cho cấu hình không tra cứu,
+  bỏ mẹo điền tạm "T0000" trong `analyze_batch.py`).
+- Prompt không tra cứu: dặn benign thì mã null, mitigation rỗng.
+- Cả hai prompt thêm `NOISE_HINT` (định nghĩa trong `analyze_one.py`): sự cố chỉ có cảnh báo `SURICATA ...` hoặc
+  ping ICMP thì nghiêng về benign; dest_ports chỉ gồm cổng ngẫu nhiên cao thường là gói phản hồi.
+- Việc tiếp: chạy lại hai cấu hình, ghi "Lần 4".
+
+## Hạ tầng – 20/12/2026: hạn mức Groq và nhà cung cấp thứ hai
+
+- Groq gói miễn phí giới hạn 100 request/ngày cho `openai/gpt-oss-20b`; một vòng so sánh 2 cấu hình trên 30 sự cố
+  tốn ~100 request. Lần 4 (20/12) bị chặn giữa chừng → kết quả `_v2` bỏ, không dùng.
+- `agent/llm_provider.py`: chọn nhà cung cấp bằng `LLM_PROVIDER` trong `.env` — `groq` (mặc định, `GROQ_API_KEY`)
+  hoặc `cloudflare` (Workers AI, `@cf/openai/gpt-oss-20b`, cần `CF_ACCOUNT_ID`, `CF_API_TOKEN`, thư viện `openai`).
+  Cùng model gpt-oss-20b. Trường `model` của kết quả ghi rõ nhà cung cấp (vd. `cloudflare/openai/gpt-oss-20b`).
+  Nếu nhà cung cấp từ chối `reasoning_effort` / `response_format`, tự gọi lại không có chúng (in cảnh báo).
+- Quy tắc: so sánh hai cấu hình phải chạy trên **cùng một** nhà cung cấp; báo cáo ghi nhà cung cấp đã dùng.
+- `analyze_batch.py`: gặp 429 thì dừng và lưu phần đã xong; chạy lại cùng lệnh để tiếp tục (`--fresh` để làm lại);
+  `--ids` để chỉ chạy một số sự cố khi đang sửa prompt.
+
+## Lần 4 – 20/12/2026: sau khi sửa validate + NOISE_HINT, chạy trên Cloudflare Workers AI
+
+**Thiết lập:** như Lần 3, nhưng nhà cung cấp `cloudflare` (`@cf/openai/gpt-oss-20b`), cả hai cấu hình cùng nhà cung cấp.
+Kết quả: `data/results/cf_lab_nolookup.json`, `data/results/cf_lab_lookup.json`.
+
+| Chỉ số (12 sự cố có đáp án) | Không tra cứu | Có tra cứu |
+|---|---|---|
+| Loại tấn công đúng | 10/12 | 11/12 |
+| Mã ATT&CK đúng (kỹ thuật gốc) | 6/11 | 8/11 (10/11 nếu đáp án DoS là T1499.001) |
+| Sự cố lỗi / 30 | 1 (sự cố 30, model trả rỗng) | 0 |
+| Thời gian TB | 1,6 giây | 2,1 giây |
+| 18 sự cố không đáp án gán benign | 15 | 15 |
+
+**Nhận xét**
+1. NOISE_HINT có tác dụng: cấu hình có tra cứu gán benign 15/18 sự cố nhiễu (Lần 3: 4/18). Sự cố 8, 10 (ICMP), 21, 23
+   (header repetition) giờ là benign. Còn báo nhầm: 16 → web_attack, 17 → dos (đều là `SURICATA HTTP ...`).
+2. Sự cố 15 (benign) và 29 (SQLi time-based) cùng một cảnh báo; có tra cứu giờ gán cả hai là benign → đúng 15, sai 29.
+   Không tra cứu gán cả hai là web_attack. Cả hai cấu hình đều chỉ đúng được một trong hai — giới hạn dữ liệu.
+3. Không tra cứu vẫn bịa mã cho web (T1071.001, T1055) và chỉ ra mã cha T1499 cho SYN flood; có tra cứu chọn T1190
+   và T1499.001.
+4. Lưu ý so sánh với Lần 3: khác cả prompt lẫn nhà cung cấp (Groq → Cloudflare), nên không tách được ảnh hưởng của
+   từng thay đổi. So sánh trong cùng Lần 4 (hai cấu hình cùng nhà cung cấp) mới công bằng.
+5. Chưa xử lý: sự cố 7 (có thể là Nmap -O chưa ghi log) bị gán benign ở cả hai cấu hình — chờ TV1 xác nhận.
