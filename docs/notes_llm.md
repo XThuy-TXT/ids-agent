@@ -207,8 +207,6 @@ Kết quả: `data/results/cf_lab_nolookup.json`, `data/results/cf_lab_lookup.js
 4. Lưu ý so sánh với Lần 3: khác cả prompt lẫn nhà cung cấp (Groq → Cloudflare), nên không tách được ảnh hưởng của
    từng thay đổi. So sánh trong cùng Lần 4 (hai cấu hình cùng nhà cung cấp) mới công bằng.
 5. Chưa xử lý: sự cố 7 (có thể là Nmap -O chưa ghi log) bị gán benign ở cả hai cấu hình — chờ TV1 xác nhận.
-<<<<<<< Updated upstream
-=======
 
 ## Chấm lại Lần 4 – 21/12/2026: đáp án mới của TV1 (commit 8eaf101), không gọi LLM lại
 
@@ -232,4 +230,3 @@ Kết quả: `data/results/cf_lab_nolookup.json`, `data/results/cf_lab_lookup.js
 - `agent/llm_provider.py` chỉ còn Cloudflare (`@cf/openai/gpt-oss-20b`), cần `CF_ACCOUNT_ID`, `CF_API_TOKEN`
   trong `.env`; dòng `LLM_PROVIDER` không còn tác dụng. Xóa `agent/llm_client.py` (script thử Groq tuần 1).
 - Các mục Lần 1–3 ở trên vẫn giữ nguyên làm lịch sử (chạy qua Groq); số liệu chính thức là Lần 4 (Cloudflare).
->>>>>>> Stashed changes
