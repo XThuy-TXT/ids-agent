@@ -9,7 +9,7 @@ import sys
 
 import llm_provider
 
-MODEL = llm_provider.MODEL_LABEL  # ví dụ "groq/openai/gpt-oss-20b", ghi vào trường model của kết quả
+MODEL = llm_provider.MODEL_LABEL  # "cloudflare/openai/gpt-oss-20b", ghi vào trường model của kết quả
 
 # Chỉnh danh sách nhãn ở đây khi nhóm chốt.
 ATTACK_TYPES = ["port_scan", "ssh_bruteforce", "web_attack", "dos", "benign"]

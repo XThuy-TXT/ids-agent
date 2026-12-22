@@ -224,3 +224,9 @@ Kết quả: `data/results/cf_lab_nolookup.json`, `data/results/cf_lab_lookup.js
 
 - Có tra cứu sai loại ở sự cố 7 (Nmap dò OS chỉ sinh cảnh báo `SURICATA ...` → bị NOISE_HINT kéo về benign) và 29
   (SQLi time-based, cùng cảnh báo với sự cố benign 15). Hai trường hợp này đưa vào mục 3.5.3.
+
+## Hạ tầng – 22/12/2026: bỏ Groq, chỉ dùng Cloudflare Workers AI
+
+- `agent/llm_provider.py` chỉ còn Cloudflare (`@cf/openai/gpt-oss-20b`), cần `CF_ACCOUNT_ID`, `CF_API_TOKEN`
+  trong `.env`; dòng `LLM_PROVIDER` không còn tác dụng. Xóa `agent/llm_client.py` (script thử Groq tuần 1).
+- Các mục Lần 1–3 ở trên vẫn giữ nguyên làm lịch sử (chạy qua Groq); số liệu chính thức là Lần 4 (Cloudflare).

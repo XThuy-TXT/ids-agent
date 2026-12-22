@@ -94,7 +94,7 @@ def main():
             note = (note + "; " if note else "") + error
         rows.append(f"| {iid} | {ans['attack_type']} | {got_type} | {type_mark} "
                     f"| {ans['attack_technique'] or '-'} | {got_tech} | {tech_mark} | {note} |")
-        time.sleep(1)  # nghỉ 1 giây giữa các lần gọi để không chạm giới hạn của Groq
+        time.sleep(1)  # nghỉ 1 giây giữa các lần gọi để không chạm hạn mức của nhà cung cấp LLM
 
     conn.close()
     lines = [
