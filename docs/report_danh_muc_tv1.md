@@ -13,9 +13,10 @@
 
 ## Danh mục hình vẽ (phần TV1)
 
-*Chưa có hình vẽ minh hoạ — đề xuất bổ sung 2 hình trước khi nộp:*
-1. Sơ đồ kiến trúc lab (Kali – Ubuntu/Suricata – mạng Host-only) — minh hoạ mục 3.1.
-2. Sơ đồ luồng xử lý pipeline (đọc log → gom sự cố → nạp CSDL → agent phân tích → dashboard) — minh hoạ mục 2.3.
+| Vị trí | Tên hình | File |
+|---|---|---|
+| 3.1 | Sơ đồ kiến trúc lab thực nghiệm (Kali – Ubuntu/Suricata – mạng Host-only) | `lab_architecture.png` (đã chèn vào Word) |
+| 2.3 | Sơ đồ luồng xử lý pipeline (đọc log → gom sự cố → nạp CSDL → agent → dashboard) | `pipeline_flow.png` (đã chèn vào Word) |
 
 ## Từ viết tắt liên quan tới phần TV1
 
