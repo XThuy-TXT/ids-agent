@@ -37,3 +37,8 @@ pyvenv.cfg
 Thumbs.db
 # Du lieu MITRE ATT&CK (file lon, khong commit)
 data/attack/
+
+alerts_tmp.csv
+incidents_tmp.json
+analyses_tmp.json
+demo_eve_final.json
