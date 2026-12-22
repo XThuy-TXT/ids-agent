@@ -14,7 +14,7 @@ Sự cố bị lỗi ghi riêng vào <tên file>.errors.json, không làm dừng
 Hết hạn mức (lỗi 429): dừng ngay, lưu phần đã xong. Chạy lại đúng lệnh đó (sau khi hạn mức hồi)
 thì bỏ qua các sự cố đã có kết quả trong file -o và chạy tiếp phần còn lại. Thêm --fresh để chạy lại từ đầu.
 Chỉ chạy một số sự cố: --ids 7,8,9 (tiết kiệm hạn mức khi đang sửa prompt).
-Nhà cung cấp LLM (groq / cloudflare) chọn bằng LLM_PROVIDER trong .env, xem agent/llm_provider.py.
+LLM gọi qua Cloudflare Workers AI, cấu hình trong .env, xem agent/llm_provider.py.
 """
 import argparse
 import json
@@ -143,8 +143,7 @@ def main():
     print(f"Kết quả: {out}" + (f"\nLỗi: {err_path}" if errors else ""))
     if stopped:
         print(f"\nDỪNG VÌ HẾT HẠN MỨC, còn {remaining} sự cố chưa chạy. Thông báo của nhà cung cấp:\n{stopped}")
-        print("Chờ hạn mức hồi rồi chạy lại đúng lệnh này để tiếp tục, "
-              "hoặc đổi LLM_PROVIDER trong .env (nhưng so sánh hai cấu hình phải cùng nhà cung cấp).")
+        print("Chờ hạn mức hồi rồi chạy lại đúng lệnh này để tiếp tục.")
         raise SystemExit(2)
 
 

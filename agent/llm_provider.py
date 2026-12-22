@@ -1,50 +1,34 @@
-"""Chọn nhà cung cấp LLM cho agent: Groq hoặc Cloudflare Workers AI, cùng model gpt-oss-20b.
+"""Gọi LLM cho agent qua Cloudflare Workers AI, model gpt-oss-20b (@cf/openai/gpt-oss-20b).
 
-Chọn bằng dòng LLM_PROVIDER trong file .env (mặc định groq):
-    LLM_PROVIDER=groq          cần GROQ_API_KEY
-    LLM_PROVIDER=cloudflare    cần CF_ACCOUNT_ID và CF_API_TOKEN, và thư viện openai (pip install openai)
+Cần trong file .env: CF_ACCOUNT_ID, CF_API_TOKEN; cần thư viện openai (pip install openai).
+Cloudflare có endpoint tương thích OpenAI nên dùng thư viện openai, chỉ đổi base_url.
 
-Cả hai đều dùng giao diện chat.completions kiểu OpenAI, nên code agent gọi chung hàm chat().
-Lưu ý: so sánh hai cấu hình agent phải chạy trên cùng một nhà cung cấp; kết quả ghi rõ nhà cung cấp
-ở trường model (ví dụ "groq/openai/gpt-oss-20b").
+Lịch sử: Lần 1–3 trong docs/notes_llm.md chạy qua Groq; từ 22/12/2026 nhóm chỉ dùng Cloudflare.
+Trường model của kết quả ghi rõ nhà cung cấp, ví dụ "cloudflare/openai/gpt-oss-20b".
 """
 import os
 import sys
 
+import openai
 from dotenv import load_dotenv
 
 load_dotenv()
 
-PROVIDER = os.getenv("LLM_PROVIDER", "groq").strip().lower()
-
-if PROVIDER == "groq":
-    import groq
-
-    MODEL = "openai/gpt-oss-20b"
-    _client = groq.Groq(api_key=os.getenv("GROQ_API_KEY"))
-    API_ERRORS = (groq.APIError,)
-    RATE_LIMIT_ERRORS = (groq.RateLimitError,)
-    _BAD_REQUEST = groq.BadRequestError
-elif PROVIDER == "cloudflare":
-    import openai
-
-    MODEL = "@cf/openai/gpt-oss-20b"
-    account_id, token = os.getenv("CF_ACCOUNT_ID"), os.getenv("CF_API_TOKEN")
-    if not account_id or not token:
-        raise SystemExit("LLM_PROVIDER=cloudflare cần CF_ACCOUNT_ID và CF_API_TOKEN trong .env")
-    _client = openai.OpenAI(
-        api_key=token,
-        base_url=f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1",
-    )
-    API_ERRORS = (openai.APIError,)
-    RATE_LIMIT_ERRORS = (openai.RateLimitError,)
-    _BAD_REQUEST = openai.BadRequestError
-else:
-    raise SystemExit(f"LLM_PROVIDER không hợp lệ: {PROVIDER!r} (chọn groq hoặc cloudflare)")
-
+PROVIDER = "cloudflare"
+MODEL = "@cf/openai/gpt-oss-20b"
 MODEL_LABEL = f"{PROVIDER}/{MODEL.removeprefix('@cf/')}"
 
-# Một số tham số Groq nhận nhưng nhà cung cấp khác có thể không nhận. Nếu bị từ chối (400),
+_account_id, _token = os.getenv("CF_ACCOUNT_ID"), os.getenv("CF_API_TOKEN")
+if not _account_id or not _token:
+    raise SystemExit("Thiếu CF_ACCOUNT_ID hoặc CF_API_TOKEN trong .env")
+_client = openai.OpenAI(
+    api_key=_token,
+    base_url=f"https://api.cloudflare.com/client/v4/accounts/{_account_id}/ai/v1",
+)
+API_ERRORS = (openai.APIError,)
+RATE_LIMIT_ERRORS = (openai.RateLimitError,)
+
+# Cloudflare có thể không nhận reasoning_effort / response_format. Nếu bị từ chối (400),
 # gọi lại không có chúng và nhớ lại cho các lần sau. Prompt vẫn yêu cầu trả JSON nên vẫn đọc được.
 _compat = False
 
@@ -71,11 +55,11 @@ def chat(messages, json_mode=False, tools=None):
         kwargs = _strip_optional(kwargs)
     try:
         resp = _client.chat.completions.create(**kwargs)
-    except _BAD_REQUEST as e:
+    except openai.BadRequestError as e:
         if _compat:
             raise
         _compat = True
-        print(f"[llm_provider] {PROVIDER} từ chối tham số tùy chọn ({e}); "
+        print(f"[llm_provider] Cloudflare từ chối tham số tùy chọn ({e}); "
               "gọi lại không có reasoning_effort/response_format.", file=sys.stderr)
         resp = _client.chat.completions.create(**_strip_optional(kwargs))
     return resp.choices[0].message

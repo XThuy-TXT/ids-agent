@@ -207,3 +207,29 @@ Kết quả: `data/results/cf_lab_nolookup.json`, `data/results/cf_lab_lookup.js
 4. Lưu ý so sánh với Lần 3: khác cả prompt lẫn nhà cung cấp (Groq → Cloudflare), nên không tách được ảnh hưởng của
    từng thay đổi. So sánh trong cùng Lần 4 (hai cấu hình cùng nhà cung cấp) mới công bằng.
 5. Chưa xử lý: sự cố 7 (có thể là Nmap -O chưa ghi log) bị gán benign ở cả hai cấu hình — chờ TV1 xác nhận.
+<<<<<<< Updated upstream
+=======
+
+## Chấm lại Lần 4 – 21/12/2026: đáp án mới của TV1 (commit 8eaf101), không gọi LLM lại
+
+- TV1 sửa đáp án SYN flood T1498 → T1499.001; xác nhận sự cố 7 là Nmap dò OS sơ bộ (port_scan, T1046) và sự cố 18 là
+  Hydra chạy thử khi đồng hồ lệch (ssh_bruteforce, T1110). Có đáp án: 14 sự cố (trước 12); benign: 17.
+- Lệnh: `python agent/score_lab.py data/results/cf_lab_nolookup.json data/results/cf_lab_lookup.json`
+
+| Chỉ số (Cloudflare) | Không tra cứu | Có tra cứu |
+|---|---|---|
+| Loại tấn công đúng | 11/14 | 12/14 |
+| Mã ATT&CK đúng (kỹ thuật gốc) | 9/13 | 11/13 |
+| Sự cố lỗi / 30 | 1 | 0 |
+| Cảnh báo giả / 17 benign (chỉ Suricata: 17/17) | 3 → giảm 82% | 2 → giảm 88% |
+| Thời gian TB | 1,6 giây | 2,1 giây |
+
+- Có tra cứu sai loại ở sự cố 7 (Nmap dò OS chỉ sinh cảnh báo `SURICATA ...` → bị NOISE_HINT kéo về benign) và 29
+  (SQLi time-based, cùng cảnh báo với sự cố benign 15). Hai trường hợp này đưa vào mục 3.5.3.
+
+## Hạ tầng – 22/12/2026: bỏ Groq, chỉ dùng Cloudflare Workers AI
+
+- `agent/llm_provider.py` chỉ còn Cloudflare (`@cf/openai/gpt-oss-20b`), cần `CF_ACCOUNT_ID`, `CF_API_TOKEN`
+  trong `.env`; dòng `LLM_PROVIDER` không còn tác dụng. Xóa `agent/llm_client.py` (script thử Groq tuần 1).
+- Các mục Lần 1–3 ở trên vẫn giữ nguyên làm lịch sử (chạy qua Groq); số liệu chính thức là Lần 4 (Cloudflare).
+>>>>>>> Stashed changes
