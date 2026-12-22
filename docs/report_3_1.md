@@ -1,0 +1,12 @@
+# 3.1. Xây dựng môi trường lab và các kịch bản tấn công
+
+**Môi trường thực nghiệm**: lab mạng cô lập dựng trên VirtualBox, chế độ mạng Host-only, gồm máy tấn công Kali Linux (192.168.56.102) và máy nạn nhân Ubuntu Server (192.168.56.101) cài Suricata 8.0.8 (bộ luật ET Open), chạy thêm dịch vụ SSH và ứng dụng web DVWA. Thời gian hai máy được đồng bộ qua Chrony; trong quá trình kiểm thử, nhóm phát hiện và khắc phục một sự cố lệch đồng hồ ~11 tiếng do vô tình tắt Chrony, từ đó rút kinh nghiệm luôn kiểm tra đồng bộ thời gian trước mỗi đợt kiểm thử.
+
+**Các kịch bản tấn công** được thực hiện theo 4 nhóm, mỗi nhóm kiểm thử nhiều biến thể về công cụ/tham số nhằm khảo sát ranh giới phát hiện của Suricata:
+
+- *Quét cổng (Nmap)*: từ quét cơ bản (được phát hiện qua 8 loại luật ET SCAN) đến 7 biến thể kỹ thuật/tốc độ khác nhau (SYN scan, Connect scan, quét dịch vụ, quét UDP, quét chậm `-T2`, quét toàn bộ 65535 cổng). Kết quả cho thấy quét nhanh trên dải cổng vừa phải bị phát hiện tốt, nhưng quét chậm, quét UDP và quét toàn dải cổng ở tốc độ mặc định đều né được hoàn toàn bộ luật hiện có.
+- *Dò mật khẩu SSH (Hydra)*: từ kiểm thử cơ bản (phát hiện qua luật ET SCAN LibSSH BruteForce) đến 5 biến thể về số luồng, danh sách tài khoản và độ dài wordlist. Kết quả cho thấy brute force nhiều luồng bị phát hiện tốt và còn kích hoạt cơ chế phòng thủ riêng của OpenSSH (PerSourcePenalties), nhưng brute force 1 luồng (tốc độ chậm) né được toàn bộ luật.
+- *Tấn công ứng dụng web (SQL Injection trên DVWA)*: kiểm thử UNION-based (phát hiện qua luật mang sẵn metadata MITRE T1190), boolean-based, error-based, time-based blind (đều né được luật) và tấn công tự động bằng sqlmap (bị phát hiện rất mạnh nhờ dấu hiệu nhận diện công cụ).
+- *Từ chối dịch vụ (DoS SYN Flood bằng hping3)*: bộ luật mặc định không có luật ngưỡng phát hiện tường minh, chỉ sinh khối lượng lớn cảnh báo bất thường giao thức; nhóm đã viết bổ sung một luật ngưỡng riêng (đếm số gói SYN theo đích trong 5 giây) để phát hiện tường minh loại tấn công này, kiểm chứng với nhiều thời lượng tấn công khác nhau.
+
+Song song với các kịch bản tấn công, nhóm cũng thu thập lưu lượng hợp lệ (đăng nhập SSH, duyệt web bình thường) làm dữ liệu đối chứng (benign), phục vụ đánh giá tỉ lệ cảnh báo giả. Toàn bộ kết quả — thời gian, địa chỉ IP, công cụ, luật/SID kích hoạt — được ghi lại thành bảng nhãn đối chiếu thủ công, là căn cứ "đáp án đúng" (ground truth) để đánh giá định lượng pipeline và agent ở các chương sau.
