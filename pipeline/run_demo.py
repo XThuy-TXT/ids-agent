@@ -36,6 +36,7 @@ import load_analyses  # noqa: E402
 import load_incidents  # noqa: E402
 
 import llm_provider  # noqa: E402  (agent/)
+from analyze_batch import QuotaExceeded  # noqa: E402
 
 TMP_CSV = BASE_DIR / "alerts_tmp.csv"
 TMP_INCIDENTS = BASE_DIR / "incidents_tmp.json"
@@ -59,6 +60,18 @@ def next_incident_id(conn):
 def already_analyzed(conn, incident_id):
     row = conn.execute("SELECT 1 FROM analyses WHERE incident_id=?", (incident_id,)).fetchone()
     return row is not None
+
+
+def analyze_with_retry(analyze, inc):
+    """Phan tich 1 su co. Neu ket qua hong (JSON sai hoac validate bao loi)
+    thi hoi lai model dung 1 lan. Khong bat loi het han muc: de no bay len
+    cho vong lap ben ngoai dung nhu cu."""
+    result, error, trace = analyze(inc)
+    if error:
+        print(f"  Su co {inc['incident_id']} loi lan 1 ({error}), thu lai 1 lan...")
+        time.sleep(1)
+        result, error, trace = analyze(inc)
+    return result, error, trace
 
 
 def main():
@@ -125,8 +138,8 @@ def main():
     for inc in to_analyze:
         print(f"Dang phan tich su co {inc['incident_id']} ({inc['src_ip']} -> {inc['dst_ip']})...")
         try:
-            result, error, _trace = analyze(inc)
-        except llm_provider.RATE_LIMIT_ERRORS as e:
+            result, error, _trace = analyze_with_retry(analyze, inc)
+        except (*llm_provider.RATE_LIMIT_ERRORS, QuotaExceeded) as e:
             print(f"Het han muc nha cung cap LLM, dung lai: {e}")
             break
         except llm_provider.API_ERRORS as e:
