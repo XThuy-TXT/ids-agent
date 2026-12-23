@@ -56,17 +56,26 @@ python app\evaluate.py --labels data\sample\labels_fake.json `
     --run "Chỉ Suricata=data\results\baseline_fake.json" `
     --run "Agent=data\results\agent.json"
 
-# Dữ liệu lab: đáp án theo đợt tấn công (labels_lab.json của TV1) cần thêm --incidents; ghi bảng cho báo cáo
-python app\evaluate.py --labels data\labels_lab.json --incidents data\sample\incidents_lab.json `
+# Đánh giá chính thức trên dữ liệu lab (docs/results_v1.md): đáp án đã ghép của TV1,
+# cảnh báo giả tính giống agent/score_lab.py. Chú ý: --out ghi đè cả phần nhận xét viết tay.
+python app\baseline_suricata.py data\sample\incidents_lab.json -o data\results\baseline.json
+python app\evaluate.py --labels data\sample\matched_lab.json --alert-all "Chỉ Suricata" `
     --run "Chỉ Suricata=data\results\baseline.json" `
-    --run "Agent không tra cứu=data\results\agent_nolookup.json" `
-    --run "Agent có tra cứu=data\results\agent_lookup.json" `
-    --out docs\results_v1.md
+    --run "Agent không tra cứu=data\results\cf_lab_nolookup.json" `
+    --run "Agent có tra cứu=data\results\cf_lab_lookup.json"
 
 # Lịch sử một IP nguồn (công cụ cho agent)
 python app\queries.py 192.168.56.10 --before 5
 ```
 Định dạng đáp án và kết quả: `docs/schema.md`.
+
+## Demo phát lại (không cần lab, mạng hay hạn mức LLM)
+```powershell
+python app\demo_replay.py                          # nạp sẵn 30 sự cố + kết quả agent
+python app\demo_replay.py --hold 26,28,30 --every 20  # đưa dần 3 sự cố vào để trình diễn tự làm mới
+python -m streamlit run app\dashboard.py
+```
+Kịch bản bấm khoảng 5 phút: `docs/demo_script.md`.
 
 ## Thành viên
 - TV1: lab, Suricata, pipeline

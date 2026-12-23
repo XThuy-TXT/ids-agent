@@ -96,12 +96,19 @@ def load_alerts(conn, eve_path: Path) -> tuple[int, int, int]:
             _int_or_none(r.dest_port), r.proto, _int_or_none(r.signature_id),
             r.signature, r.category or None, _int_or_none(r.severity),
         ))
+    # Khong dua vao UNIQUE cua bang: SQLite coi hai NULL la khac nhau, nen canh bao ICMP
+    # (khong co cong) bi nhan doi moi lan nap lai. So sanh bang IS de NULL khop NULL.
     conn.executemany(
         """
-        INSERT OR IGNORE INTO alerts
+        INSERT INTO alerts
             (incident_id, ts, src_ip, src_port, dest_ip, dest_port, proto,
              signature_id, signature, category, severity)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11
+        WHERE NOT EXISTS (
+            SELECT 1 FROM alerts
+            WHERE incident_id = ?1 AND ts = ?2 AND signature_id IS ?8
+              AND src_port IS ?4 AND dest_port IS ?6
+        )
         """,
         rows,
     )

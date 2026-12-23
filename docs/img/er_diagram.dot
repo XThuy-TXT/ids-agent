@@ -1,0 +1,45 @@
+digraph ER {
+  graph [rankdir=LR, fontname="DejaVu Sans", nodesep=0.6, ranksep=1.1, pad=0.3];
+  node  [shape=plaintext, fontname="DejaVu Sans", fontsize=11];
+  edge  [fontname="DejaVu Sans", fontsize=10, color="#555555", arrowhead=none];
+  incidents [label=<
+<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#333333">
+<TR><TD BGCOLOR="#D9E7F5" COLSPAN="2"><B>incidents</B></TD></TR>
+<TR><TD ALIGN="LEFT"><U>incident_id</U></TD><TD ALIGN="LEFT" PORT="pk">INTEGER PK</TD></TR>
+<TR><TD ALIGN="LEFT">src_ip, dst_ip</TD><TD ALIGN="LEFT">TEXT</TD></TR>
+<TR><TD ALIGN="LEFT">start_time, end_time</TD><TD ALIGN="LEFT">TEXT (ISO 8601)</TD></TR>
+<TR><TD ALIGN="LEFT">alert_count</TD><TD ALIGN="LEFT">INTEGER ≥ 0</TD></TR>
+<TR><TD ALIGN="LEFT">signatures</TD><TD ALIGN="LEFT">TEXT (JSON)</TD></TR>
+<TR><TD ALIGN="LEFT">dest_ports</TD><TD ALIGN="LEFT">TEXT (JSON)</TD></TR>
+<TR><TD ALIGN="LEFT">context</TD><TD ALIGN="LEFT">TEXT (JSON)</TD></TR>
+</TABLE>>];
+  analyses [label=<
+<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#333333">
+<TR><TD BGCOLOR="#E2F1EA" COLSPAN="2"><B>analyses</B></TD></TR>
+<TR><TD ALIGN="LEFT"><U>analysis_id</U></TD><TD ALIGN="LEFT">INTEGER PK</TD></TR>
+<TR><TD ALIGN="LEFT" PORT="fk"><I>incident_id</I></TD><TD ALIGN="LEFT">INTEGER FK, UNIQUE</TD></TR>
+<TR><TD ALIGN="LEFT">attack_type</TD><TD ALIGN="LEFT">TEXT (5 giá trị)</TD></TR>
+<TR><TD ALIGN="LEFT">severity</TD><TD ALIGN="LEFT">TEXT (low/medium/high)</TD></TR>
+<TR><TD ALIGN="LEFT">attack_technique</TD><TD ALIGN="LEFT">TEXT</TD></TR>
+<TR><TD ALIGN="LEFT">mitigation_ids</TD><TD ALIGN="LEFT">TEXT (JSON)</TD></TR>
+<TR><TD ALIGN="LEFT">mitigation, explanation</TD><TD ALIGN="LEFT">TEXT</TD></TR>
+<TR><TD ALIGN="LEFT">model</TD><TD ALIGN="LEFT">TEXT</TD></TR>
+<TR><TD ALIGN="LEFT">processing_ms</TD><TD ALIGN="LEFT">INTEGER</TD></TR>
+<TR><TD ALIGN="LEFT">status</TD><TD ALIGN="LEFT">TEXT (pending/confirmed/rejected)</TD></TR>
+<TR><TD ALIGN="LEFT">created_at, reviewed_at</TD><TD ALIGN="LEFT">TEXT</TD></TR>
+</TABLE>>];
+  alerts [label=<
+<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#333333">
+<TR><TD BGCOLOR="#FBF1DC" COLSPAN="2"><B>alerts</B></TD></TR>
+<TR><TD ALIGN="LEFT"><U>alert_id</U></TD><TD ALIGN="LEFT">INTEGER PK</TD></TR>
+<TR><TD ALIGN="LEFT" PORT="fk"><I>incident_id</I></TD><TD ALIGN="LEFT">INTEGER FK</TD></TR>
+<TR><TD ALIGN="LEFT">ts</TD><TD ALIGN="LEFT">TEXT (ISO 8601)</TD></TR>
+<TR><TD ALIGN="LEFT">src_ip, src_port</TD><TD ALIGN="LEFT">TEXT, INTEGER</TD></TR>
+<TR><TD ALIGN="LEFT">dest_ip, dest_port</TD><TD ALIGN="LEFT">TEXT, INTEGER</TD></TR>
+<TR><TD ALIGN="LEFT">proto</TD><TD ALIGN="LEFT">TEXT</TD></TR>
+<TR><TD ALIGN="LEFT">signature_id, signature</TD><TD ALIGN="LEFT">INTEGER, TEXT</TD></TR>
+<TR><TD ALIGN="LEFT">category, severity</TD><TD ALIGN="LEFT">TEXT, INTEGER</TD></TR>
+</TABLE>>];
+  incidents:pk:e -> analyses:fk:w [taillabel="1", headlabel="0..1", label="được phân tích bởi"];
+  incidents:pk:e -> alerts:fk:w [headlabel="n", label="gồm các cảnh báo"];
+}

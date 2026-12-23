@@ -82,6 +82,9 @@ def analyze(inc: dict) -> dict:
     t0 = time.perf_counter()
     attack_type, explanation = classify_incident(inc)
     severity, technique, mit_ids, mitigation = DEFAULTS[attack_type]
+    # SYN flood lam can bang ket noi TCP cua may dich: T1499.001 OS Exhaustion Flood (nhom chot 21/12)
+    if attack_type == "dos" and any("SYN" in s.upper() for s in inc.get("signatures", [])):
+        technique = "T1499.001"
     ms = int(round((time.perf_counter() - t0) * 1000))
     return {
         "incident_id": inc["incident_id"],

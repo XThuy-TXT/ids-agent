@@ -1,0 +1,22 @@
+digraph A {
+  graph [rankdir=LR, fontname="DejaVu Sans", nodesep=0.45, ranksep=0.55, pad=0.3, newrank=true];
+  node  [shape=box, style="rounded,filled", fillcolor="white", color="#555555", fontname="DejaVu Sans", fontsize=11, margin="0.18,0.1"];
+  edge  [fontname="DejaVu Sans", fontsize=9.5, color="#555555"];
+  lab   [label=<<B>Lab máy ảo</B><BR/>Kali → Ubuntu<BR/>(SSH, DVWA)>];
+  suri  [label=<<B>Suricata 8.0.8</B><BR/>ET Open + local.rules>];
+  pipe  [label=<<B>Pipeline</B><BR/>parse_eve.py<BR/>group_incidents.py>];
+  db    [shape=cylinder, label=<<B>SQLite ids.db</B><BR/>incidents · alerts<BR/>analyses>];
+  agent [fillcolor="#D9E7F5", color="#2B6CB0", penwidth=1.6, label=<<B>AI agent</B><BR/>gpt-oss-20b<BR/>(Cloudflare)>];
+  tech  [label=<<B>techniques.json</B><BR/>19 kỹ thuật ATT&amp;CK>];
+  dash  [label=<<B>Dashboard</B><BR/>Streamlit>];
+  op    [shape=plain, label=<<B>Người vận hành</B><BR/>Xác nhận / Bác bỏ>];
+  lab -> suri [label="lưu lượng"];
+  suri -> pipe [label="eve.json"];
+  pipe -> db [label="sự cố,\ncảnh báo gốc"];
+  db -> agent [label="sự cố\nchưa phân tích"];
+  agent -> db [label="kết quả\npending"];
+  agent -> tech [dir=both, label="lookup_attack", style=dashed];
+  db -> dash; dash -> db [label="status,\nreviewed_at"];
+  dash -> op [dir=both];
+  {rank=same; db; tech}
+}
