@@ -30,6 +30,7 @@ def init_db(conn: sqlite3.Connection, reset: bool = False) -> None:
             DROP TABLE IF EXISTS incidents;
             """
         )
+    dedupe_alerts(conn)  # phai chay truoc schema.sql, vi chi muc ux_alerts_dedup bao loi neu con dong trung
     conn.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
     migrate(conn)
     conn.commit()
@@ -53,3 +54,21 @@ def migrate(conn: sqlite3.Connection) -> None:
         for name, ddl in columns:
             if name not in existing:
                 conn.execute(f"ALTER TABLE {table} ADD COLUMN {name} {ddl}")
+
+
+def dedupe_alerts(conn: sqlite3.Connection) -> int:
+    """Xoa canh bao goc bi nap trung (loi cu: cong NULL lot qua UNIQUE). Tra ve so dong da xoa."""
+    has_table = conn.execute(
+        "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'alerts'"
+    ).fetchone()
+    if not has_table:
+        return 0
+    cur = conn.execute(
+        """
+        DELETE FROM alerts WHERE rowid NOT IN (
+            SELECT MIN(rowid) FROM alerts
+            GROUP BY incident_id, ts, signature_id, IFNULL(src_port, -1), IFNULL(dest_port, -1)
+        )
+        """
+    )
+    return cur.rowcount

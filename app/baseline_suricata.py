@@ -38,6 +38,8 @@ DEFAULTS = {
                        "Khóa IP sau nhiều lần đăng nhập sai (fail2ban), dùng khóa SSH, mật khẩu mạnh."),
     "web_attack": ("high", "T1190", ["M1050", "M1051", "M1016"],
                    "Bật WAF chặn payload, vá ứng dụng web, quét lỗ hổng định kỳ."),
+    # T1498 chi la ma mac dinh cho DoS mang chung (vd NTP DDoS); luat SYN flood duoc doi
+    # sang T1499.001 trong analyze() ben duoi, khop dap an nhom chot 21/12.
     "dos": ("high", "T1498", ["M1037"],
             "Lọc lưu lượng ở biên: chặn IP nguồn, giới hạn tốc độ."),
     "benign": ("low", None, [], "Không cần xử lý."),
