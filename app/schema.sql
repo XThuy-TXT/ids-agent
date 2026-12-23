@@ -63,3 +63,9 @@ CREATE TABLE IF NOT EXISTS alerts (
 );
 
 CREATE INDEX IF NOT EXISTS idx_alerts_incident ON alerts(incident_id);
+
+-- Chong trung canh bao goc ke ca khi cong la NULL (canh bao ICMP): UNIQUE cua bang
+-- coi hai NULL la khac nhau nen khong chan duoc. app/db.py xoa dong trung cu truoc
+-- khi tao chi muc nay, nen CSDL da bi trung van nang cap duoc ma khong loi.
+CREATE UNIQUE INDEX IF NOT EXISTS ux_alerts_dedup
+ON alerts(incident_id, ts, signature_id, IFNULL(src_port, -1), IFNULL(dest_port, -1));

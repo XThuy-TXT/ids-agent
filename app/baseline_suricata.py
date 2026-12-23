@@ -38,6 +38,8 @@ DEFAULTS = {
                        "Khóa IP sau nhiều lần đăng nhập sai (fail2ban), dùng khóa SSH, mật khẩu mạnh."),
     "web_attack": ("high", "T1190", ["M1050", "M1051", "M1016"],
                    "Bật WAF chặn payload, vá ứng dụng web, quét lỗ hổng định kỳ."),
+    # T1498 chi la ma mac dinh cho DoS mang chung (vd NTP DDoS); luat SYN flood duoc doi
+    # sang T1499.001 trong analyze() ben duoi, khop dap an nhom chot 21/12.
     "dos": ("high", "T1498", ["M1037"],
             "Lọc lưu lượng ở biên: chặn IP nguồn, giới hạn tốc độ."),
     "benign": ("low", None, [], "Không cần xử lý."),
@@ -82,6 +84,9 @@ def analyze(inc: dict) -> dict:
     t0 = time.perf_counter()
     attack_type, explanation = classify_incident(inc)
     severity, technique, mit_ids, mitigation = DEFAULTS[attack_type]
+    # SYN flood lam can bang ket noi TCP cua may dich: T1499.001 OS Exhaustion Flood (nhom chot 21/12)
+    if attack_type == "dos" and any("SYN" in s.upper() for s in inc.get("signatures", [])):
+        technique = "T1499.001"
     ms = int(round((time.perf_counter() - t0) * 1000))
     return {
         "incident_id": inc["incident_id"],

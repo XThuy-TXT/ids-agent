@@ -16,13 +16,28 @@ Vi du:
     # doc thang ket qua dang nam trong CSDL
     python app/evaluate.py --labels data/sample/labels_fake.json --run "Trong CSDL=app/ids.db"
 
-Dap an co 2 dang (tu nhan biet):
+    # Danh gia chinh thuc (ke hoach nuoc rut): dap an da ghep cua TV1, chi so canh bao gia giong agent/score_lab.py
+    python app/evaluate.py --labels data/sample/matched_lab.json --alert-all "Chỉ Suricata" ^
+        --run "Chỉ Suricata=data/results/baseline.json" ^
+        --run "Agent không tra cứu=data/results/cf_lab_nolookup.json" ^
+        --run "Agent có tra cứu=data/results/cf_lab_lookup.json" --out docs/results_v1.md
+
+Dap an co 3 dang (tu nhan biet):
   1. Theo tung su co:  [{"incident_id": 1, "attack_type": "port_scan", "attack_technique": "T1046"}, ...]
   2. Theo dot tan cong (labels_lab.json cua TV1), can them --incidents:
      [{"src_ip": "...", "dst_ip": "...", "start": "2026-12-03T17:36:32", "end": "...",
        "attack_type": "port_scan", "attack_technique": "T1046"}, ...]
      Su co duoc gan dap an cua dot co cung cap IP va khoang thoi gian chong len nhau.
      Su co khong khop dot nao => benign (canh bao gia).
+  3. Da ghep san (matched_lab.json cua TV1): moi su co co ground_truth_attack_type / ground_truth_technique.
+     Gia tri null = su co khong khop dot nao trong attack_log: khong cham dung/sai loai, nhung tinh la benign
+     khi dem canh bao gia.
+
+Canh bao gia (giong agent/score_lab.py): su co benign (dap an benign hoac null) ma cau hinh gan la tan cong;
+su co loi / khong co ket qua cung tinh la canh bao gia. Cau hinh trong --alert-all (vd "Chỉ Suricata") bao
+canh bao cho moi su co, nen moi su co benign deu la canh bao gia. Muc giam = (canh bao gia cua cau hinh
+--alert-all - cua cau hinh dang xet) / canh bao gia cua cau hinh --alert-all.
+Ket qua .json co file <ten>.errors.json di kem (analyze_batch.py) thi cac su co trong do tinh la loi.
 """
 from __future__ import annotations
 
@@ -96,6 +111,11 @@ def load_predictions(path: Path, name: str) -> Dict[int, dict]:
     else:
         rows = json.loads(path.read_text(encoding="utf-8"))
     preds = {}
+    err_path = path.with_suffix(".errors.json")
+    if path.suffix == ".json" and err_path.exists():
+        for e in json.loads(err_path.read_text(encoding="utf-8")):
+            preds[int(e["incident_id"])] = {"attack_type": None, "attack_technique": None,
+                                            "processing_ms": None, "error": True}
     for r in rows:
         preds[int(r["incident_id"])] = {
             "attack_type": normalize_type(r.get("attack_type"), name),
@@ -108,6 +128,9 @@ def load_predictions(path: Path, name: str) -> Dict[int, dict]:
 def load_labels(labels_path: Path, incidents_path: Optional[Path]) -> Dict[int, dict]:
     raw = json.loads(labels_path.read_text(encoding="utf-8"))
     src = labels_path.name
+    if raw and all("ground_truth_attack_type" in r for r in raw):
+        return {int(r["incident_id"]): {"attack_type": normalize_type(r["ground_truth_attack_type"], src),
+                                        "attack_technique": r.get("ground_truth_technique")} for r in raw}
     if raw and all("incident_id" in r for r in raw):
         return {int(r["incident_id"]): {"attack_type": normalize_type(r["attack_type"], src),
                                         "attack_technique": r.get("attack_technique")} for r in raw}
@@ -152,15 +175,29 @@ def load_labels(labels_path: Path, incidents_path: Optional[Path]) -> Dict[int, 
 
 # ---------------------------------------------------------------- cham diem
 
-def score(labels: Dict[int, dict], preds: Dict[int, dict]) -> Tuple[dict, List[dict]]:
+def score(labels: Dict[int, dict], preds: Dict[int, dict], alert_all: bool = False,
+          pending: frozenset = frozenset()) -> Tuple[dict, List[dict]]:
     detail = []
     type_ok = tech_ok = tech_total = missing = invalid_code = 0
-    benign_total = benign_ok = attacks_missed = false_alarms = 0
+    benign_total = benign_ok = attacks_missed = false_alarms = errors = 0
+    fa_pool = 0  # so su co benign dung de tinh canh bao gia
     times = []
     per_class = {t: Counter() for t in ATTACK_TYPES}  # tp, fp, fn
 
+    scored_ids = [i for i in sorted(labels) if labels[i]["attack_type"] is not None]
     for iid in sorted(labels):
         gold, pred = labels[iid], preds.get(iid)
+        if pred is not None and pred.get("error"):
+            errors += 1
+            pred = None
+        if pred is not None and pred.get("processing_ms") is not None:
+            times.append(float(pred["processing_ms"]))  # thoi gian TB tinh tren moi su co co ket qua
+        # Canh bao gia: tinh tren moi su co benign, ke ca su co khong co dap an (null)
+        if gold["attack_type"] in (None, "benign") and iid not in pending:
+            fa_pool += 1
+            false_alarms += alert_all or pred is None or pred["attack_type"] != "benign"
+        if gold["attack_type"] is None:
+            continue
         g_type, g_tech = gold["attack_type"], base_technique(gold["attack_technique"])
         p_type = pred["attack_type"] if pred else None
         p_tech_raw = pred["attack_technique"] if pred else None
@@ -168,8 +205,6 @@ def score(labels: Dict[int, dict], preds: Dict[int, dict]) -> Tuple[dict, List[d
 
         if pred is None:
             missing += 1
-        elif pred.get("processing_ms") is not None:
-            times.append(float(pred["processing_ms"]))
         if p_tech_raw and technique_info(str(p_tech_raw).strip().upper()) is None \
                 and technique_info(p_tech or "") is None:
             invalid_code += 1
@@ -182,7 +217,6 @@ def score(labels: Dict[int, dict], preds: Dict[int, dict]) -> Tuple[dict, List[d
         if g_type == "benign":
             benign_total += 1
             benign_ok += p_type == "benign"
-            false_alarms += p_type not in (None, "benign")
         elif p_type == "benign":
             attacks_missed += 1
 
@@ -209,7 +243,7 @@ def score(labels: Dict[int, dict], preds: Dict[int, dict]) -> Tuple[dict, List[d
         r = c["tp"] / (c["tp"] + c["fn"])
         f1s.append(2 * p * r / (p + r) if p + r else 0.0)
 
-    n = len(labels)
+    n = len(scored_ids)
     summary = {
         "n": n,
         "type_ok": type_ok,
@@ -218,7 +252,8 @@ def score(labels: Dict[int, dict], preds: Dict[int, dict]) -> Tuple[dict, List[d
         "tech_ok": tech_ok, "tech_total": tech_total,
         "tech_acc": tech_ok / tech_total if tech_total else None,
         "benign_ok": benign_ok, "benign_total": benign_total,
-        "false_alarms": false_alarms, "attacks_missed": attacks_missed,
+        "false_alarms": false_alarms, "fa_pool": fa_pool, "errors": errors,
+        "attacks_missed": attacks_missed,
         "invalid_code": invalid_code, "missing": missing,
         "avg_ms": sum(times) / len(times) if times else None,
         "timed": len(times),
@@ -233,34 +268,46 @@ def pct(a, b) -> str:
     return f"{a}/{b} ({100 * a / b:.0f}%)" if b else "-"
 
 
-def render(results: List[Tuple[str, dict, List[dict]]], labels: Dict[int, dict]) -> str:
+def render(results: List[Tuple[str, dict, List[dict]]], labels: Dict[int, dict],
+           ref_name: Optional[str] = None) -> str:
     names = [r[0] for r in results]
     S = [r[1] for r in results]
+    ref = next((r[1] for r in results if r[0] == ref_name), None)
+    scored = {i: l for i, l in labels.items() if l["attack_type"] is not None}
+    n_null = len(labels) - len(scored)
+
+    def reduction(s):
+        if ref is None or not ref["false_alarms"]:
+            return "-"
+        return f"{100 * (ref['false_alarms'] - s['false_alarms']) / ref['false_alarms']:.0f}%"
     head = "| Chỉ số | " + " | ".join(names) + " |\n|---|" + "---|" * len(names)
 
     def row(label, f):
         return f"| {label} | " + " | ".join(f(s) for s in S) + " |"
 
     lines = [
-        f"Số sự cố có đáp án: **{len(labels)}** "
-        f"({', '.join(f'{t}: {c}' for t, c in Counter(l['attack_type'] for l in labels.values()).most_common())})",
+        f"Số sự cố có đáp án: **{len(scored)}** "
+        f"({', '.join(f'{t}: {c}' for t, c in Counter(l['attack_type'] for l in scored.values()).most_common())})"
+        + (f"; **{n_null}** sự cố không khớp đợt nào trong attack_log (chỉ dùng cho chỉ số cảnh báo giả)"
+           if n_null else ""),
         "",
         head,
         row("Đúng loại tấn công", lambda s: pct(s["type_ok"], s["n"])),
         row("Macro-F1 loại tấn công", lambda s: f"{s['macro_f1']:.2f}"),
         row("Đúng mã ATT&CK (kỹ thuật gốc)", lambda s: pct(s["tech_ok"], s["tech_total"])),
         row("Sự cố bình thường được loại đúng", lambda s: pct(s["benign_ok"], s["benign_total"])),
-        row("Báo động giả (benign → tấn công)", lambda s: str(s["false_alarms"])),
+        row("Cảnh báo giả / sự cố benign", lambda s: pct(s["false_alarms"], s["fa_pool"])),
+        *([row(f"Mức giảm cảnh báo giả so với {ref_name}", reduction)] if ref is not None else []),
         row("Tấn công bị bỏ sót (→ benign)", lambda s: str(s["attacks_missed"])),
         row("Mã ATT&CK ngoài danh sách kỹ thuật của dự án", lambda s: str(s["invalid_code"])),
-        row("Sự cố không có kết quả", lambda s: str(s["missing"])),
+        row("Sự cố lỗi / không có kết quả", lambda s: str(s["missing"])),
         row("Thời gian TB / sự cố", lambda s: f"{s['avg_ms']:.0f} ms" if s["avg_ms"] is not None else "-"),
         "",
         "**Độ phủ (recall) theo loại tấn công**",
         "",
         head.replace("Chỉ số", "Loại (số sự cố)"),
     ]
-    gold_counts = Counter(l["attack_type"] for l in labels.values())
+    gold_counts = Counter(l["attack_type"] for l in scored.values())
     for t in ATTACK_TYPES:
         if gold_counts[t]:
             lines.append(row(f"{t} ({gold_counts[t]})",
@@ -270,7 +317,7 @@ def render(results: List[Tuple[str, dict, List[dict]]], labels: Dict[int, dict])
               "| Sự cố | Đáp án | " + " | ".join(names) + " |",
               "|---|---|" + "---|" * len(names)]
     by_id = [{d["incident_id"]: d for d in r[2]} for r in results]
-    for iid in sorted(labels):
+    for iid in sorted(scored):
         g = labels[iid]
         cells = []
         for m in by_id:
@@ -288,6 +335,11 @@ def main(argv=None) -> int:
     ap.add_argument("--incidents", type=Path, help="File su co, can khi dap an theo dot tan cong")
     ap.add_argument("--run", action="append", metavar="TEN=DUONG_DAN",
                     help="Mot cau hinh can cham (file analyses .json hoac CSDL .db). Lap lai de so sanh.")
+    ap.add_argument("--alert-all", action="append", default=[], metavar="TEN",
+                    help="Cau hinh bao canh bao cho moi su co (vd 'Chỉ Suricata'): moi su co benign la canh bao gia; "
+                         "cau hinh dau tien la moc tinh muc giam")
+    ap.add_argument("--pending", default="",
+                    help="Su co cho xac nhan dap an, khong tinh vao canh bao gia (vd 7,18)")
     ap.add_argument("--out", type=Path, help="Ghi bang ket qua ra file Markdown (vd docs/results_v1.md)")
     args = ap.parse_args(argv)
 
@@ -303,10 +355,12 @@ def main(argv=None) -> int:
         if not p.exists():
             print(f"Khong tim thay: {p}", file=sys.stderr)
             return 1
-        summary, detail = score(labels, load_predictions(p, name))
+        pending = frozenset(int(x) for x in args.pending.split(",") if x.strip())
+        summary, detail = score(labels, load_predictions(p, name), alert_all=name in args.alert_all,
+                                pending=pending)
         results.append((name, summary, detail))
 
-    report = render(results, labels)
+    report = render(results, labels, args.alert_all[0] if args.alert_all else None)
     print(report)
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
