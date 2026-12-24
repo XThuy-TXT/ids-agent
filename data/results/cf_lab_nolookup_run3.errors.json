@@ -1,0 +1,7 @@
+[
+  {
+    "incident_id": 28,
+    "error": "attack_technique không đúng dạng Txxxx: 'T1498.1'",
+    "raw": "{\"incident_id\":28,\"attack_type\":\"dos\",\"attack_technique\":\"T1498.1\",\"explanation\":\"Các cảnh báo “LOCAL DOS Possible SYN flood” và các cảnh báo liên quan đến SYN resend cho thấy nguồn gốc tấn công đang gửi nhiều gói SYN tới cổng 80, gây tắc nghẽn tài nguyên máy chủ. Điều này phù hợp với mô tả tấn công DoS (Denial of Service) qua SYN flood.\",\"mitigation\":\"1. Cấu hình tường lửa hoặc bộ lọc để chặn hoặc giới hạn lưu lượng SYN từ địa chỉ IP nguồn. 2. Bật tính năng SYN cookies hoặc tăng thời gian timeout cho các kết nối chưa hoàn thành. 3. Sử dụng hệ thống phát hiện và ngăn chặn tấn công (IDS/IPS) để tự động chặn lưu lượng đáng ngờ. 4. Theo dõi và điều chỉnh giới hạn lưu lượng (rate limiting) trên cổng 80 để tránh bị quá tải.\"}"
+  }
+]

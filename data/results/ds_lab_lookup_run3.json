@@ -1,0 +1,384 @@
+[
+  {
+    "incident_id": 1,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm 1 cảnh báo ICMP test (\"LOCAL TEST ICMP\") từ địa chỉ link-local fe80::/10 đến địa chỉ multicast ff02::16, không có cổng đích và không kèm dấu hiệu quét cổng, dò quét dịch vụ hay tấn công nào khác. Đây là lưu lượng ICMP nội bộ bình thường (neighbor discovery/test), không phải tấn công.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1199
+  },
+  {
+    "incident_id": 2,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm 4 cảnh báo 'LOCAL TEST ICMP' từ địa chỉ link-local fe80::/10 gửi tới địa chỉ multicast all-nodes ff02::2 (ICMPv6), không có cổng dịch vụ nào (dest_ports rỗng) và không kèm dấu hiệu quét hay tấn công nào khác. Đây là lưu lượng ICMPv6 nội bộ bình thường (hoạt động phát hiện/định tuyến của router), không phải tấn công.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1121
+  },
+  {
+    "incident_id": 3,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm một cảnh báo ICMP đơn lẻ (luật LOCAL TEST ICMP) từ địa chỉ link-local fe80:: tới địa chỉ multicast ff02::16, không có dest_ports và không kèm dấu hiệu quét cổng, dò quét dịch vụ, brute force hay tấn công web. Đây là lưu lượng ICMP bình thường trong mạng nội bộ, không phải tấn công.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1120
+  },
+  {
+    "incident_id": 4,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm một cảnh báo ICMP duy nhất (LOCAL TEST ICMP) từ địa chỉ link-local fe80::/10 tới địa chỉ multicast ff02::2 (all-routers), không có cổng đích và không kèm dấu hiệu quét cổng, brute force hay tấn công web nào khác. Đây là lưu lượng ICMP nội bộ bình thường (có thể là neighbor/router discovery), không phải tấn công.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1264
+  },
+  {
+    "incident_id": 5,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ có một cảnh báo ICMPv6 (LOCAL TEST ICMP) từ địa chỉ link-local gửi tới địa chỉ multicast ff02::16 (multicast của MLD), không có cổng đích, không kèm dấu hiệu quét cổng hay tấn công nào khác. Đây là lưu lượng ICMP nội bộ bình thường, không phải tấn công.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1555
+  },
+  {
+    "incident_id": 6,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm một cảnh báo ICMP duy nhất (LOCAL TEST ICMP) từ địa chỉ link-local fe80:: tới địa chỉ multicast ff02::16, không có dest_ports và không kèm dấu hiệu quét cổng, brute force hay tấn công web nào khác. Đây là lưu lượng ICMP bình thường, không phải tấn công.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1622
+  },
+  {
+    "incident_id": 7,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm các cảnh báo bất thường giao thức của chính Suricata (ICMPv4 unknown code, TCP wscale over maximum), không có dấu hiệu quét cổng, brute force, tấn công web hay DoS. Cổng đích ngẫu nhiên cao (1) cũng cho thấy đây là lưu lượng phản hồi/bất thường giao thức, không phải tấn công.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1619
+  },
+  {
+    "incident_id": 8,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm 5 cảnh báo bất thường giao thức của Suricata ('SURICATA ICMPv4 unknown code') giữa hai máy nội bộ 192.168.56.101 và 192.168.56.102, không có dest_ports và không kèm dấu hiệu quét cổng, brute force, hay tấn công web. Đây là nhiễu/anomaly của giao thức ICMP, không phải lưu lượng tấn công.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1238
+  },
+  {
+    "incident_id": 9,
+    "attack_type": "port_scan",
+    "severity": "low",
+    "attack_technique": "T1046",
+    "mitigation_ids": [
+      "M1030",
+      "M1031",
+      "M1042"
+    ],
+    "mitigation": "Phân đoạn mạng để giới hạn máy nội bộ chỉ truy cập được các dịch vụ cần thiết (M1030). Triển khai IDS/IPS phát hiện và chặn quét cổng, đồng thời điều tra máy 192.168.56.102 vì có thể đã bị chiếm dụng (M1031). Đóng và vô hiệu hóa các cổng/dịch vụ không cần thiết như MSSQL, Oracle, MySQL, PostgreSQL, VNC nếu không dùng đến để giảm bề mặt bị dò quét (M1042).",
+    "explanation": "Nguồn 192.168.56.102 (IP nội bộ) trong khoảng ~2 phút đã gửi 33 cảnh báo quét tới 192.168.56.101 qua nhiều cổng dịch vụ khác nhau: SSH 22, MSSQL 1433, Oracle 1521, MySQL 3306, PostgreSQL 5432, VNC 5800-5820, cùng các probe nhận diện OS của Nmap, ICMP ping. Đây là dấu hiệu đặc trưng của việc dò quét dịch vụ trong mạng nội bộ (Network Service Discovery) chứ không phải tấn công khai thác hay brute force; các cảnh báo SURICATA ICMPv4 unknown code / TCP wscale over maximum chỉ là nhiễu giao thức kèm theo.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 2706
+  },
+  {
+    "incident_id": 10,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm 5 cảnh báo bất thường giao thức của chính Suricata ('SURICATA ICMPv4 unknown code'), không có dấu hiệu quét cổng, dò mật khẩu hay khai thác dịch vụ. Không có dest_ports và lưu lượng chỉ là ICMP giữa hai máy nội bộ 192.168.56.101 -> 192.168.56.102, đây là nhiễu giao thức, không phải tấn công.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1404
+  },
+  {
+    "incident_id": 11,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm 3 cảnh báo 'GPL ICMP PING *NIX' (ping ICMP) giữa hai máy nội bộ 192.168.56.102 và 192.168.56.101, không có dest_ports và không kèm dấu hiệu quét cổng, dò mật khẩu hay tấn công web nào khác. Đây là lưu lượng ICMP bình thường, không phải tấn công.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1670
+  },
+  {
+    "incident_id": 12,
+    "attack_type": "port_scan",
+    "severity": "low",
+    "attack_technique": "T1046",
+    "mitigation_ids": [
+      "M1031",
+      "M1030",
+      "M1042"
+    ],
+    "mitigation": "Bật/tăng cường IDS-IPS để phát hiện và chặn các hoạt động quét dịch vụ từ nội bộ (M1031); phân đoạn mạng, cô lập máy chủ dịch vụ khỏi các subnet không cần thiết để giảm phạm vi dò quét (M1030); đóng và tắt các cổng/dịch vụ không cần thiết, đặc biệt là các dịch vụ web chạy trên cổng phụ như 8080 (M1042). Ngoài ra cần xác minh 192.168.56.102 có phải máy quản trị hợp lệ không và giám sát các request curl tiếp theo tới 192.168.56.101.",
+    "explanation": "Chỉ có 1 cảnh báo ET HUNTING 'curl User-Agent to Dotted Quad' từ 192.168.56.102 (IP nội bộ) tới 192.168.56.101:8080 — tức một máy trong mạng dùng công cụ dòng lệnh curl gửi HTTP request trực tiếp tới địa chỉ IP của dịch vụ web thay vì tên miền. Đây là hành vi dò quét/liệt kê dịch vụ đang chạy trên máy khác trong cùng mạng nội bộ, khớp với T1046 (Network Service Discovery): kẻ tấn công dùng công cụ mang vào hệ thống để dò các cổng/dịch vụ có thể bị khai thác. Không có dấu hiệu payload khai thác hay lưu lượng bất thường khác nên chưa đủ cơ sở quy kết web_attack.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 11905
+  },
+  {
+    "incident_id": 13,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ có 1 cảnh báo loại thông tin 'ET INFO Unconfigured nginx Access' (truy cập vào trang nginx chưa cấu hình), không có dấu hiệu dò quét, brute force hay khai thác. Cổng đích 50994 là cổng cao ngẫu nhiên (>1024, không phải cổng dịch vụ), cho thấy đây là lưu lượng phản hồi từ máy chủ chứ không phải lưu lượng tấn công. Không có bằng chứng tấn công nên kết luận là lưu lượng bình thường/nhiễu.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 2799
+  },
+  {
+    "incident_id": 14,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Chỉ có 1 cảnh báo đơn lẻ từ luật hunting 'ET HUNTING curl User-Agent to Dotted Quad', lưu lượng nội bộ 192.168.56.102 -> 192.168.56.101:8080 (cổng web hợp lệ). Đây chỉ là một request HTTP dùng User-Agent curl tới một địa chỉ dạng dotted quad, không có dấu hiệu quét nhiều cổng, dò quét nhiều lượt, brute force hay payload khai thác. Không đủ căn cứ kết luận tấn công.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 3101
+  },
+  {
+    "incident_id": 15,
+    "attack_type": "web_attack",
+    "severity": "medium",
+    "attack_technique": "T1190",
+    "mitigation_ids": [
+      "M1050",
+      "M1051",
+      "M1016"
+    ],
+    "mitigation": "Triển khai WAF để chặn/kiểm soát các request bất thường và User-Agent nghi vấn gửi tới ứng dụng web (M1050); cập nhật bản vá thường xuyên cho ứng dụng/máy chủ web đang mở cổng 8080 (M1051); định kỳ quét lỗ hổng các hệ thống web nội bộ và vá ngay khi phát hiện lỗ hổng nghiêm trọng (M1016)",
+    "explanation": "Cảnh báo ET HUNTING phát hiện User-Agent của công cụ dòng lệnh curl gửi yêu cầu HTTP trực tiếp tới địa chỉ IP dạng dotted-quad (192.168.56.102 -> 192.168.56.101:8080), tức truy cập thẳng vào ứng dụng web nội bộ bằng công cụ script thay vì trình duyệt — dấu hiệu điển hình của việc dò tìm/khai thác lỗ hổng ứng dụng web công khai (T1190 - Exploit Public-Facing Application). Chỉ có 1 cảnh báo, chưa thấy bằng chứng khai thác thành công nên chọn mã cha T1190.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 5501
+  },
+  {
+    "incident_id": 16,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm 1 cảnh báo bất thường giao thức của chính Suricata ('SURICATA HTTP compression bomb'), không kèm dấu hiệu tấn công nào khác (không có dò quét cổng, brute force, khai thác web hay lưu lượng ngập lụt). Đây là nhiễu cảnh báo giao thức nên được coi là lưu lượng bình thường.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1411
+  },
+  {
+    "incident_id": 17,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm các cảnh báo bất thường giao thức của chính Suricata (HTTP Response excessive header repetition, HTTP compression bomb), không có dấu hiệu tấn công nào khác. Ngoài ra dest_ports chỉ là các cổng cao ngẫu nhiên (45530, 55714) không phải cổng dịch vụ quen thuộc, cho thấy cảnh báo nằm trên gói phản hồi của máy chủ chứ không phải lưu lượng tấn công. Kết luận: lưu lượng bình thường/nhiễu.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1085
+  },
+  {
+    "incident_id": 18,
+    "attack_type": "ssh_bruteforce",
+    "severity": "medium",
+    "attack_technique": "T1110.001",
+    "mitigation_ids": [
+      "M1036",
+      "M1032",
+      "M1027"
+    ],
+    "mitigation": "Áp dụng chính sách khóa tài khoản sau số lần đăng nhập sai nhất định để ngăn đoán mật khẩu lặp lại (M1036); bật xác thực đa yếu tố cho dịch vụ SSH (M1032); đặt chính sách mật khẩu mạnh theo khuyến nghị NIST, hạn chế mật khẩu yếu/dễ đoán (M1027).",
+    "explanation": "Các cảnh báo từ Suricata (ET SCAN LibSSH Based Frequent SSH Connections Likely BruteForce Attack, ET SCAN Potential SSH Scan) cho thấy 192.168.56.102 liên tục kết nối tới cổng SSH 22 của 192.168.56.101 trong thời gian ngắn, đặc trưng cho hành vi đoán mật khẩu SSH hàng loạt (password guessing) trong mạng nội bộ.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 2057
+  },
+  {
+    "incident_id": 19,
+    "attack_type": "ssh_bruteforce",
+    "severity": "medium",
+    "attack_technique": "T1110.001",
+    "mitigation_ids": [
+      "M1036",
+      "M1032",
+      "M1027"
+    ],
+    "mitigation": "Đặt chính sách khóa tài khoản tạm thời sau số lần đăng nhập thất bại (M1036); bật xác thực đa yếu tố cho SSH (M1032); áp dụng chính sách mật khẩu mạnh theo hướng dẫn NIST (M1027); đồng thời kiểm tra/chặn nguồn 192.168.56.102 và rà soát log xác thực SSH.",
+    "explanation": "3 cảnh báo từ 192.168.56.102 (nội bộ) tới 192.168.56.101 trong khoảng 60ms, tất cả nhắm cổng 22 (SSH), với các luật 'ET SCAN Potential SSH Scan' và 'ET SCAN LibSSH Based Frequent SSH Connections Likely BruteForce Attack' — nhiều kết nối SSH liên tiếp vào một đích cho thấy dò đoán mật khẩu đăng nhập SSH, khớp với Password Guessing (T1110.001) trong kỹ thuật Brute Force (T1110).",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 3471
+  },
+  {
+    "incident_id": 20,
+    "attack_type": "dos",
+    "severity": "high",
+    "attack_technique": "T1499.001",
+    "mitigation_ids": [
+      "M1037"
+    ],
+    "mitigation": "Lọc lưu lượng mạng tại biên (M1037): chặn/giới hạn nguồn phát tấn công 192.168.56.102 hoặc cổng dịch vụ bị nhắm, dùng thiết bị/CDN chuyên lọc DoS ở thượng nguồn; đồng thời bật SYN cookies và tăng giới hạn bảng kết nối TCP trên máy chủ để giảm cạn kiệt tài nguyên.",
+    "explanation": "Cảnh báo 'LOCAL DOS Possible SYN flood' với 4 lần cảnh báo từ 192.168.56.102 nhắm vào cổng 80 của 192.168.56.101 trong khoảng 16 giây. Đây là tấn công SYN flood: gửi lượng lớn gói SYN nhưng không hoàn tất bắt tay TCP 3 bước, làm cạn bảng trạng thái kết nối TCP (tài nguyên do OS tự giới hạn) của máy đích — khớp với kỹ thuật T1499.001 (OS Exhaustion Flood).",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 2302
+  },
+  {
+    "incident_id": 21,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm một cảnh báo bất thường giao thức của chính Suricata (HTTP Response excessive header repetition), không có dấu hiệu tấn công nào khác. Kết nối chỉ có dest_ports là cổng cao ngẫu nhiên 41448 (cổng phản hồi của máy khách), cảnh báo nằm trên gói phản hồi HTTP chứ không phải lưu lượng tấn công. Đây là lưu lượng bình thường.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 990
+  },
+  {
+    "incident_id": 22,
+    "attack_type": "web_attack",
+    "severity": "medium",
+    "attack_technique": "T1190",
+    "mitigation_ids": [
+      "M1050",
+      "M1051",
+      "M1016"
+    ],
+    "mitigation": "Triển khai WAF để chặn lưu lượng tấn công SQLi đến ứng dụng (M1050); cập nhật bản vá thường xuyên cho ứng dụng và web server, đồng thời rà soát/khắc phục lỗ hổng chèn SQL (M1051); quét định kỳ các hệ thống lộ ra ngoài và vá kịp thời các lỗ hổng nghiêm trọng (M1016).",
+    "explanation": "Cảnh báo 'ET WEB_SERVER SELECT USER SQL Injection Attempt in URI' trên cổng 80 từ 192.168.56.102 tới web server 192.168.56.101 cho thấy kẻ tấn công gửi chuỗi chèn SQL qua URI để khai thác lỗ hổng ứng dụng web công khai (T1190 - Exploit Public-Facing Application).",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 2080
+  },
+  {
+    "incident_id": 23,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm 2 cảnh báo bất thường giao thức của chính Suricata ('SURICATA HTTP Response excessive header repetition'), không kèm dấu hiệu tấn công nào khác. Đích chỉ là cổng cao ngẫu nhiên 55972 (cổng phản hồi của máy chủ), nên đây là lưu lượng bình thường, không phải tấn công.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 810
+  },
+  {
+    "incident_id": 24,
+    "attack_type": "port_scan",
+    "severity": "low",
+    "attack_technique": "T1046",
+    "mitigation_ids": [
+      "M1031",
+      "M1042",
+      "M1030"
+    ],
+    "mitigation": "Bật/tăng cường IDS-IPS mạng để phát hiện và chặn quét dịch vụ (M1031); đóng và loại bỏ các cổng/dịch vụ không cần thiết như 155, 818, 998, hạn chế phơi bày 22/3306 (M1042); phân đoạn mạng để cô lập máy 192.168.56.102 và giới hạn các máy được phép quét (M1030).",
+    "explanation": "Nguồn 192.168.56.102 (mạng nội bộ) quét 192.168.56.101 với 22 cảnh báo trong ~2 phút, dấu hiệu Nmap Scripting Engine/Nmap User-Agent, quét SSH (22) và mySQL (3306) cùng nhiều cổng khác (80, 155, 818, 998); cảnh báo SYN flood chỉ là hệ quả của loạt gói SYN tới các cổng trong quá trình quét. Đây là hoạt động dò quét dịch vụ trong cùng mạng nội bộ — Network Service Discovery (T1046).",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 2620
+  },
+  {
+    "incident_id": 25,
+    "attack_type": "ssh_bruteforce",
+    "severity": "medium",
+    "attack_technique": "T1110.001",
+    "mitigation_ids": [
+      "M1027",
+      "M1032",
+      "M1036"
+    ],
+    "mitigation": "Áp dụng chính sách mật khẩu mạnh và không dùng mật khẩu mặc định (M1027); bật xác thực đa yếu tố cho SSH nếu có thể (M1032); cấu hình khóa tài khoản hoặc giới hạn số lần đăng nhập thất bại để chặn dò đoán mật khẩu (M1036).",
+    "explanation": "Nguồn nội bộ 192.168.56.102 tạo 14 cảnh báo nhắm vào cổng SSH 22 của 192.168.56.101 trong khoảng 26 giây, gồm dấu hiệu kết nối SSH dày đặc và quét SSH. Đây là hành vi dò đoán mật khẩu SSH (Password Guessing), khớp với T1110.001.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 2887
+  },
+  {
+    "incident_id": 26,
+    "attack_type": "ssh_bruteforce",
+    "severity": "medium",
+    "attack_technique": "T1110.001",
+    "mitigation_ids": [
+      "M1036",
+      "M1032",
+      "M1027"
+    ],
+    "mitigation": "Đặt chính sách khóa tài khoản sau số lần đăng nhập sai nhất định để chặn việc đoán mật khẩu (M1036); bật xác thực đa yếu tố cho dịch vụ SSH (M1032); áp dụng chính sách mật khẩu mạnh theo hướng dẫn NIST để giảm khả năng bị đoán trúng (M1027).",
+    "explanation": "Nguồn nội bộ 192.168.56.102 liên tục kết nối tới cổng SSH 22 của 192.168.56.101 trong ~2 phút với 17 cảnh báo (ET SCAN LibSSH Based Frequent SSH Connections Likely BruteForce Attack, Potential SSH Scan, SURICATA SSH invalid banner). Đây là dấu hiệu dò đoán mật khẩu SSH lặp đi lặp lại, khớp với kỹ thuật T1110.001 (Password Guessing).",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 2857
+  },
+  {
+    "incident_id": 27,
+    "attack_type": "ssh_bruteforce",
+    "severity": "medium",
+    "attack_technique": "T1110.001",
+    "mitigation_ids": [
+      "M1036",
+      "M1032",
+      "M1027"
+    ],
+    "mitigation": "Áp dụng chính sách khóa tài khoản sau số lần đăng nhập thất bại nhất định (M1036); bật xác thực đa yếu tố cho SSH (M1032); đặt chính sách mật khẩu mạnh theo hướng dẫn NIST (M1027); đồng thời chặn IP nguồn và giới hạn truy cập cổng 22 từ mạng nội bộ.",
+    "explanation": "Nguồn 192.168.56.102 liên tục kết nối tới cổng 22 của 192.168.56.101 với 6 cảnh báo trong ~32 giây, gồm 'ET SCAN LibSSH Based Frequent SSH Connections Likely BruteForce Attack' và 'ET SCAN Potential SSH Scan' – dấu hiệu đoán mật khẩu SSH lặp đi lặp lại (Password Guessing, T1110.001).",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 2324
+  },
+  {
+    "incident_id": 28,
+    "attack_type": "dos",
+    "severity": "high",
+    "attack_technique": "T1499.001",
+    "mitigation_ids": [
+      "M1037"
+    ],
+    "mitigation": "Lọc lưu lượng tại biên: chặn/giới hạn nguồn 192.168.56.102 và chặn gói SYN tới cổng đang bị nhắm (M1037); bật SYN cookies và giảm timeout bảng trạng thái TCP trên máy chủ để chống cạn kiệt tài nguyên OS.",
+    "explanation": "Cảnh báo \"LOCAL DOS Possible SYN flood\" kèm các cảnh báo Suricata STREAM về việc SYN bị gửi lại với seq khác trong quá trình bắt tay 3 bước cho thấy 192.168.56.102 liên tục gửi SYN tới cổng 80 của 192.168.56.101 mà không hoàn tất bắt tay TCP (27 cảnh báo trong ~3,5 phút). Đây là SYN flood — tấn công làm cạn bảng trạng thái kết nối TCP của OS máy đích, khớp với T1499.001 (OS Exhaustion Flood).",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 2881
+  },
+  {
+    "incident_id": 29,
+    "attack_type": "port_scan",
+    "severity": "low",
+    "attack_technique": "T1046",
+    "mitigation_ids": [
+      "M1031",
+      "M1042",
+      "M1030"
+    ],
+    "mitigation": "Bật IDS/IPS để phát hiện và ngăn chặn quét dịch vụ (M1031); đóng hoặc gỡ bỏ các cổng/dịch vụ không cần thiết, đặc biệt là dịch vụ web nội bộ không được phép truy cập (M1042); phân đoạn mạng để hạn chế phạm vi dò quét giữa các máy nội bộ (M1030).",
+    "explanation": "Nguồn nội bộ 192.168.56.102 gửi 5 cảnh báo đến 192.168.56.101:80 với User-Agent curl và truy cập theo địa chỉ IP dạng dotted quad, phù hợp với hành vi dùng curl để dò tìm/dịch vụ web trong mạng nội bộ (Network Service Discovery - T1046).",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 13111
+  },
+  {
+    "incident_id": 30,
+    "attack_type": "web_attack",
+    "severity": "medium",
+    "attack_technique": "T1190",
+    "mitigation_ids": [
+      "M1050",
+      "M1051",
+      "M1016"
+    ],
+    "mitigation": "Triển khai WAF để chặn các payload SQL injection/XSS/LFI trước khi tới ứng dụng (M1050); cập nhật và vá phần mềm, thành phần web thường xuyên theo chính sách patch management (M1051); định kỳ quét lỗ hổng các hệ thống hướng ra bên ngoài và vá ngay các lỗ hổng nghiêm trọng (M1016).",
+    "explanation": "Nguồn nội bộ 192.168.56.102 liên tục gửi 24 cảnh báo vào cổng 80 của máy chủ web 192.168.56.101 với các dấu hiệu điển hình của tấn công khai thác ứng dụng web: Sqlmap scan, SQL injection (UNION SELECT, WAITFOR DELAY, SLEEP, SELECT VERSION, INFORMATION_SCHEMA, xp_cmdshell), truy cập /etc/passwd và chèn script XSS trong URI. Đây là hành vi khai thác lỗ hổng ứng dụng công khai (web server) để xâm nhập, khớp với T1190 Exploit Public-Facing Application.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 2433
+  }
+]

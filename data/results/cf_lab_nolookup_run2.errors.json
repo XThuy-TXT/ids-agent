@@ -1,0 +1,7 @@
+[
+  {
+    "incident_id": 28,
+    "error": "attack_technique không đúng dạng Txxxx: 'T1498.1'",
+    "raw": "{\"incident_id\":28,\"attack_type\":\"dos\",\"attack_technique\":\"T1498.1\",\"explanation\":\"Các cảnh báo “LOCAL DOS Possible SYN flood” và các cảnh báo liên quan đến SYN resend cho thấy nguồn IP 192.168.56.102 đang gửi nhiều gói SYN tới cổng 80, gây tắc nghẽn tài nguyên máy chủ. Điều này phù hợp với kỹ thuật DoS – SYN flood (MITRE T1498.1).\",\"mitigation\":\"Cấm IP nguồn, áp dụng rate‑limit cho gói SYN, bật SYN cookies hoặc sử dụng firewall để lọc lưu lượng bất thường, và giám sát log để phát hiện sớm các cuộc tấn công tương tự.\"}"
+  }
+]

@@ -1,0 +1,382 @@
+[
+  {
+    "incident_id": 1,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo ICMP multicast trong mạng nội bộ, không có dấu hiệu tấn công.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 1092
+  },
+  {
+    "incident_id": 2,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo ICMP từ địa chỉ link-local tới multicast không cho thấy dấu hiệu tấn công; được coi là lưu lượng bình thường.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 658
+  },
+  {
+    "incident_id": 3,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo ICMP local test giữa địa chỉ link-local và multicast, không có dấu hiệu tấn công.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 839
+  },
+  {
+    "incident_id": 4,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo ICMP từ địa chỉ link-local tới multicast không cho thấy dấu hiệu tấn công; được coi là lưu lượng bình thường.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 1326
+  },
+  {
+    "incident_id": 5,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo ICMP “LOCAL TEST” thường là lưu lượng kiểm tra mạng nội bộ, không có dấu hiệu tấn công.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 1063
+  },
+  {
+    "incident_id": 6,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo ICMP multicast từ địa chỉ link-local, không có dấu hiệu tấn công.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 634
+  },
+  {
+    "incident_id": 7,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Các cảnh báo chỉ liên quan đến giao thức ICMP và TCP wscale không cho thấy dấu hiệu tấn công. Địa chỉ nguồn và đích đều là IP nội bộ, dest_port 1 là cổng không thường dùng cho dịch vụ, do đó sự kiện được đánh giá là lưu lượng bình thường.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 1084
+  },
+  {
+    "incident_id": 8,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo chỉ là ICMPv4 unknown code trong mạng nội bộ, không có dấu hiệu tấn công thực sự.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 1336
+  },
+  {
+    "incident_id": 9,
+    "attack_type": "port_scan",
+    "severity": "low",
+    "attack_technique": "T1046",
+    "mitigation_ids": [
+      "M1030",
+      "M1031",
+      "M1042"
+    ],
+    "mitigation": "1. M1030 (Network Segmentation): Cắt tách mạng nội bộ thành các vùng riêng biệt, hạn chế truy cập giữa các máy chủ quan trọng.\n2. M1031 (Network Intrusion Prevention): Triển khai IDS/IPS để phát hiện và chặn các gói quét cổng.\n3. M1042 (Disable or Remove Feature or Program): Đóng các cổng và dịch vụ không cần thiết, giảm bề mặt tấn công.",
+    "explanation": "Các cảnh báo “ET SCAN …” và “SURICATA ICMPv4 unknown code” cho thấy nguồn 192.168.56.102 đang quét nhiều cổng (22, 1433, 1521, 3306, 5432, 5815) trên máy đích 192.168.56.101, đặc trưng của hành vi quét dịch vụ nội bộ. Phân loại là port_scan và kỹ thuật MITRE T1046 – Network Service Discovery.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 2247
+  },
+  {
+    "incident_id": 10,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo chỉ là ICMPv4 unknown code trong mạng nội bộ, không có dấu hiệu tấn công thực sự.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 1501
+  },
+  {
+    "incident_id": 11,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo chỉ là ICMP ping giữa hai máy trong mạng nội bộ, không có dấu hiệu tấn công nào khác. Do đó được coi là lưu lượng bình thường.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 1101
+  },
+  {
+    "incident_id": 12,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo chỉ là lưu lượng curl với User-Agent chứa Dotted Quad, không có dấu hiệu tấn công.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 745
+  },
+  {
+    "incident_id": 13,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo chỉ là thông tin về truy cập vào nginx chưa được cấu hình, không có dấu hiệu tấn công thực sự.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 1208
+  },
+  {
+    "incident_id": 14,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo chỉ là một chuỗi User-Agent curl gửi tới địa chỉ IP nội bộ, không có dấu hiệu tấn công thực sự.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 783
+  },
+  {
+    "incident_id": 15,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo chỉ ghi nhận một yêu cầu HTTP tới cổng 8080 với User-Agent chứa chuỗi dạng IP, không có dấu hiệu tấn công rõ ràng. Do đó được xem là lưu lượng bình thường.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 1370
+  },
+  {
+    "incident_id": 16,
+    "attack_type": "dos",
+    "severity": "high",
+    "attack_technique": "T1499.002",
+    "mitigation_ids": [
+      "M1037"
+    ],
+    "mitigation": "M1037: Lọc lưu lượng mạng – sử dụng CDN hoặc các dịch vụ chống DoS để lọc và chặn lưu lượng từ nguồn tấn công, ngăn chặn các yêu cầu HTTP nặng làm tắc nghẽn dịch vụ.",
+    "explanation": "Cảnh báo \"SURICATA HTTP compression bomb\" cho thấy một yêu cầu HTTP chứa dữ liệu nén quá lớn, gây tắc nghẽn tài nguyên dịch vụ web – đây là dạng Service Exhaustion Flood (T1499.002).",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 2603
+  },
+  {
+    "incident_id": 17,
+    "attack_type": "web_attack",
+    "severity": "medium",
+    "attack_technique": "T1190",
+    "mitigation_ids": [
+      "M1016",
+      "M1030",
+      "M1050"
+    ],
+    "mitigation": "1. M1016 – Quét lỗ hổng: Thường xuyên quét các hệ thống công khai để phát hiện và vá lỗi (đảm bảo không có lỗ hổng bị khai thác). 2. M1030 – Phân đoạn mạng: Đặt máy chủ web vào vùng DMZ hoặc mạng riêng biệt để hạn chế truy cập từ bên ngoài. 3. M1050 – Bảo vệ ứng dụng: Sử dụng Web Application Firewall (WAF) và các biện pháp bảo vệ ứng dụng để ngăn chặn lưu lượng tấn công.",
+    "explanation": "Cảnh báo từ Suricata chỉ ra các phản hồi HTTP có header lặp lại và “compression bomb”, biểu hiện của một cuộc tấn công khai thác lỗ hổng ứng dụng web. Điều này phù hợp với kỹ thuật T1190 – Exploit Public‑Facing Application.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 2259
+  },
+  {
+    "incident_id": 18,
+    "attack_type": "ssh_bruteforce",
+    "severity": "medium",
+    "attack_technique": "T1110.001",
+    "mitigation_ids": [
+      "M1032",
+      "M1036",
+      "M1027"
+    ],
+    "mitigation": "1. Áp dụng xác thực đa yếu tố (M1032) để giảm khả năng truy cập khi mật khẩu bị đoán.\n2. Thiết lập chính sách khóa tài khoản sau số lần đăng nhập thất bại (M1036) để ngăn chặn thử mật khẩu liên tục.\n3. Định kỳ cập nhật và áp dụng chính sách mật khẩu mạnh (M1027) nhằm tăng độ khó đoán mật khẩu.",
+    "explanation": "Cảnh báo cho thấy nhiều kết nối SSH tới cổng 22 từ một IP nội bộ, phù hợp với hành vi thử mật khẩu lặp đi lặp lại – mô tả của kỹ thuật T1110.001 (Password Guessing).",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 3057
+  },
+  {
+    "incident_id": 19,
+    "attack_type": "ssh_bruteforce",
+    "severity": "medium",
+    "attack_technique": "T1110.001",
+    "mitigation_ids": [
+      "M1036",
+      "M1032",
+      "M1027"
+    ],
+    "mitigation": "1. Áp dụng chính sách khóa tài khoản sau vài lần đăng nhập thất bại (M1036). 2. Bắt buộc xác thực đa yếu tố cho SSH (M1032). 3. Thiết lập chính sách mật khẩu mạnh và tuân thủ NIST (M1027).",
+    "explanation": "Cảnh báo cho thấy nhiều kết nối SSH tới cổng 22 với hành vi giống như thử mật khẩu, phù hợp với kỹ thuật “Password Guessing” (T1110.001).",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 3055
+  },
+  {
+    "incident_id": 20,
+    "attack_type": "dos",
+    "severity": "high",
+    "attack_technique": "T1499.001",
+    "mitigation_ids": [
+      "M1037"
+    ],
+    "mitigation": "M1037: Lọc lưu lượng mạng – chặn các gói SYN từ nguồn hoặc cổng mục tiêu, hoặc áp dụng các biện pháp bảo vệ OS như giới hạn số lượng kết nối SYN đồng thời (SYN cookies, tăng giới hạn backlog).",
+    "explanation": "Cảnh báo “LOCAL DOS Possible SYN flood” cho thấy nguồn 192.168.56.102 gửi nhiều gói SYN tới cổng 80 của 192.168.56.101, gây tắc nghẽn bảng trạng thái TCP của hệ điều hành (OS Exhaustion Flood).",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 4164
+  },
+  {
+    "incident_id": 21,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo chỉ là HTTP response có header lặp lại, không có dấu hiệu tấn công thực sự. Địa chỉ IP là nội bộ và cổng là ngẫu nhiên cao, nên coi là lưu lượng bình thường.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 1124
+  },
+  {
+    "incident_id": 22,
+    "attack_type": "web_attack",
+    "severity": "medium",
+    "attack_technique": "T1190",
+    "mitigation_ids": [
+      "M1050",
+      "M1051",
+      "M1030"
+    ],
+    "mitigation": "1. M1050 – Bảo vệ ứng dụng (đặt Web Application Firewall) để ngăn chặn các payload SQL Injection (M1050). 2. M1051 – Cập nhật phần mềm (đảm bảo web server và ứng dụng luôn được vá lỗi) (M1051). 3. M1030 – Phân đoạn mạng (đặt máy chủ web trong DMZ hoặc vùng riêng biệt) để hạn chế truy cập từ bên trong mạng (M1030).",
+    "explanation": "Cảnh báo cho thấy một cuộc tấn công SQL Injection được gửi tới máy chủ web (port 80) trong mạng nội bộ, phù hợp với kỹ thuật Exploit Public‑Facing Application (T1190).",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 2261
+  },
+  {
+    "incident_id": 23,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo chỉ là \"SURICATA HTTP Response excessive header repetition\" từ nội bộ, không có dấu hiệu tấn công thực sự.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 878
+  },
+  {
+    "incident_id": 24,
+    "attack_type": "port_scan",
+    "severity": "low",
+    "attack_technique": "T1046",
+    "mitigation_ids": [
+      "M1030",
+      "M1031",
+      "M1042"
+    ],
+    "mitigation": "1. M1030 – Phân đoạn mạng: Tách các máy chủ quan trọng ra subnet riêng biệt để hạn chế phạm vi quét.\n2. M1031 – Phòng ngừa xâm nhập mạng: Triển khai IDS/IPS để phát hiện và chặn các gói quét.\n3. M1042 – Vô hiệu hoá/loại bỏ tính năng không cần thiết: Đóng các cổng và dịch vụ không sử dụng để giảm mục tiêu quét.",
+    "explanation": "Các cảnh báo cho thấy nguồn 192.168.56.102 thực hiện quét nhiều cổng (22, 80, 3306…) và phát hiện User‑Agent Nmap, điều này khẳng định hành vi quét dịch vụ nội bộ – T1046 (Network Service Discovery).",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 2309
+  },
+  {
+    "incident_id": 25,
+    "attack_type": "ssh_bruteforce",
+    "severity": "medium",
+    "attack_technique": "T1110.001",
+    "mitigation_ids": [
+      "M1027",
+      "M1032",
+      "M1036"
+    ],
+    "mitigation": "1. M1027 – Chính sách mật khẩu: Thiết lập chính sách mật khẩu mạnh, yêu cầu độ dài và độ phức tạp phù hợp. 2. M1032 – Xác thực đa yếu tố: Bật MFA cho tài khoản SSH để ngăn chặn truy cập ngay cả khi mật khẩu bị đoán. 3. M1036 – Chính sách sử dụng tài khoản: Đặt chính sách khóa tài khoản sau một số lần đăng nhập thất bại để ngăn chặn quá trình đoán mật khẩu.",
+    "explanation": "Cảnh báo cho thấy nhiều kết nối SSH tới cổng 22 từ IP nội bộ, cùng với các chuỗi cảnh báo “Potential SSH Scan” và “SSH invalid banner”, cho thấy kẻ tấn công đang thử nhiều mật khẩu để truy cập. Điều này khớp với kỹ thuật MITRE T1110.001 – Password Guessing.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 3078
+  },
+  {
+    "incident_id": 26,
+    "attack_type": "ssh_bruteforce",
+    "severity": "medium",
+    "attack_technique": "T1110.001",
+    "mitigation_ids": [
+      "M1036",
+      "M1032",
+      "M1027"
+    ],
+    "mitigation": "1. Áp dụng chính sách khóa tài khoản sau một số lần đăng nhập thất bại (M1036). 2. Bắt buộc xác thực đa yếu tố cho SSH (M1032). 3. Thiết lập chính sách mật khẩu mạnh và tuân thủ NIST (M1027).",
+    "explanation": "Cảnh báo cho thấy nhiều kết nối SSH tới cổng 22 với hành vi giống như brute‑force, đặc biệt là “LibSSH Based Frequent SSH Connections Likely BruteForce Attack” và “SSH invalid banner”. Điều này khẳng định tấn công dựa trên việc đoán mật khẩu (Password Guessing).",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 3056
+  },
+  {
+    "incident_id": 27,
+    "attack_type": "ssh_bruteforce",
+    "severity": "medium",
+    "attack_technique": "T1110.001",
+    "mitigation_ids": [
+      "M1036",
+      "M1032",
+      "M1027"
+    ],
+    "mitigation": "1. Áp dụng chính sách khóa tài khoản sau vài lần đăng nhập thất bại (M1036). 2. Bắt buộc xác thực đa yếu tố cho truy cập SSH (M1032). 3. Thiết lập chính sách mật khẩu mạnh và thường xuyên cập nhật (M1027).",
+    "explanation": "Cảnh báo cho thấy nhiều kết nối SSH tới cổng 22 với chuỗi tên đăng nhập và mật khẩu giống nhau, biểu hiện rõ ràng của việc thử đoán mật khẩu (Password Guessing).",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 2808
+  },
+  {
+    "incident_id": 28,
+    "attack_type": "dos",
+    "severity": "high",
+    "attack_technique": "T1498.001",
+    "mitigation_ids": [
+      "M1037"
+    ],
+    "mitigation": "Lọc lưu lượng mạng (M1037): Kiểm soát và giới hạn lưu lượng đến cổng 80, áp dụng bộ lọc firewall hoặc thiết bị cân bằng tải để loại bỏ gói SYN lạ và giảm tải cho máy chủ.",
+    "explanation": "Cảnh báo cho thấy nguồn 192.168.56.102 gửi nhiều gói SYN tới cổng 80 của 192.168.56.101, gây tắc nghẽn bảng trạng thái TCP – đây là SYN flood, thuộc kỹ thuật Direct Network Flood (T1498.001).",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 2381
+  },
+  {
+    "incident_id": 29,
+    "attack_type": "web_attack",
+    "severity": "medium",
+    "attack_technique": "T1190",
+    "mitigation_ids": [
+      "M1050",
+      "M1016",
+      "M1030"
+    ],
+    "mitigation": "1. M1050 – Bảo vệ khai thác: triển khai Web Application Firewall (WAF) để ngăn chặn lưu lượng khai thác.\n2. M1016 – Quét lỗ hổng: thực hiện quét thường xuyên các hệ thống công khai và vá kịp thời.\n3. M1030 – Phân đoạn mạng: đặt máy chủ web vào DMZ hoặc vùng mạng riêng biệt để giới hạn truy cập từ bên ngoài.",
+    "explanation": "Cảnh báo “ET HUNTING curl User-Agent to Dotted Quad” cho thấy một yêu cầu HTTP tới port 80 với User‑Agent dạng curl chứa địa chỉ IP, thường được dùng để khai thác lỗ hổng ứng dụng web. Điều này phù hợp với kỹ thuật T1190 – Exploit Public‑Facing Application.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 2657
+  },
+  {
+    "incident_id": 30,
+    "attack_type": "web_attack",
+    "severity": "medium",
+    "attack_technique": "T1190",
+    "mitigation_ids": [
+      "M1050",
+      "M1016",
+      "M1030"
+    ],
+    "mitigation": "1. M1050 – Bảo vệ ứng dụng (đặt WAF, kiểm tra đầu vào) để ngăn chặn các payload SQLi/XSS. 2. M1016 – Quét lỗ hổng thường xuyên và vá kịp thời các hệ thống công khai. 3. M1030 – Phân đoạn mạng, đặt các máy chủ web vào DMZ để giới hạn truy cập từ bên ngoài.",
+    "explanation": "Cảnh báo chủ yếu là các cuộc tấn công SQL injection và XSS trên HTTP port 80, cho thấy kẻ tấn công đang khai thác lỗ hổng ứng dụng web. MITRE ATT&CK xác định đây là kỹ thuật T1190 – Exploit Public‑Facing Application.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 2060
+  }
+]
