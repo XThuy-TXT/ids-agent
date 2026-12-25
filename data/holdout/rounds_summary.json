@@ -385,5 +385,240 @@
     ],
     "attack_direction_incident": false,
     "suricata_missed": false
+  },
+  {
+    "round": 17,
+    "answer": "port_scan",
+    "technique": "Nmap -sV 1000 cong",
+    "incidents": [
+      {
+        "incident_id": 22,
+        "role": "attack",
+        "src_ip": "192.168.56.102",
+        "dst_ip": "192.168.56.101",
+        "alert_count": 9,
+        "signatures": [
+          "ET SCAN Nmap Scripting Engine User-Agent Detected (Nmap Scripting Engine)",
+          "ET SCAN Possible Nmap User-Agent Observed",
+          "LOCAL DOS Possible SYN flood"
+        ]
+      }
+    ],
+    "attack_direction_incident": true,
+    "suricata_missed": false
+  },
+  {
+    "round": 18,
+    "answer": "port_scan",
+    "technique": "Nmap -sV cong dich vu",
+    "incidents": [
+      {
+        "incident_id": 23,
+        "role": "attack",
+        "src_ip": "192.168.56.102",
+        "dst_ip": "192.168.56.101",
+        "alert_count": 9,
+        "signatures": [
+          "ET SCAN Nmap Scripting Engine User-Agent Detected (Nmap Scripting Engine)",
+          "ET SCAN Possible Nmap User-Agent Observed",
+          "ET SCAN Suspicious inbound to mySQL port 3306"
+        ]
+      }
+    ],
+    "attack_direction_incident": true,
+    "suricata_missed": false
+  },
+  {
+    "round": 19,
+    "answer": "port_scan",
+    "technique": "Nmap -A",
+    "incidents": [
+      {
+        "incident_id": 24,
+        "role": "attack",
+        "src_ip": "192.168.56.102",
+        "dst_ip": "192.168.56.101",
+        "alert_count": 63,
+        "signatures": [
+          "ET SCAN NMAP OS Detection Probe",
+          "ET SCAN Nmap Scripting Engine User-Agent Detected (Nmap Scripting Engine)",
+          "ET SCAN Possible Nmap User-Agent Observed",
+          "ET SCAN Potential SSH Scan",
+          "ET SCAN Potential SSH Scan OUTBOUND",
+          "LOCAL TEST ICMP",
+          "SURICATA Applayer Detect protocol only one direction",
+          "SURICATA ICMPv4 unknown code",
+          "SURICATA TCP wscale over maximum"
+        ]
+      },
+      {
+        "incident_id": 25,
+        "role": "response",
+        "src_ip": "192.168.56.101",
+        "dst_ip": "192.168.56.102",
+        "alert_count": 5,
+        "signatures": [
+          "LOCAL TEST ICMP",
+          "SURICATA ICMPv4 unknown code"
+        ]
+      }
+    ],
+    "attack_direction_incident": true,
+    "suricata_missed": false
+  },
+  {
+    "round": 20,
+    "answer": "port_scan",
+    "technique": "Nmap -sV -sT",
+    "incidents": [
+      {
+        "incident_id": 26,
+        "role": "attack",
+        "src_ip": "192.168.56.102",
+        "dst_ip": "192.168.56.101",
+        "alert_count": 9,
+        "signatures": [
+          "ET SCAN Nmap Scripting Engine User-Agent Detected (Nmap Scripting Engine)",
+          "ET SCAN Possible Nmap User-Agent Observed",
+          "ET SCAN Suspicious inbound to mySQL port 3306"
+        ]
+      }
+    ],
+    "attack_direction_incident": true,
+    "suricata_missed": false
+  },
+  {
+    "round": 21,
+    "answer": "ssh_bruteforce",
+    "technique": "Hydra 16 luong",
+    "incidents": [
+      {
+        "incident_id": 27,
+        "role": "attack",
+        "src_ip": "192.168.56.102",
+        "dst_ip": "192.168.56.101",
+        "alert_count": 9,
+        "signatures": [
+          "ET SCAN LibSSH Based Frequent SSH Connections Likely BruteForce Attack",
+          "ET SCAN Potential SSH Scan",
+          "ET SCAN Potential SSH Scan OUTBOUND",
+          "SURICATA Applayer Detect protocol only one direction",
+          "SURICATA SSH invalid banner"
+        ]
+      },
+      {
+        "incident_id": 28,
+        "role": "response",
+        "src_ip": "192.168.56.101",
+        "dst_ip": "192.168.56.102",
+        "alert_count": 5,
+        "signatures": [
+          "SURICATA Applayer Detect protocol only one direction",
+          "SURICATA SSH invalid banner"
+        ]
+      }
+    ],
+    "attack_direction_incident": true,
+    "suricata_missed": false
+  },
+  {
+    "round": 22,
+    "answer": "ssh_bruteforce",
+    "technique": "Hydra nhieu tai khoan",
+    "incidents": [
+      {
+        "incident_id": 29,
+        "role": "attack",
+        "src_ip": "192.168.56.102",
+        "dst_ip": "192.168.56.101",
+        "alert_count": 38,
+        "signatures": [
+          "ET SCAN LibSSH Based Frequent SSH Connections Likely BruteForce Attack",
+          "ET SCAN Potential SSH Scan",
+          "ET SCAN Potential SSH Scan OUTBOUND",
+          "SURICATA Applayer Detect protocol only one direction",
+          "SURICATA SSH invalid banner"
+        ]
+      },
+      {
+        "incident_id": 30,
+        "role": "response",
+        "src_ip": "192.168.56.101",
+        "dst_ip": "192.168.56.102",
+        "alert_count": 41,
+        "signatures": [
+          "SURICATA Applayer Detect protocol only one direction",
+          "SURICATA SSH invalid banner"
+        ]
+      }
+    ],
+    "attack_direction_incident": true,
+    "suricata_missed": false
+  },
+  {
+    "round": 23,
+    "answer": "ssh_bruteforce",
+    "technique": "ncrack",
+    "incidents": [
+      {
+        "incident_id": 31,
+        "role": "attack",
+        "src_ip": "192.168.56.102",
+        "dst_ip": "192.168.56.101",
+        "alert_count": 3,
+        "signatures": [
+          "ET SCAN Potential SSH Scan",
+          "ET SCAN Potential SSH Scan OUTBOUND"
+        ]
+      }
+    ],
+    "attack_direction_incident": true,
+    "suricata_missed": false
+  },
+  {
+    "round": 24,
+    "answer": "ssh_bruteforce",
+    "technique": "medusa",
+    "incidents": [],
+    "attack_direction_incident": false,
+    "suricata_missed": true
+  },
+  {
+    "round": 25,
+    "answer": "benign",
+    "technique": "wget mot file",
+    "incidents": [],
+    "attack_direction_incident": false,
+    "suricata_missed": false
+  },
+  {
+    "round": 26,
+    "answer": "benign",
+    "technique": "curl duyet web lap",
+    "incidents": [
+      {
+        "incident_id": 32,
+        "role": "benign",
+        "src_ip": "192.168.56.102",
+        "dst_ip": "192.168.56.101",
+        "alert_count": 41,
+        "signatures": [
+          "ET HUNTING curl User-Agent to Dotted Quad",
+          "ET INFO POSSIBLE Web Crawl using Curl"
+        ]
+      },
+      {
+        "incident_id": 33,
+        "role": "benign",
+        "src_ip": "192.168.56.101",
+        "dst_ip": "192.168.56.102",
+        "alert_count": 40,
+        "signatures": [
+          "SURICATA HTTP Response excessive header repetition"
+        ]
+      }
+    ],
+    "attack_direction_incident": false,
+    "suricata_missed": false
   }
 ]

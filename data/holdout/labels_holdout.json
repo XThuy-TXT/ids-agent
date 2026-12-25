@@ -450,5 +450,264 @@
     "ground_truth_notes": [
       "dot 16: Ping lien tuc"
     ]
+  },
+  {
+    "src_ip": "192.168.56.102",
+    "dst_ip": "192.168.56.101",
+    "start": "2026-12-25T17:30:35.323746",
+    "end": "2026-12-25T17:30:42.807789",
+    "alert_count": 9,
+    "signatures": [
+      "ET SCAN Nmap Scripting Engine User-Agent Detected (Nmap Scripting Engine)",
+      "ET SCAN Possible Nmap User-Agent Observed",
+      "LOCAL DOS Possible SYN flood"
+    ],
+    "dest_ports": [
+      80,
+      784
+    ],
+    "incident_id": 22,
+    "round": 17,
+    "role": "attack",
+    "ground_truth_attack_type": "port_scan",
+    "ground_truth_technique": "T1046",
+    "ground_truth_notes": [
+      "dot 17: Nmap -sV 1000 cong"
+    ]
+  },
+  {
+    "src_ip": "192.168.56.102",
+    "dst_ip": "192.168.56.101",
+    "start": "2026-12-25T17:38:27.286054",
+    "end": "2026-12-25T17:38:34.289606",
+    "alert_count": 9,
+    "signatures": [
+      "ET SCAN Nmap Scripting Engine User-Agent Detected (Nmap Scripting Engine)",
+      "ET SCAN Possible Nmap User-Agent Observed",
+      "ET SCAN Suspicious inbound to mySQL port 3306"
+    ],
+    "dest_ports": [
+      80,
+      3306
+    ],
+    "incident_id": 23,
+    "round": 18,
+    "role": "attack",
+    "ground_truth_attack_type": "port_scan",
+    "ground_truth_technique": "T1046",
+    "ground_truth_notes": [
+      "dot 18: Nmap -sV cong dich vu"
+    ]
+  },
+  {
+    "src_ip": "192.168.56.102",
+    "dst_ip": "192.168.56.101",
+    "start": "2026-12-25T17:45:31.948077",
+    "end": "2026-12-25T17:45:36.303704",
+    "alert_count": 63,
+    "signatures": [
+      "ET SCAN NMAP OS Detection Probe",
+      "ET SCAN Nmap Scripting Engine User-Agent Detected (Nmap Scripting Engine)",
+      "ET SCAN Possible Nmap User-Agent Observed",
+      "ET SCAN Potential SSH Scan",
+      "ET SCAN Potential SSH Scan OUTBOUND",
+      "LOCAL TEST ICMP",
+      "SURICATA Applayer Detect protocol only one direction",
+      "SURICATA ICMPv4 unknown code",
+      "SURICATA TCP wscale over maximum"
+    ],
+    "dest_ports": [
+      22,
+      80,
+      32918,
+      35473,
+      40073
+    ],
+    "incident_id": 24,
+    "round": 19,
+    "role": "attack",
+    "ground_truth_attack_type": "port_scan",
+    "ground_truth_technique": "T1046",
+    "ground_truth_notes": [
+      "dot 19: Nmap -A"
+    ]
+  },
+  {
+    "src_ip": "192.168.56.102",
+    "dst_ip": "192.168.56.101",
+    "start": "2026-12-25T17:51:49.182942",
+    "end": "2026-12-25T17:51:56.529218",
+    "alert_count": 9,
+    "signatures": [
+      "ET SCAN Nmap Scripting Engine User-Agent Detected (Nmap Scripting Engine)",
+      "ET SCAN Possible Nmap User-Agent Observed",
+      "ET SCAN Suspicious inbound to mySQL port 3306"
+    ],
+    "dest_ports": [
+      80,
+      3306
+    ],
+    "incident_id": 26,
+    "round": 20,
+    "role": "attack",
+    "ground_truth_attack_type": "port_scan",
+    "ground_truth_technique": "T1046",
+    "ground_truth_notes": [
+      "dot 20: Nmap -sV -sT"
+    ]
+  },
+  {
+    "src_ip": "192.168.56.102",
+    "dst_ip": "192.168.56.101",
+    "start": "2026-12-25T17:58:17.474127",
+    "end": "2026-12-25T17:58:17.886417",
+    "alert_count": 9,
+    "signatures": [
+      "ET SCAN LibSSH Based Frequent SSH Connections Likely BruteForce Attack",
+      "ET SCAN Potential SSH Scan",
+      "ET SCAN Potential SSH Scan OUTBOUND",
+      "SURICATA Applayer Detect protocol only one direction",
+      "SURICATA SSH invalid banner"
+    ],
+    "dest_ports": [
+      22
+    ],
+    "incident_id": 27,
+    "round": 21,
+    "role": "attack",
+    "ground_truth_attack_type": "ssh_bruteforce",
+    "ground_truth_technique": "T1110",
+    "ground_truth_notes": [
+      "dot 21: Hydra 16 luong"
+    ]
+  },
+  {
+    "src_ip": "192.168.56.102",
+    "dst_ip": "192.168.56.101",
+    "start": "2026-12-25T18:04:44.570046",
+    "end": "2026-12-25T18:04:55.972724",
+    "alert_count": 38,
+    "signatures": [
+      "ET SCAN LibSSH Based Frequent SSH Connections Likely BruteForce Attack",
+      "ET SCAN Potential SSH Scan",
+      "ET SCAN Potential SSH Scan OUTBOUND",
+      "SURICATA Applayer Detect protocol only one direction",
+      "SURICATA SSH invalid banner"
+    ],
+    "dest_ports": [
+      22
+    ],
+    "incident_id": 29,
+    "round": 22,
+    "role": "attack",
+    "ground_truth_attack_type": "ssh_bruteforce",
+    "ground_truth_technique": "T1110",
+    "ground_truth_notes": [
+      "dot 22: Hydra nhieu tai khoan"
+    ]
+  },
+  {
+    "src_ip": "192.168.56.102",
+    "dst_ip": "192.168.56.101",
+    "start": "2026-12-25T18:11:11.241818",
+    "end": "2026-12-25T18:11:11.260682",
+    "alert_count": 3,
+    "signatures": [
+      "ET SCAN Potential SSH Scan",
+      "ET SCAN Potential SSH Scan OUTBOUND"
+    ],
+    "dest_ports": [
+      22
+    ],
+    "incident_id": 31,
+    "round": 23,
+    "role": "attack",
+    "ground_truth_attack_type": "ssh_bruteforce",
+    "ground_truth_technique": "T1110",
+    "ground_truth_notes": [
+      "dot 23: ncrack"
+    ]
+  },
+  {
+    "src_ip": "192.168.56.102",
+    "dst_ip": "192.168.56.101",
+    "start": "2026-12-25T18:32:12.837173",
+    "end": "2026-12-25T18:32:54.891026",
+    "alert_count": 41,
+    "signatures": [
+      "ET HUNTING curl User-Agent to Dotted Quad",
+      "ET INFO POSSIBLE Web Crawl using Curl"
+    ],
+    "dest_ports": [
+      80
+    ],
+    "incident_id": 32,
+    "round": 26,
+    "role": "benign",
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "dot 26: curl duyet web lap"
+    ]
+  },
+  {
+    "src_ip": "192.168.56.101",
+    "dst_ip": "192.168.56.102",
+    "start": "2026-12-25T18:32:12.839101",
+    "end": "2026-12-25T18:32:54.898291",
+    "alert_count": 40,
+    "signatures": [
+      "SURICATA HTTP Response excessive header repetition"
+    ],
+    "dest_ports": [
+      32782,
+      32786,
+      32792,
+      32796,
+      32810,
+      32826,
+      35308,
+      35324,
+      35338,
+      35354,
+      35370,
+      35386,
+      35388,
+      35394,
+      35398,
+      50396,
+      51196,
+      51200,
+      51208,
+      51222,
+      51228,
+      51230,
+      51246,
+      51260,
+      51274,
+      51282,
+      52380,
+      52394,
+      52406,
+      52416,
+      52428,
+      52430,
+      52432,
+      52448,
+      52464,
+      52850,
+      52854,
+      60976,
+      60982,
+      60998
+    ],
+    "incident_id": 33,
+    "round": 26,
+    "role": "benign",
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "dot 26: curl duyet web lap"
+    ]
   }
 ]

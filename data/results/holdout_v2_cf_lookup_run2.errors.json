@@ -1,0 +1,8 @@
+[
+  {
+    "incident_id": 32,
+    "error": "Mã 'T1046' không thuộc danh sách của web_attack: ['T1190', 'T1059', 'T1059.004', 'T1505.003']",
+    "raw": "",
+    "note": "ghi lai tu log lan chay 12 su co moi; lan chay tiep 21 su co cu da xoa file loi goc"
+  }
+]

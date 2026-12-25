@@ -9,9 +9,7 @@
       "LOCAL TEST ICMP"
     ],
     "dest_ports": [],
-    "incident_id": 1,
-    "round": 1,
-    "role": "benign"
+    "incident_id": 1
   },
   {
     "src_ip": "fe80:0000:0000:0000:0a00:27ff:fea5:df2b",
@@ -23,9 +21,7 @@
       "LOCAL TEST ICMP"
     ],
     "dest_ports": [],
-    "incident_id": 2,
-    "round": 1,
-    "role": "benign"
+    "incident_id": 2
   },
   {
     "src_ip": "192.168.56.102",
@@ -43,9 +39,7 @@
       69,
       161
     ],
-    "incident_id": 3,
-    "round": 2,
-    "role": "attack"
+    "incident_id": 3
   },
   {
     "src_ip": "192.168.56.101",
@@ -57,9 +51,7 @@
       "LOCAL TEST ICMP"
     ],
     "dest_ports": [],
-    "incident_id": 4,
-    "round": 2,
-    "role": "response"
+    "incident_id": 4
   },
   {
     "src_ip": "fe80:0000:0000:0000:0a00:27ff:fea5:df2b",
@@ -71,9 +63,7 @@
       "LOCAL TEST ICMP"
     ],
     "dest_ports": [],
-    "incident_id": 5,
-    "round": 4,
-    "role": "benign"
+    "incident_id": 5
   },
   {
     "src_ip": "192.168.56.102",
@@ -89,9 +79,7 @@
     "dest_ports": [
       22
     ],
-    "incident_id": 6,
-    "round": 6,
-    "role": "attack"
+    "incident_id": 6
   },
   {
     "src_ip": "192.168.56.102",
@@ -114,9 +102,7 @@
     "dest_ports": [
       80
     ],
-    "incident_id": 7,
-    "round": 7,
-    "role": "attack"
+    "incident_id": 7
   },
   {
     "src_ip": "192.168.56.101",
@@ -133,9 +119,7 @@
       42390,
       43676
     ],
-    "incident_id": 8,
-    "round": 7,
-    "role": "response"
+    "incident_id": 8
   },
   {
     "src_ip": "192.168.56.102",
@@ -149,9 +133,7 @@
     "dest_ports": [
       80
     ],
-    "incident_id": 9,
-    "round": 8,
-    "role": "attack"
+    "incident_id": 9
   },
   {
     "src_ip": "192.168.56.101",
@@ -165,9 +147,7 @@
     "dest_ports": [
       53220
     ],
-    "incident_id": 10,
-    "round": 8,
-    "role": "response"
+    "incident_id": 10
   },
   {
     "src_ip": "192.168.56.102",
@@ -182,9 +162,7 @@
     "dest_ports": [
       80
     ],
-    "incident_id": 11,
-    "round": 9,
-    "role": "attack"
+    "incident_id": 11
   },
   {
     "src_ip": "192.168.56.101",
@@ -199,9 +177,7 @@
     "dest_ports": [
       45944
     ],
-    "incident_id": 12,
-    "round": 9,
-    "role": "response"
+    "incident_id": 12
   },
   {
     "src_ip": "192.168.56.102",
@@ -216,9 +192,7 @@
     "dest_ports": [
       80
     ],
-    "incident_id": 13,
-    "round": 10,
-    "role": "attack"
+    "incident_id": 13
   },
   {
     "src_ip": "192.168.56.102",
@@ -235,9 +209,7 @@
     "dest_ports": [
       80
     ],
-    "incident_id": 14,
-    "round": 11,
-    "role": "attack"
+    "incident_id": 14
   },
   {
     "src_ip": "192.168.56.102",
@@ -258,9 +230,7 @@
     "dest_ports": [
       80
     ],
-    "incident_id": 15,
-    "round": 12,
-    "role": "attack"
+    "incident_id": 15
   },
   {
     "src_ip": "192.168.56.101",
@@ -12374,9 +12344,7 @@
       60994,
       60998
     ],
-    "incident_id": 16,
-    "round": 12,
-    "role": "response"
+    "incident_id": 16
   },
   {
     "src_ip": "fe80:0000:0000:0000:c34b:3e47:6d5c:7aad",
@@ -12388,9 +12356,7 @@
       "LOCAL TEST ICMP"
     ],
     "dest_ports": [],
-    "incident_id": 17,
-    "round": 12,
-    "role": "benign"
+    "incident_id": 17
   },
   {
     "src_ip": "192.168.56.101",
@@ -12402,9 +12368,7 @@
       "LOCAL TEST ICMP"
     ],
     "dest_ports": [],
-    "incident_id": 18,
-    "round": 13,
-    "role": "response"
+    "incident_id": 18
   },
   {
     "src_ip": "192.168.56.102",
@@ -12419,9 +12383,7 @@
     "dest_ports": [
       80
     ],
-    "incident_id": 19,
-    "round": 15,
-    "role": "benign"
+    "incident_id": 19
   },
   {
     "src_ip": "192.168.56.101",
@@ -12554,9 +12516,7 @@
       59814,
       59822
     ],
-    "incident_id": 20,
-    "round": 15,
-    "role": "benign"
+    "incident_id": 20
   },
   {
     "src_ip": "192.168.56.102",
@@ -12568,8 +12528,270 @@
       "GPL ICMP PING *NIX"
     ],
     "dest_ports": [],
-    "incident_id": 21,
-    "round": 16,
-    "role": "benign"
+    "incident_id": 21
+  },
+  {
+    "src_ip": "192.168.56.102",
+    "dst_ip": "192.168.56.101",
+    "start": "2026-12-25T17:30:35.323746",
+    "end": "2026-12-25T17:30:42.807789",
+    "alert_count": 9,
+    "signatures": [
+      "ET SCAN Nmap Scripting Engine User-Agent Detected (Nmap Scripting Engine)",
+      "ET SCAN Possible Nmap User-Agent Observed",
+      "LOCAL DOS Possible SYN flood"
+    ],
+    "dest_ports": [
+      80,
+      784
+    ],
+    "incident_id": 22
+  },
+  {
+    "src_ip": "192.168.56.102",
+    "dst_ip": "192.168.56.101",
+    "start": "2026-12-25T17:38:27.286054",
+    "end": "2026-12-25T17:38:34.289606",
+    "alert_count": 9,
+    "signatures": [
+      "ET SCAN Nmap Scripting Engine User-Agent Detected (Nmap Scripting Engine)",
+      "ET SCAN Possible Nmap User-Agent Observed",
+      "ET SCAN Suspicious inbound to mySQL port 3306"
+    ],
+    "dest_ports": [
+      80,
+      3306
+    ],
+    "incident_id": 23
+  },
+  {
+    "src_ip": "192.168.56.102",
+    "dst_ip": "192.168.56.101",
+    "start": "2026-12-25T17:45:31.948077",
+    "end": "2026-12-25T17:45:36.303704",
+    "alert_count": 63,
+    "signatures": [
+      "ET SCAN NMAP OS Detection Probe",
+      "ET SCAN Nmap Scripting Engine User-Agent Detected (Nmap Scripting Engine)",
+      "ET SCAN Possible Nmap User-Agent Observed",
+      "ET SCAN Potential SSH Scan",
+      "ET SCAN Potential SSH Scan OUTBOUND",
+      "LOCAL TEST ICMP",
+      "SURICATA Applayer Detect protocol only one direction",
+      "SURICATA ICMPv4 unknown code",
+      "SURICATA TCP wscale over maximum"
+    ],
+    "dest_ports": [
+      22,
+      80,
+      32918,
+      35473,
+      40073
+    ],
+    "incident_id": 24
+  },
+  {
+    "src_ip": "192.168.56.101",
+    "dst_ip": "192.168.56.102",
+    "start": "2026-12-25T17:45:32.398749",
+    "end": "2026-12-25T17:45:35.648247",
+    "alert_count": 5,
+    "signatures": [
+      "LOCAL TEST ICMP",
+      "SURICATA ICMPv4 unknown code"
+    ],
+    "dest_ports": [],
+    "incident_id": 25
+  },
+  {
+    "src_ip": "192.168.56.102",
+    "dst_ip": "192.168.56.101",
+    "start": "2026-12-25T17:51:49.182942",
+    "end": "2026-12-25T17:51:56.529218",
+    "alert_count": 9,
+    "signatures": [
+      "ET SCAN Nmap Scripting Engine User-Agent Detected (Nmap Scripting Engine)",
+      "ET SCAN Possible Nmap User-Agent Observed",
+      "ET SCAN Suspicious inbound to mySQL port 3306"
+    ],
+    "dest_ports": [
+      80,
+      3306
+    ],
+    "incident_id": 26
+  },
+  {
+    "src_ip": "192.168.56.102",
+    "dst_ip": "192.168.56.101",
+    "start": "2026-12-25T17:58:17.474127",
+    "end": "2026-12-25T17:58:17.886417",
+    "alert_count": 9,
+    "signatures": [
+      "ET SCAN LibSSH Based Frequent SSH Connections Likely BruteForce Attack",
+      "ET SCAN Potential SSH Scan",
+      "ET SCAN Potential SSH Scan OUTBOUND",
+      "SURICATA Applayer Detect protocol only one direction",
+      "SURICATA SSH invalid banner"
+    ],
+    "dest_ports": [
+      22
+    ],
+    "incident_id": 27
+  },
+  {
+    "src_ip": "192.168.56.101",
+    "dst_ip": "192.168.56.102",
+    "start": "2026-12-25T17:58:17.588866",
+    "end": "2026-12-25T17:58:17.885894",
+    "alert_count": 5,
+    "signatures": [
+      "SURICATA Applayer Detect protocol only one direction",
+      "SURICATA SSH invalid banner"
+    ],
+    "dest_ports": [
+      37384,
+      37446,
+      37466
+    ],
+    "incident_id": 28
+  },
+  {
+    "src_ip": "192.168.56.102",
+    "dst_ip": "192.168.56.101",
+    "start": "2026-12-25T18:04:44.570046",
+    "end": "2026-12-25T18:04:55.972724",
+    "alert_count": 38,
+    "signatures": [
+      "ET SCAN LibSSH Based Frequent SSH Connections Likely BruteForce Attack",
+      "ET SCAN Potential SSH Scan",
+      "ET SCAN Potential SSH Scan OUTBOUND",
+      "SURICATA Applayer Detect protocol only one direction",
+      "SURICATA SSH invalid banner"
+    ],
+    "dest_ports": [
+      22
+    ],
+    "incident_id": 29
+  },
+  {
+    "src_ip": "192.168.56.101",
+    "dst_ip": "192.168.56.102",
+    "start": "2026-12-25T18:04:49.755587",
+    "end": "2026-12-25T18:04:55.977577",
+    "alert_count": 41,
+    "signatures": [
+      "SURICATA Applayer Detect protocol only one direction",
+      "SURICATA SSH invalid banner"
+    ],
+    "dest_ports": [
+      40046,
+      40056,
+      40062,
+      40064,
+      40066,
+      40082,
+      40098,
+      40104,
+      40108,
+      40118,
+      50594,
+      50610,
+      50616,
+      50624,
+      50626,
+      50628,
+      50636,
+      50642,
+      50644,
+      50660,
+      50668,
+      50678,
+      50686,
+      50700
+    ],
+    "incident_id": 30
+  },
+  {
+    "src_ip": "192.168.56.102",
+    "dst_ip": "192.168.56.101",
+    "start": "2026-12-25T18:11:11.241818",
+    "end": "2026-12-25T18:11:11.260682",
+    "alert_count": 3,
+    "signatures": [
+      "ET SCAN Potential SSH Scan",
+      "ET SCAN Potential SSH Scan OUTBOUND"
+    ],
+    "dest_ports": [
+      22
+    ],
+    "incident_id": 31
+  },
+  {
+    "src_ip": "192.168.56.102",
+    "dst_ip": "192.168.56.101",
+    "start": "2026-12-25T18:32:12.837173",
+    "end": "2026-12-25T18:32:54.891026",
+    "alert_count": 41,
+    "signatures": [
+      "ET HUNTING curl User-Agent to Dotted Quad",
+      "ET INFO POSSIBLE Web Crawl using Curl"
+    ],
+    "dest_ports": [
+      80
+    ],
+    "incident_id": 32
+  },
+  {
+    "src_ip": "192.168.56.101",
+    "dst_ip": "192.168.56.102",
+    "start": "2026-12-25T18:32:12.839101",
+    "end": "2026-12-25T18:32:54.898291",
+    "alert_count": 40,
+    "signatures": [
+      "SURICATA HTTP Response excessive header repetition"
+    ],
+    "dest_ports": [
+      32782,
+      32786,
+      32792,
+      32796,
+      32810,
+      32826,
+      35308,
+      35324,
+      35338,
+      35354,
+      35370,
+      35386,
+      35388,
+      35394,
+      35398,
+      50396,
+      51196,
+      51200,
+      51208,
+      51222,
+      51228,
+      51230,
+      51246,
+      51260,
+      51274,
+      51282,
+      52380,
+      52394,
+      52406,
+      52416,
+      52428,
+      52430,
+      52432,
+      52448,
+      52464,
+      52850,
+      52854,
+      60976,
+      60982,
+      60998
+    ],
+    "incident_id": 33
   }
 ]

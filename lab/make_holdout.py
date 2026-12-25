@@ -3,7 +3,8 @@
 Dau vao: data/holdout/eve_round_<N>.json (moi dot mot file, TV1 trich rieng) va bang dap an
 lab/attack_log_holdout.md (dap an ghi TRUOC khi chay agent; dap an cua tung dot chep vao ROUNDS ben duoi).
 Dau ra:
-  data/holdout/incidents_holdout.json  tat ca su co (agent chay tren file nay)
+  data/holdout/incidents_holdout.json  tat ca su co (agent chay tren file nay; khong co role/round)
+  data/holdout/incidents_holdout_annotated.json  nhu tren, kem role/round (KHONG dua cho agent)
   data/holdout/labels_holdout.json     dap an dang matched (ground_truth_*), dung cho app/evaluate.py
   data/holdout/rounds_summary.json     moi dot sinh ra nhung su co nao, dot nao Suricata bo sot
 
@@ -13,7 +14,7 @@ Quy tac gan dap an (chot truoc khi chay agent):
     (vd "ATTACK_RESPONSE passwd file Outbound"), khong phai tan cong moi cung khong phai binh thuong.
     Khong dua vao file dap an, nen khong tinh vao dung loai lan bao dong gia; agent van chay de bao cao rieng.
   - Su co cua cap IP khac (canh bao nen, vd "LOCAL TEST ICMP" IPv6 multicast): benign.
-  - Dot binh thuong (14, 15, 16): moi su co la benign.
+  - Dot binh thuong (14, 15, 16, 25, 26): moi su co la benign.
   - Ma ATT&CK cua dap an: ma goc cua loai (evaluate.py cham theo ma goc).
 
 Cach chay (tu thu muc goc):  python lab/make_holdout.py
@@ -39,6 +40,12 @@ ROUNDS = [
     (10, "web_attack", "XSS reflected"), (11, "dos", "Slowloris"), (12, "dos", "HTTP flood (ab)"),
     (13, "dos", "UDP flood"), (14, "benign", "Go sai mat khau SSH roi dung"),
     (15, "benign", "curl lien tuc"), (16, "benign", "Ping lien tuc"),
+    # Dot 17-26 (25/12): can bang lop, cong cu khac
+    (17, "port_scan", "Nmap -sV 1000 cong"), (18, "port_scan", "Nmap -sV cong dich vu"),
+    (19, "port_scan", "Nmap -A"), (20, "port_scan", "Nmap -sV -sT"),
+    (21, "ssh_bruteforce", "Hydra 16 luong"), (22, "ssh_bruteforce", "Hydra nhieu tai khoan"),
+    (23, "ssh_bruteforce", "ncrack"), (24, "ssh_bruteforce", "medusa"),
+    (25, "benign", "wget mot file"), (26, "benign", "curl duyet web lap"),
 ]
 TMP = Path(tempfile.gettempdir()) / "holdout_alerts_tmp.csv"
 
@@ -76,7 +83,11 @@ def main():
         summary.append(row)
     TMP.unlink(missing_ok=True)
     out = BASE / "data" / "holdout"
-    (out / "incidents_holdout.json").write_text(json.dumps(incidents, ensure_ascii=False, indent=2), encoding="utf-8")
+    # Agent gui nguyen su co cho LLM, nen file dau vao KHONG duoc chua role/round (role chinh la dap an).
+    clean = [{k: v for k, v in inc.items() if k not in ("role", "round")} for inc in incidents]
+    (out / "incidents_holdout.json").write_text(json.dumps(clean, ensure_ascii=False, indent=2), encoding="utf-8")
+    (out / "incidents_holdout_annotated.json").write_text(
+        json.dumps(incidents, ensure_ascii=False, indent=2), encoding="utf-8")
     (out / "labels_holdout.json").write_text(json.dumps(labels, ensure_ascii=False, indent=2), encoding="utf-8")
     (out / "rounds_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     for r in summary:
