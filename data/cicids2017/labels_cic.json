@@ -1,0 +1,1540 @@
+[
+  {
+    "src_ip": "13.59.251.53",
+    "dst_ip": "192.168.10.8",
+    "start": "2017-07-04T19:16:53.136717",
+    "end": "2017-07-04T19:16:53.136717",
+    "alert_count": 1,
+    "signatures": [
+      "SURICATA STREAM CLOSEWAIT FIN out of window"
+    ],
+    "dest_ports": [
+      49702
+    ],
+    "incident_id": 1,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 tuesday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "69.166.1.11",
+    "dst_ip": "192.168.10.5",
+    "start": "2017-07-04T19:45:57.593738",
+    "end": "2017-07-04T20:06:06.058455",
+    "alert_count": 19,
+    "signatures": [
+      "SURICATA HTTP unable to match response to request",
+      "SURICATA STREAM FIN out of window"
+    ],
+    "dest_ports": [
+      50816,
+      50817,
+      50887,
+      50922,
+      51001,
+      51264,
+      51267,
+      51512,
+      51587,
+      51590,
+      51622,
+      51642,
+      51643,
+      51978,
+      52354,
+      53017,
+      53018,
+      53270,
+      53332
+    ],
+    "incident_id": 2,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 tuesday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "185.113.25.60",
+    "dst_ip": "192.168.10.17",
+    "start": "2017-07-04T19:49:51.308521",
+    "end": "2017-07-04T19:49:51.308521",
+    "alert_count": 1,
+    "signatures": [
+      "SURICATA HTTP unable to match response to request"
+    ],
+    "dest_ports": [
+      48321
+    ],
+    "incident_id": 3,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 tuesday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "104.19.194.102",
+    "dst_ip": "192.168.10.14",
+    "start": "2017-07-04T20:52:42.779735",
+    "end": "2017-07-04T20:52:42.779735",
+    "alert_count": 1,
+    "signatures": [
+      "SURICATA STREAM CLOSEWAIT FIN out of window"
+    ],
+    "dest_ports": [
+      53004
+    ],
+    "incident_id": 4,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 tuesday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "69.169.85.6",
+    "dst_ip": "192.168.10.8",
+    "start": "2017-07-04T21:03:17.500377",
+    "end": "2017-07-04T21:03:17.500377",
+    "alert_count": 1,
+    "signatures": [
+      "SURICATA STREAM CLOSEWAIT FIN out of window"
+    ],
+    "dest_ports": [
+      51521
+    ],
+    "incident_id": 5,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 tuesday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "207.223.3.173",
+    "dst_ip": "192.168.10.15",
+    "start": "2017-07-04T22:02:12.646122",
+    "end": "2017-07-04T22:02:12.646122",
+    "alert_count": 1,
+    "signatures": [
+      "SURICATA STREAM FIN out of window"
+    ],
+    "dest_ports": [
+      54545
+    ],
+    "incident_id": 6,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 tuesday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "192.168.10.50",
+    "dst_ip": "192.168.10.3",
+    "start": "2017-07-04T22:22:30.765181",
+    "end": "2017-07-04T22:22:30.804198",
+    "alert_count": 4,
+    "signatures": [
+      "SURICATA STREAM FIN out of window"
+    ],
+    "dest_ports": [
+      88,
+      389
+    ],
+    "incident_id": 7,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 tuesday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "192.168.10.51",
+    "dst_ip": "74.220.195.201",
+    "start": "2017-07-04T23:16:46.854598",
+    "end": "2017-07-04T23:16:47.052681",
+    "alert_count": 2,
+    "signatures": [
+      "SURICATA STREAM excessive retransmissions"
+    ],
+    "dest_ports": [
+      443
+    ],
+    "incident_id": 8,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 tuesday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "172.217.9.238",
+    "dst_ip": "192.168.10.51",
+    "start": "2017-07-04T23:18:44.091933",
+    "end": "2017-07-04T23:18:44.091933",
+    "alert_count": 1,
+    "signatures": [
+      "SURICATA STREAM CLOSEWAIT FIN out of window"
+    ],
+    "dest_ports": [
+      38970
+    ],
+    "incident_id": 9,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 tuesday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "85.114.144.197",
+    "dst_ip": "192.168.10.5",
+    "start": "2017-07-04T23:34:47.392265",
+    "end": "2017-07-04T23:34:47.392265",
+    "alert_count": 1,
+    "signatures": [
+      "SURICATA HTTP unable to match response to request"
+    ],
+    "dest_ports": [
+      57193
+    ],
+    "incident_id": 10,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 tuesday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "172.16.0.1",
+    "dst_ip": "192.168.10.50",
+    "start": "2017-07-05T00:09:01.050233",
+    "end": "2017-07-05T01:10:32.160315",
+    "alert_count": 31,
+    "signatures": [
+      "ET SCAN Potential SSH Scan"
+    ],
+    "dest_ports": [
+      22
+    ],
+    "incident_id": 11,
+    "ground_truth_attack_type": "ssh_bruteforce",
+    "ground_truth_technique": "T1110",
+    "ground_truth_notes": [
+      "CIC-IDS2017 tuesday SSH-Patator 14:00-15:00 (gio dia phuong CIC)"
+    ]
+  },
+  {
+    "src_ip": "192.168.10.50",
+    "dst_ip": "192.168.10.8",
+    "start": "2017-07-05T00:48:42.315516",
+    "end": "2017-07-05T00:49:34.532136",
+    "alert_count": 4,
+    "signatures": [
+      "SURICATA STREAM CLOSEWAIT FIN out of window",
+      "SURICATA STREAM FIN out of window"
+    ],
+    "dest_ports": [
+      55619,
+      55621
+    ],
+    "incident_id": 12,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 tuesday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "185.54.150.115",
+    "dst_ip": "192.168.10.25",
+    "start": "2017-07-05T01:19:33.808615",
+    "end": "2017-07-05T01:19:33.808615",
+    "alert_count": 1,
+    "signatures": [
+      "SURICATA STREAM CLOSEWAIT FIN out of window"
+    ],
+    "dest_ports": [
+      62532
+    ],
+    "incident_id": 13,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 tuesday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "192.168.10.50",
+    "dst_ip": "192.168.10.3",
+    "start": "2017-07-05T01:54:26.384090",
+    "end": "2017-07-05T01:54:26.384091",
+    "alert_count": 2,
+    "signatures": [
+      "SURICATA STREAM FIN out of window"
+    ],
+    "dest_ports": [
+      88
+    ],
+    "incident_id": 14,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 tuesday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "54.225.202.195",
+    "dst_ip": "192.168.10.9",
+    "start": "2017-07-05T02:02:37.820373",
+    "end": "2017-07-05T02:02:37.820373",
+    "alert_count": 1,
+    "signatures": [
+      "SURICATA HTTP unable to match response to request"
+    ],
+    "dest_ports": [
+      8494
+    ],
+    "incident_id": 15,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 tuesday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "52.3.3.97",
+    "dst_ip": "192.168.10.19",
+    "start": "2017-07-05T02:54:55.934542",
+    "end": "2017-07-05T02:54:55.934542",
+    "alert_count": 1,
+    "signatures": [
+      "SURICATA STREAM FIN out of window"
+    ],
+    "dest_ports": [
+      49272
+    ],
+    "incident_id": 16,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 tuesday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "192.168.10.16",
+    "dst_ip": "91.189.95.83",
+    "start": "2017-07-05T18:47:46.704188",
+    "end": "2017-07-05T18:47:46.704188",
+    "alert_count": 1,
+    "signatures": [
+      "ET INFO GNU/Linux APT User-Agent Outbound likely related to package management"
+    ],
+    "dest_ports": [
+      80
+    ],
+    "incident_id": 17,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 wednesday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "172.217.12.131",
+    "dst_ip": "192.168.10.8",
+    "start": "2017-07-05T19:38:58.356770",
+    "end": "2017-07-05T19:42:00.466805",
+    "alert_count": 40,
+    "signatures": [
+      "SURICATA HTTP unable to match response to request",
+      "SURICATA STREAM 3way handshake wrong seq wrong ack",
+      "SURICATA STREAM CLOSEWAIT FIN out of window",
+      "SURICATA STREAM FIN out of window"
+    ],
+    "dest_ports": [
+      50551,
+      50552,
+      50618
+    ],
+    "incident_id": 18,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 wednesday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "172.16.0.1",
+    "dst_ip": "192.168.10.50",
+    "start": "2017-07-05T19:49:02.619346",
+    "end": "2017-07-05T19:50:44.770209",
+    "alert_count": 2,
+    "signatures": [
+      "LOCAL DOS Possible SYN flood"
+    ],
+    "dest_ports": [
+      80
+    ],
+    "incident_id": 19,
+    "ground_truth_attack_type": "dos",
+    "ground_truth_technique": "T1499",
+    "ground_truth_notes": [
+      "CIC-IDS2017 wednesday DoS Slowloris 09:47-10:10 (gio dia phuong CIC)"
+    ]
+  },
+  {
+    "src_ip": "208.111.178.234",
+    "dst_ip": "192.168.10.8",
+    "start": "2017-07-05T20:06:07.001618",
+    "end": "2017-07-05T20:06:07.078316",
+    "alert_count": 2,
+    "signatures": [
+      "SURICATA STREAM FIN out of window"
+    ],
+    "dest_ports": [
+      51165,
+      51175
+    ],
+    "incident_id": 20,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 wednesday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "172.16.0.1",
+    "dst_ip": "192.168.10.50",
+    "start": "2017-07-05T20:15:39.770259",
+    "end": "2017-07-05T21:01:45.520171",
+    "alert_count": 3019,
+    "signatures": [
+      "ET WEB_SERVER Unusually Fast HTTP Requests With Referer Url Matching DoS Tool",
+      "LOCAL DOS Possible SYN flood",
+      "SURICATA STREAM Packet with invalid ack",
+      "SURICATA STREAM SHUTDOWN RST invalid ack"
+    ],
+    "dest_ports": [
+      80
+    ],
+    "incident_id": 21,
+    "ground_truth_attack_type": "dos",
+    "ground_truth_technique": "T1499",
+    "ground_truth_notes": [
+      "CIC-IDS2017 wednesday DoS Slowhttptest 10:14-10:35 (gio dia phuong CIC)",
+      "CIC-IDS2017 wednesday DoS Hulk 10:43-11:00 (gio dia phuong CIC)"
+    ]
+  },
+  {
+    "src_ip": "204.154.111.114",
+    "dst_ip": "192.168.10.15",
+    "start": "2017-07-05T20:20:29.788915",
+    "end": "2017-07-05T20:20:29.788915",
+    "alert_count": 1,
+    "signatures": [
+      "SURICATA STREAM FIN out of window"
+    ],
+    "dest_ports": [
+      52636
+    ],
+    "incident_id": 23,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 wednesday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "211.236.244.140",
+    "dst_ip": "192.168.10.12",
+    "start": "2017-07-05T20:27:49.020013",
+    "end": "2017-07-05T20:27:49.020013",
+    "alert_count": 1,
+    "signatures": [
+      "SURICATA HTTP unable to match response to request"
+    ],
+    "dest_ports": [
+      49030
+    ],
+    "incident_id": 25,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 wednesday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "172.16.0.1",
+    "dst_ip": "192.168.10.50",
+    "start": "2017-07-05T21:12:19.693089",
+    "end": "2017-07-05T21:19:42.361449",
+    "alert_count": 461,
+    "signatures": [
+      "LOCAL DOS Possible SYN flood",
+      "SURICATA STREAM Packet with invalid ack",
+      "SURICATA STREAM Packet with invalid timestamp",
+      "SURICATA STREAM SHUTDOWN RST invalid ack"
+    ],
+    "dest_ports": [
+      80
+    ],
+    "incident_id": 28,
+    "ground_truth_attack_type": "dos",
+    "ground_truth_technique": "T1499",
+    "ground_truth_notes": [
+      "CIC-IDS2017 wednesday DoS GoldenEye 11:10-11:23 (gio dia phuong CIC)"
+    ]
+  },
+  {
+    "src_ip": "217.79.188.21",
+    "dst_ip": "192.168.10.15",
+    "start": "2017-07-05T21:19:30.919871",
+    "end": "2017-07-05T21:19:30.919871",
+    "alert_count": 1,
+    "signatures": [
+      "SURICATA STREAM FIN out of window"
+    ],
+    "dest_ports": [
+      54810
+    ],
+    "incident_id": 29,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 wednesday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "172.217.3.98",
+    "dst_ip": "192.168.10.25",
+    "start": "2017-07-05T21:59:01.580973",
+    "end": "2017-07-05T22:00:35.387361",
+    "alert_count": 2,
+    "signatures": [
+      "SURICATA STREAM CLOSEWAIT FIN out of window"
+    ],
+    "dest_ports": [
+      51526,
+      51650
+    ],
+    "incident_id": 30,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 wednesday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "122.225.115.200",
+    "dst_ip": "192.168.10.12",
+    "start": "2017-07-05T22:02:51.048458",
+    "end": "2017-07-05T22:02:51.707359",
+    "alert_count": 2,
+    "signatures": [
+      "SURICATA STREAM FIN out of window"
+    ],
+    "dest_ports": [
+      49258,
+      49334
+    ],
+    "incident_id": 31,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 wednesday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "52.9.151.88",
+    "dst_ip": "192.168.10.14",
+    "start": "2017-07-05T22:11:17.398184",
+    "end": "2017-07-05T22:11:17.398184",
+    "alert_count": 1,
+    "signatures": [
+      "SURICATA STREAM CLOSEWAIT FIN out of window"
+    ],
+    "dest_ports": [
+      53795
+    ],
+    "incident_id": 32,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 wednesday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "192.168.10.19",
+    "dst_ip": "184.29.141.213",
+    "start": "2017-07-05T22:14:32.938894",
+    "end": "2017-07-05T22:14:33.039017",
+    "alert_count": 2,
+    "signatures": [
+      "SURICATA STREAM excessive retransmissions"
+    ],
+    "dest_ports": [
+      443
+    ],
+    "incident_id": 33,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 wednesday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "52.84.26.182",
+    "dst_ip": "192.168.10.9",
+    "start": "2017-07-05T23:14:13.069600",
+    "end": "2017-07-05T23:14:13.071334",
+    "alert_count": 3,
+    "signatures": [
+      "SURICATA STREAM CLOSEWAIT FIN out of window"
+    ],
+    "dest_ports": [
+      18656,
+      18657,
+      18658
+    ],
+    "incident_id": 34,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 wednesday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "192.168.10.9",
+    "dst_ip": "50.17.197.25",
+    "start": "2017-07-05T23:24:15.751410",
+    "end": "2017-07-05T23:24:15.751410",
+    "alert_count": 1,
+    "signatures": [
+      "ET HUNTING Single NULL Byte Port 443"
+    ],
+    "dest_ports": [
+      443
+    ],
+    "incident_id": 35,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 wednesday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "54.230.51.124",
+    "dst_ip": "192.168.10.5",
+    "start": "2017-07-06T00:54:26.696500",
+    "end": "2017-07-06T00:54:26.696500",
+    "alert_count": 1,
+    "signatures": [
+      "SURICATA STREAM CLOSEWAIT FIN out of window"
+    ],
+    "dest_ports": [
+      53142
+    ],
+    "incident_id": 36,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 wednesday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "185.19.219.27",
+    "dst_ip": "192.168.10.8",
+    "start": "2017-07-06T00:54:46.908163",
+    "end": "2017-07-06T00:54:47.253783",
+    "alert_count": 2,
+    "signatures": [
+      "SURICATA STREAM FIN out of window"
+    ],
+    "dest_ports": [
+      60261,
+      60262
+    ],
+    "incident_id": 37,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 wednesday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "192.168.10.9",
+    "dst_ip": "192.168.10.3",
+    "start": "2017-07-06T03:02:59.287642",
+    "end": "2017-07-06T03:02:59.289078",
+    "alert_count": 3,
+    "signatures": [
+      "SURICATA STREAM 3way handshake wrong seq wrong ack",
+      "SURICATA STREAM CLOSEWAIT FIN out of window"
+    ],
+    "dest_ports": [
+      88
+    ],
+    "incident_id": 38,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 wednesday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "172.217.9.238",
+    "dst_ip": "192.168.10.15",
+    "start": "2017-07-06T19:34:47.707758",
+    "end": "2017-07-06T19:34:47.707758",
+    "alert_count": 1,
+    "signatures": [
+      "SURICATA STREAM CLOSEWAIT FIN out of window"
+    ],
+    "dest_ports": [
+      51517
+    ],
+    "incident_id": 39,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 thursday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "184.169.153.255",
+    "dst_ip": "192.168.10.14",
+    "start": "2017-07-06T20:09:54.197064",
+    "end": "2017-07-06T20:09:54.197064",
+    "alert_count": 1,
+    "signatures": [
+      "SURICATA STREAM CLOSEWAIT FIN out of window"
+    ],
+    "dest_ports": [
+      60015
+    ],
+    "incident_id": 41,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 thursday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "172.16.0.1",
+    "dst_ip": "192.168.10.50",
+    "start": "2017-07-06T20:16:18.125793",
+    "end": "2017-07-06T20:35:21.116699",
+    "alert_count": 891,
+    "signatures": [
+      "ET WEB_SERVER Script tag in URI Possible Cross Site Scripting Attempt"
+    ],
+    "dest_ports": [
+      80
+    ],
+    "incident_id": 42,
+    "ground_truth_attack_type": "web_attack",
+    "ground_truth_technique": "T1190",
+    "ground_truth_notes": [
+      "CIC-IDS2017 thursday Web Attack XSS 10:15-10:35 (gio dia phuong CIC)"
+    ]
+  },
+  {
+    "src_ip": "172.16.0.1",
+    "dst_ip": "192.168.10.50",
+    "start": "2017-07-06T20:40:33.546861",
+    "end": "2017-07-06T20:42:50.315986",
+    "alert_count": 6,
+    "signatures": [
+      "ET WEB_SERVER Possible MySQL SQLi Attempt Information Schema Access",
+      "ET WEB_SERVER SELECT USER SQL Injection Attempt in URI"
+    ],
+    "dest_ports": [
+      80
+    ],
+    "incident_id": 44,
+    "ground_truth_attack_type": "web_attack",
+    "ground_truth_technique": "T1190",
+    "ground_truth_notes": [
+      "CIC-IDS2017 thursday Web Attack SQL Injection 10:40-10:42 (gio dia phuong CIC)"
+    ]
+  },
+  {
+    "src_ip": "180.189.10.130",
+    "dst_ip": "192.168.10.8",
+    "start": "2017-07-06T20:48:58.257717",
+    "end": "2017-07-06T20:48:58.257717",
+    "alert_count": 1,
+    "signatures": [
+      "SURICATA STREAM FIN out of window"
+    ],
+    "dest_ports": [
+      50409
+    ],
+    "incident_id": 45,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 thursday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "192.168.10.50",
+    "dst_ip": "192.168.10.8",
+    "start": "2017-07-06T23:22:09.487471",
+    "end": "2017-07-06T23:22:09.487472",
+    "alert_count": 2,
+    "signatures": [
+      "SURICATA STREAM FIN out of window"
+    ],
+    "dest_ports": [
+      52837
+    ],
+    "incident_id": 46,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 thursday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "52.22.17.184",
+    "dst_ip": "192.168.10.15",
+    "start": "2017-07-06T23:35:56.782816",
+    "end": "2017-07-06T23:35:56.782816",
+    "alert_count": 1,
+    "signatures": [
+      "SURICATA STREAM CLOSEWAIT FIN out of window"
+    ],
+    "dest_ports": [
+      57075
+    ],
+    "incident_id": 47,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 thursday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "68.67.180.12",
+    "dst_ip": "192.168.10.9",
+    "start": "2017-07-07T00:30:37.687073",
+    "end": "2017-07-07T00:30:37.687073",
+    "alert_count": 1,
+    "signatures": [
+      "SURICATA STREAM CLOSEWAIT FIN out of window"
+    ],
+    "dest_ports": [
+      6790
+    ],
+    "incident_id": 48,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 thursday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "50.63.243.230",
+    "dst_ip": "192.168.10.14",
+    "start": "2017-07-07T00:50:13.009093",
+    "end": "2017-07-07T00:50:13.009093",
+    "alert_count": 1,
+    "signatures": [
+      "SURICATA STREAM FIN out of window"
+    ],
+    "dest_ports": [
+      65456
+    ],
+    "incident_id": 49,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 thursday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "172.217.10.106",
+    "dst_ip": "192.168.10.51",
+    "start": "2017-07-07T01:11:13.264571",
+    "end": "2017-07-07T01:11:13.264571",
+    "alert_count": 1,
+    "signatures": [
+      "SURICATA STREAM CLOSEWAIT FIN out of window"
+    ],
+    "dest_ports": [
+      60536
+    ],
+    "incident_id": 50,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 thursday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "172.217.12.202",
+    "dst_ip": "192.168.10.5",
+    "start": "2017-07-07T01:23:56.528592",
+    "end": "2017-07-07T01:23:56.528592",
+    "alert_count": 1,
+    "signatures": [
+      "SURICATA STREAM CLOSEWAIT FIN out of window"
+    ],
+    "dest_ports": [
+      56368
+    ],
+    "incident_id": 51,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 thursday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "209.85.201.108",
+    "dst_ip": "192.168.10.14",
+    "start": "2017-07-07T01:30:29.475649",
+    "end": "2017-07-07T01:30:29.475649",
+    "alert_count": 1,
+    "signatures": [
+      "SURICATA STREAM FIN out of window"
+    ],
+    "dest_ports": [
+      50587
+    ],
+    "incident_id": 52,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 thursday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "158.255.65.22",
+    "dst_ip": "192.168.10.19",
+    "start": "2017-07-07T01:38:57.701844",
+    "end": "2017-07-07T01:39:03.269890",
+    "alert_count": 2,
+    "signatures": [
+      "SURICATA HTTP unable to match response to request"
+    ],
+    "dest_ports": [
+      44876,
+      44880
+    ],
+    "incident_id": 53,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 thursday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "124.33.183.202",
+    "dst_ip": "192.168.10.15",
+    "start": "2017-07-07T01:58:09.520069",
+    "end": "2017-07-07T01:58:09.520069",
+    "alert_count": 1,
+    "signatures": [
+      "SURICATA STREAM FIN out of window"
+    ],
+    "dest_ports": [
+      60475
+    ],
+    "incident_id": 54,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 thursday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "192.168.10.51",
+    "dst_ip": "192.168.10.3",
+    "start": "2017-07-07T01:58:16.162698",
+    "end": "2017-07-07T01:58:16.874227",
+    "alert_count": 6,
+    "signatures": [
+      "ET DNS Query for .to TLD"
+    ],
+    "dest_ports": [
+      53
+    ],
+    "incident_id": 55,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 thursday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "54.221.226.122",
+    "dst_ip": "192.168.10.8",
+    "start": "2017-07-07T02:09:54.149390",
+    "end": "2017-07-07T02:09:54.149390",
+    "alert_count": 1,
+    "signatures": [
+      "SURICATA STREAM CLOSEWAIT FIN out of window"
+    ],
+    "dest_ports": [
+      1509
+    ],
+    "incident_id": 56,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 thursday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "172.217.10.78",
+    "dst_ip": "192.168.10.15",
+    "start": "2017-07-07T02:29:36.843345",
+    "end": "2017-07-07T02:29:36.843345",
+    "alert_count": 1,
+    "signatures": [
+      "SURICATA STREAM CLOSEWAIT FIN out of window"
+    ],
+    "dest_ports": [
+      60880
+    ],
+    "incident_id": 57,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 thursday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "74.125.22.154",
+    "dst_ip": "192.168.10.5",
+    "start": "2017-07-07T19:19:13.681087",
+    "end": "2017-07-07T19:19:13.681087",
+    "alert_count": 1,
+    "signatures": [
+      "SURICATA STREAM CLOSEWAIT FIN out of window"
+    ],
+    "dest_ports": [
+      49552
+    ],
+    "incident_id": 58,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 friday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "192.168.10.50",
+    "dst_ip": "91.189.92.191",
+    "start": "2017-07-07T19:22:56.477276",
+    "end": "2017-07-07T19:22:56.477276",
+    "alert_count": 1,
+    "signatures": [
+      "ET INFO GNU/Linux APT User-Agent Outbound likely related to package management"
+    ],
+    "dest_ports": [
+      80
+    ],
+    "incident_id": 59,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 friday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "104.16.162.179",
+    "dst_ip": "192.168.10.15",
+    "start": "2017-07-07T19:44:00.728975",
+    "end": "2017-07-07T19:44:00.728975",
+    "alert_count": 1,
+    "signatures": [
+      "SURICATA STREAM CLOSEWAIT FIN out of window"
+    ],
+    "dest_ports": [
+      50323
+    ],
+    "incident_id": 60,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 friday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "192.168.10.15",
+    "dst_ip": "200.147.68.17",
+    "start": "2017-07-07T19:52:33.393555",
+    "end": "2017-07-07T19:52:34.830864",
+    "alert_count": 2,
+    "signatures": [
+      "SURICATA STREAM excessive retransmissions"
+    ],
+    "dest_ports": [
+      80
+    ],
+    "incident_id": 61,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 friday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "192.168.10.3",
+    "dst_ip": "192.168.10.17",
+    "start": "2017-07-07T19:57:53.095670",
+    "end": "2017-07-07T19:58:21.759952",
+    "alert_count": 9,
+    "signatures": [
+      "SURICATA Kerberos 5 weak encryption parameters"
+    ],
+    "dest_ports": [
+      47681,
+      48742,
+      48743,
+      48745,
+      56136,
+      57257
+    ],
+    "incident_id": 62,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 friday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "72.5.205.47",
+    "dst_ip": "192.168.10.25",
+    "start": "2017-07-07T21:53:46.554270",
+    "end": "2017-07-07T21:53:46.554270",
+    "alert_count": 1,
+    "signatures": [
+      "SURICATA STREAM FIN out of window"
+    ],
+    "dest_ports": [
+      52172
+    ],
+    "incident_id": 63,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 friday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "192.168.10.8",
+    "dst_ip": "192.168.10.3",
+    "start": "2017-07-07T23:17:37.641642",
+    "end": "2017-07-07T23:17:48.545869",
+    "alert_count": 3,
+    "signatures": [
+      "ET INFO NTLM Session Setup Request - Auth",
+      "ET INFO NTLM Session Setup Request - Negotiate",
+      "SURICATA STREAM CLOSEWAIT FIN out of window"
+    ],
+    "dest_ports": [
+      445
+    ],
+    "incident_id": 64,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 friday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "172.16.0.1",
+    "dst_ip": "192.168.10.50",
+    "start": "2017-07-07T23:56:02.428222",
+    "end": "2017-07-07T23:59:11.159183",
+    "alert_count": 2,
+    "signatures": [
+      "ET SCAN Potential SSH Scan"
+    ],
+    "dest_ports": [
+      22
+    ],
+    "incident_id": 65,
+    "ground_truth_attack_type": "port_scan",
+    "ground_truth_technique": "T1046",
+    "ground_truth_notes": [
+      "CIC-IDS2017 friday PortScan 13:55-15:29 (gio dia phuong CIC)"
+    ]
+  },
+  {
+    "src_ip": "172.16.0.1",
+    "dst_ip": "192.168.10.50",
+    "start": "2017-07-08T00:14:40.029323",
+    "end": "2017-07-08T00:14:40.029323",
+    "alert_count": 1,
+    "signatures": [
+      "ET SCAN Potential SSH Scan"
+    ],
+    "dest_ports": [
+      22
+    ],
+    "incident_id": 66,
+    "ground_truth_attack_type": "port_scan",
+    "ground_truth_technique": "T1046",
+    "ground_truth_notes": [
+      "CIC-IDS2017 friday PortScan 13:55-15:29 (gio dia phuong CIC)"
+    ]
+  },
+  {
+    "src_ip": "72.21.91.29",
+    "dst_ip": "192.168.10.8",
+    "start": "2017-07-08T00:15:46.518345",
+    "end": "2017-07-08T00:15:46.518345",
+    "alert_count": 1,
+    "signatures": [
+      "SURICATA STREAM CLOSEWAIT FIN out of window"
+    ],
+    "dest_ports": [
+      5909
+    ],
+    "incident_id": 67,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 friday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "213.180.193.119",
+    "dst_ip": "192.168.10.8",
+    "start": "2017-07-08T00:21:41.851703",
+    "end": "2017-07-08T00:21:41.851703",
+    "alert_count": 1,
+    "signatures": [
+      "SURICATA STREAM FIN out of window"
+    ],
+    "dest_ports": [
+      6486
+    ],
+    "incident_id": 68,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 friday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "192.168.10.3",
+    "dst_ip": "192.168.10.1",
+    "start": "2017-07-08T00:26:13.482718",
+    "end": "2017-07-08T00:26:14.503508",
+    "alert_count": 8,
+    "signatures": [
+      "ET DNS Query for .to TLD"
+    ],
+    "dest_ports": [
+      53
+    ],
+    "incident_id": 69,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 friday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "172.16.0.1",
+    "dst_ip": "192.168.10.50",
+    "start": "2017-07-08T00:51:02.002719",
+    "end": "2017-07-08T00:56:00.340929",
+    "alert_count": 140,
+    "signatures": [
+      "ET SCAN Behavioral Unusually fast Terminal Server Traffic Potential Scan or Infection (Inbound)",
+      "ET SCAN Potential SSH Scan",
+      "ET SCAN Potential VNC Scan 5800-5820",
+      "ET SCAN Rapid IMAP Connections - Possible Brute Force Attack",
+      "ET SCAN Rapid IMAPS Connections - Possible Brute Force Attack",
+      "ET SCAN Rapid POP3 Connections - Possible Brute Force Attack",
+      "ET SCAN Rapid POP3S Connections - Possible Brute Force Attack",
+      "ET SCAN Suspicious inbound to MSSQL port 1433",
+      "ET SCAN Suspicious inbound to Oracle SQL port 1521",
+      "ET SCAN Suspicious inbound to PostgreSQL port 5432",
+      "ET SCAN Suspicious inbound to mySQL port 3306",
+      "GPL ICMP PING *NIX",
+      "LOCAL DOS Possible SYN flood",
+      "SURICATA STREAM Packet with invalid ack",
+      "SURICATA STREAM SHUTDOWN RST invalid ack"
+    ],
+    "dest_ports": [
+      22,
+      30,
+      33,
+      43,
+      49,
+      110,
+      143,
+      280,
+      445,
+      777,
+      783,
+      993,
+      995,
+      1082,
+      1145,
+      1154,
+      1174,
+      1185,
+      1300,
+      1433,
+      1500,
+      1521,
+      1947,
+      2040,
+      2106,
+      2608,
+      3030,
+      3306,
+      3322,
+      3323,
+      3389,
+      5000,
+      5221,
+      5432,
+      5500,
+      5800,
+      5801,
+      5811,
+      5815,
+      6669,
+      7002,
+      7920,
+      9000,
+      9418,
+      9503,
+      9594,
+      10180,
+      14000,
+      14238,
+      25735,
+      32780
+    ],
+    "incident_id": 70,
+    "ground_truth_attack_type": "port_scan",
+    "ground_truth_technique": "T1046",
+    "ground_truth_notes": [
+      "CIC-IDS2017 friday PortScan 13:55-15:29 (gio dia phuong CIC)"
+    ]
+  },
+  {
+    "src_ip": "172.16.0.1",
+    "dst_ip": "192.168.10.50",
+    "start": "2017-07-08T01:08:01.745385",
+    "end": "2017-07-08T01:10:20.188436",
+    "alert_count": 57,
+    "signatures": [
+      "ET SCAN Potential SSH Scan",
+      "ET SCAN Potential VNC Scan 5800-5820",
+      "ET SCAN Suspicious inbound to MSSQL port 1433",
+      "ET SCAN Suspicious inbound to Oracle SQL port 1521",
+      "ET SCAN Suspicious inbound to PostgreSQL port 5432",
+      "ET SCAN Suspicious inbound to mySQL port 3306",
+      "LOCAL DOS Possible SYN flood"
+    ],
+    "dest_ports": [
+      22,
+      726,
+      1111,
+      1433,
+      1521,
+      1862,
+      2004,
+      2702,
+      2998,
+      3306,
+      3333,
+      3784,
+      3800,
+      5101,
+      5431,
+      5432,
+      5801,
+      5811,
+      5815,
+      35500
+    ],
+    "incident_id": 71,
+    "ground_truth_attack_type": "port_scan",
+    "ground_truth_technique": "T1046",
+    "ground_truth_notes": [
+      "CIC-IDS2017 friday PortScan 13:55-15:29 (gio dia phuong CIC)"
+    ]
+  },
+  {
+    "src_ip": "64.34.226.87",
+    "dst_ip": "192.168.10.8",
+    "start": "2017-07-08T01:10:30.111331",
+    "end": "2017-07-08T01:10:30.111331",
+    "alert_count": 1,
+    "signatures": [
+      "SURICATA STREAM CLOSEWAIT FIN out of window"
+    ],
+    "dest_ports": [
+      8691
+    ],
+    "incident_id": 72,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 friday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "172.16.0.1",
+    "dst_ip": "192.168.10.50",
+    "start": "2017-07-08T01:22:02.310441",
+    "end": "2017-07-08T01:23:52.008215",
+    "alert_count": 52,
+    "signatures": [
+      "ET SCAN Potential SSH Scan",
+      "ET SCAN Potential VNC Scan 5800-5820",
+      "ET SCAN Suspicious inbound to MSSQL port 1433",
+      "ET SCAN Suspicious inbound to Oracle SQL port 1521",
+      "ET SCAN Suspicious inbound to PostgreSQL port 5432",
+      "ET SCAN Suspicious inbound to mySQL port 3306",
+      "LOCAL DOS Possible SYN flood",
+      "SURICATA STREAM Packet with invalid ack",
+      "SURICATA STREAM SHUTDOWN RST invalid ack"
+    ],
+    "dest_ports": [
+      22,
+      80,
+      1010,
+      1433,
+      1521,
+      2100,
+      3306,
+      3659,
+      4899,
+      5432,
+      5815,
+      6003,
+      6646,
+      8000,
+      8649,
+      19101,
+      27353,
+      34572
+    ],
+    "incident_id": 73,
+    "ground_truth_attack_type": "port_scan",
+    "ground_truth_technique": "T1046",
+    "ground_truth_notes": [
+      "CIC-IDS2017 friday PortScan 13:55-15:29 (gio dia phuong CIC)"
+    ]
+  },
+  {
+    "src_ip": "173.241.242.220",
+    "dst_ip": "192.168.10.5",
+    "start": "2017-07-08T01:23:28.300153",
+    "end": "2017-07-08T01:23:28.300153",
+    "alert_count": 1,
+    "signatures": [
+      "SURICATA HTTP unable to match response to request"
+    ],
+    "dest_ports": [
+      54669
+    ],
+    "incident_id": 75,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 friday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "158.255.65.22",
+    "dst_ip": "192.168.10.12",
+    "start": "2017-07-08T01:43:45.347953",
+    "end": "2017-07-08T01:43:45.347953",
+    "alert_count": 1,
+    "signatures": [
+      "SURICATA HTTP unable to match response to request"
+    ],
+    "dest_ports": [
+      47120
+    ],
+    "incident_id": 76,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 friday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "172.16.0.1",
+    "dst_ip": "192.168.10.50",
+    "start": "2017-07-08T01:56:42.264536",
+    "end": "2017-07-08T02:16:12.205109",
+    "alert_count": 2718,
+    "signatures": [
+      "ET DOS Terse HTTP GET Likely AnonMafiaIC DDoS tool",
+      "LOCAL DOS Possible SYN flood",
+      "SURICATA STREAM Packet with invalid ack",
+      "SURICATA STREAM SHUTDOWN RST invalid ack"
+    ],
+    "dest_ports": [
+      80
+    ],
+    "incident_id": 77,
+    "ground_truth_attack_type": "dos",
+    "ground_truth_technique": "T1499",
+    "ground_truth_notes": [
+      "CIC-IDS2017 friday DDoS LOIT 15:56-16:16 (gio dia phuong CIC)"
+    ]
+  },
+  {
+    "src_ip": "192.168.10.3",
+    "dst_ip": "192.168.10.50",
+    "start": "2017-07-08T02:09:58.716228",
+    "end": "2017-07-08T02:10:32.457981",
+    "alert_count": 6,
+    "signatures": [
+      "SURICATA Kerberos 5 weak encryption parameters"
+    ],
+    "dest_ports": [
+      34868,
+      39832,
+      58266,
+      58272
+    ],
+    "incident_id": 79,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 friday: ngoai moi khung tan cong (benign)"
+    ]
+  },
+  {
+    "src_ip": "72.21.91.29",
+    "dst_ip": "192.168.10.14",
+    "start": "2017-07-08T02:43:50.522489",
+    "end": "2017-07-08T02:43:50.522489",
+    "alert_count": 1,
+    "signatures": [
+      "SURICATA STREAM CLOSEWAIT FIN out of window"
+    ],
+    "dest_ports": [
+      58727
+    ],
+    "incident_id": 80,
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "CIC-IDS2017 friday: ngoai moi khung tan cong (benign)"
+    ]
+  }
+]

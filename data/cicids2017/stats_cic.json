@@ -1,0 +1,395 @@
+{
+  "seed": 2017,
+  "gap_minutes": 5,
+  "offset_hours": -3,
+  "benign_per_day": 15,
+  "per_day": {
+    "tuesday": {
+      "alerts": 8375,
+      "incidents": 2015,
+      "benign": 1998,
+      "drop": 16,
+      "attack": 1,
+      "benign_sampled": 15
+    },
+    "wednesday": {
+      "alerts": 18195,
+      "incidents": 2081,
+      "benign": 2066,
+      "attack": 3,
+      "response": 4,
+      "ambiguous": 2,
+      "drop": 6,
+      "benign_sampled": 15
+    },
+    "thursday": {
+      "alerts": 30734,
+      "incidents": 2186,
+      "benign": 1955,
+      "response": 2,
+      "attack": 2,
+      "ambiguous": 3,
+      "drop": 224,
+      "benign_sampled": 15
+    },
+    "friday": {
+      "alerts": 8321,
+      "incidents": 1928,
+      "benign": 1711,
+      "drop": 205,
+      "attack": 6,
+      "ambiguous": 4,
+      "response": 2,
+      "benign_sampled": 15
+    }
+  },
+  "windows": [
+    {
+      "day": "tuesday",
+      "window": "FTP-Patator",
+      "local_time": "09:20-10:20",
+      "pipeline_time": "19:20-20:20",
+      "use": false,
+      "alerts_attacker_to_victim": 2640,
+      "alerts_victim_to_attacker": 0,
+      "attack_incidents": 0,
+      "response_incidents": 0,
+      "dropped_incidents": 16,
+      "top_signatures": [
+        "ET SCAN Potential FTP Brute-Force attempt response (2357)",
+        "SURICATA STREAM Packet with invalid timestamp (188)",
+        "SURICATA Kerberos 5 weak encryption parameters (39)"
+      ],
+      "note": ""
+    },
+    {
+      "day": "tuesday",
+      "window": "SSH-Patator",
+      "local_time": "14:00-15:00",
+      "pipeline_time": "00:00-01:00",
+      "use": true,
+      "alerts_attacker_to_victim": 26,
+      "alerts_victim_to_attacker": 0,
+      "attack_incidents": 1,
+      "response_incidents": 0,
+      "dropped_incidents": 0,
+      "top_signatures": [
+        "ET SCAN Potential SSH Scan (26)"
+      ],
+      "note": ""
+    },
+    {
+      "day": "wednesday",
+      "window": "DoS Slowloris",
+      "local_time": "09:47-10:10",
+      "pipeline_time": "19:47-20:10",
+      "use": true,
+      "alerts_attacker_to_victim": 2,
+      "alerts_victim_to_attacker": 0,
+      "attack_incidents": 1,
+      "response_incidents": 0,
+      "dropped_incidents": 0,
+      "top_signatures": [
+        "LOCAL DOS Possible SYN flood (2)"
+      ],
+      "note": ""
+    },
+    {
+      "day": "wednesday",
+      "window": "DoS Slowhttptest",
+      "local_time": "10:14-10:35",
+      "pipeline_time": "20:14-20:35",
+      "use": true,
+      "alerts_attacker_to_victim": 33,
+      "alerts_victim_to_attacker": 707,
+      "attack_incidents": 1,
+      "response_incidents": 3,
+      "dropped_incidents": 0,
+      "top_signatures": [
+        "LOCAL DOS Possible SYN flood (30)",
+        "ET WEB_SERVER Unusually Fast HTTP Requests With Referer Url Matching DoS Tool (3)"
+      ],
+      "note": ""
+    },
+    {
+      "day": "wednesday",
+      "window": "DoS Hulk",
+      "local_time": "10:43-11:00",
+      "pipeline_time": "20:43-21:00",
+      "use": true,
+      "alerts_attacker_to_victim": 2982,
+      "alerts_victim_to_attacker": 7943,
+      "attack_incidents": 1,
+      "response_incidents": 1,
+      "dropped_incidents": 0,
+      "top_signatures": [
+        "SURICATA STREAM Packet with invalid ack (1456)",
+        "SURICATA STREAM SHUTDOWN RST invalid ack (1456)",
+        "LOCAL DOS Possible SYN flood (70)"
+      ],
+      "note": ""
+    },
+    {
+      "day": "wednesday",
+      "window": "DoS GoldenEye",
+      "local_time": "11:10-11:23",
+      "pipeline_time": "21:10-21:23",
+      "use": true,
+      "alerts_attacker_to_victim": 461,
+      "alerts_victim_to_attacker": 264,
+      "attack_incidents": 1,
+      "response_incidents": 1,
+      "dropped_incidents": 0,
+      "top_signatures": [
+        "SURICATA STREAM Packet with invalid timestamp (447)",
+        "LOCAL DOS Possible SYN flood (8)",
+        "SURICATA STREAM Packet with invalid ack (3)"
+      ],
+      "note": ""
+    },
+    {
+      "day": "wednesday",
+      "window": "Heartbleed",
+      "local_time": "15:12-15:32",
+      "pipeline_time": "01:12-01:32",
+      "use": false,
+      "alerts_attacker_to_victim": 74,
+      "alerts_victim_to_attacker": 0,
+      "attack_incidents": 0,
+      "response_incidents": 0,
+      "dropped_incidents": 6,
+      "top_signatures": [
+        "ET INFO HTTP Request to a *.tw domain (70)",
+        "SURICATA TLS invalid encrypted heartbeat encountered, possible exploit attempt (heartbleed) (2)",
+        "ET EXPLOIT Possible OpenSSL HeartBleed Large HeartBeat Response (Client Init Vuln Server) (1)"
+      ],
+      "note": ""
+    },
+    {
+      "day": "thursday",
+      "window": "Web Attack Brute Force",
+      "local_time": "09:20-10:00",
+      "pipeline_time": "19:20-20:00",
+      "use": true,
+      "alerts_attacker_to_victim": 0,
+      "alerts_victim_to_attacker": 2,
+      "attack_incidents": 0,
+      "response_incidents": 1,
+      "dropped_incidents": 0,
+      "top_signatures": [],
+      "note": "Suricata bo sot"
+    },
+    {
+      "day": "thursday",
+      "window": "Web Attack XSS",
+      "local_time": "10:15-10:35",
+      "pipeline_time": "20:15-20:35",
+      "use": true,
+      "alerts_attacker_to_victim": 891,
+      "alerts_victim_to_attacker": 1,
+      "attack_incidents": 1,
+      "response_incidents": 1,
+      "dropped_incidents": 0,
+      "top_signatures": [
+        "ET WEB_SERVER Script tag in URI Possible Cross Site Scripting Attempt (891)"
+      ],
+      "note": ""
+    },
+    {
+      "day": "thursday",
+      "window": "Web Attack SQL Injection",
+      "local_time": "10:40-10:42",
+      "pipeline_time": "20:40-20:42",
+      "use": true,
+      "alerts_attacker_to_victim": 6,
+      "alerts_victim_to_attacker": 2,
+      "attack_incidents": 1,
+      "response_incidents": 1,
+      "dropped_incidents": 0,
+      "top_signatures": [
+        "ET WEB_SERVER Possible MySQL SQLi Attempt Information Schema Access (3)",
+        "ET WEB_SERVER SELECT USER SQL Injection Attempt in URI (3)"
+      ],
+      "note": ""
+    },
+    {
+      "day": "thursday",
+      "window": "Infiltration",
+      "local_time": "14:19-15:45",
+      "pipeline_time": "00:19-01:45",
+      "use": false,
+      "alerts_attacker_to_victim": 25025,
+      "alerts_victim_to_attacker": 0,
+      "attack_incidents": 0,
+      "response_incidents": 0,
+      "dropped_incidents": 224,
+      "top_signatures": [
+        "ET MALWARE Windows Microsoft Windows DOS prompt command Error not recognized (23756)",
+        "SURICATA ICMPv4 unknown code (322)",
+        "SURICATA SMB malformed request dialects (175)"
+      ],
+      "note": ""
+    },
+    {
+      "day": "friday",
+      "window": "Botnet ARES",
+      "local_time": "10:02-11:02",
+      "pipeline_time": "20:02-21:02",
+      "use": false,
+      "alerts_attacker_to_victim": 425,
+      "alerts_victim_to_attacker": 0,
+      "attack_incidents": 0,
+      "response_incidents": 0,
+      "dropped_incidents": 205,
+      "top_signatures": [
+        "SURICATA STREAM CLOSEWAIT FIN out of window (139)",
+        "SURICATA STREAM Packet with invalid timestamp (60)",
+        "SURICATA HTTP unable to match response to request (46)"
+      ],
+      "note": ""
+    },
+    {
+      "day": "friday",
+      "window": "PortScan",
+      "local_time": "13:55-15:29",
+      "pipeline_time": "23:55-01:29",
+      "use": true,
+      "alerts_attacker_to_victim": 252,
+      "alerts_victim_to_attacker": 1,
+      "attack_incidents": 5,
+      "response_incidents": 1,
+      "dropped_incidents": 0,
+      "top_signatures": [
+        "LOCAL DOS Possible SYN flood (60)",
+        "ET SCAN Suspicious inbound to mySQL port 3306 (40)",
+        "ET SCAN Suspicious inbound to PostgreSQL port 5432 (40)"
+      ],
+      "note": ""
+    },
+    {
+      "day": "friday",
+      "window": "DDoS LOIT",
+      "local_time": "15:56-16:16",
+      "pipeline_time": "01:56-02:16",
+      "use": true,
+      "alerts_attacker_to_victim": 2718,
+      "alerts_victim_to_attacker": 84,
+      "attack_incidents": 1,
+      "response_incidents": 1,
+      "dropped_incidents": 0,
+      "top_signatures": [
+        "SURICATA STREAM Packet with invalid ack (1241)",
+        "SURICATA STREAM SHUTDOWN RST invalid ack (1241)",
+        "LOCAL DOS Possible SYN flood (216)"
+      ],
+      "note": ""
+    }
+  ],
+  "ambiguous_incidents": [
+    {
+      "day": "wednesday",
+      "src_ip": "172.16.0.1",
+      "dst_ip": "192.168.10.51",
+      "start": "2017-07-06T00:59:36.425182",
+      "end": "2017-07-06T00:59:37.426645",
+      "alert_count": 2,
+      "signatures": [
+        "GPL ICMP PING *NIX"
+      ]
+    },
+    {
+      "day": "wednesday",
+      "src_ip": "172.16.0.1",
+      "dst_ip": "192.168.10.3",
+      "start": "2017-07-06T01:50:15.765832",
+      "end": "2017-07-06T01:54:03.055008",
+      "alert_count": 14,
+      "signatures": [
+        "SURICATA STREAM CLOSEWAIT FIN out of window",
+        "SURICATA STREAM FIN out of window"
+      ]
+    },
+    {
+      "day": "thursday",
+      "src_ip": "172.16.0.1",
+      "dst_ip": "192.168.10.51",
+      "start": "2017-07-06T23:16:06.115994",
+      "end": "2017-07-06T23:16:08.116004",
+      "alert_count": 3,
+      "signatures": [
+        "GPL ICMP PING *NIX"
+      ]
+    },
+    {
+      "day": "thursday",
+      "src_ip": "172.16.0.1",
+      "dst_ip": "192.168.10.51",
+      "start": "2017-07-06T23:21:35.460527",
+      "end": "2017-07-06T23:21:36.462036",
+      "alert_count": 2,
+      "signatures": [
+        "GPL ICMP PING *NIX"
+      ]
+    },
+    {
+      "day": "thursday",
+      "src_ip": "172.16.0.1",
+      "dst_ip": "192.168.10.51",
+      "start": "2017-07-07T00:00:31.715870",
+      "end": "2017-07-07T00:00:44.705766",
+      "alert_count": 7,
+      "signatures": [
+        "ET SCAN Potential VNC Scan 5800-5820",
+        "ET SCAN Suspicious inbound to MSSQL port 1433",
+        "ET SCAN Suspicious inbound to Oracle SQL port 1521",
+        "ET SCAN Suspicious inbound to PostgreSQL port 5432",
+        "ET SCAN Suspicious inbound to mySQL port 3306",
+        "LOCAL DOS Possible SYN flood"
+      ]
+    },
+    {
+      "day": "friday",
+      "src_ip": "172.16.0.1",
+      "dst_ip": "192.168.10.51",
+      "start": "2017-07-08T00:44:08.398619",
+      "end": "2017-07-08T00:44:09.399326",
+      "alert_count": 2,
+      "signatures": [
+        "GPL ICMP PING *NIX"
+      ]
+    },
+    {
+      "day": "friday",
+      "src_ip": "172.16.0.2",
+      "dst_ip": "192.168.10.51",
+      "start": "2017-07-08T00:50:33.206533",
+      "end": "2017-07-08T00:50:33.209523",
+      "alert_count": 5,
+      "signatures": [
+        "GPL ICMP PING Cisco Type.x"
+      ]
+    },
+    {
+      "day": "friday",
+      "src_ip": "172.16.0.2",
+      "dst_ip": "192.168.10.50",
+      "start": "2017-07-08T00:50:35.619117",
+      "end": "2017-07-08T00:50:35.621916",
+      "alert_count": 5,
+      "signatures": [
+        "GPL ICMP PING Cisco Type.x"
+      ]
+    },
+    {
+      "day": "friday",
+      "src_ip": "172.16.0.1",
+      "dst_ip": "192.168.10.51",
+      "start": "2017-07-08T00:51:06.634118",
+      "end": "2017-07-08T00:51:07.634885",
+      "alert_count": 2,
+      "signatures": [
+        "GPL ICMP PING *NIX"
+      ]
+    }
+  ]
+}
