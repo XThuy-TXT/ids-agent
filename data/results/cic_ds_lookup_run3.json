@@ -1,0 +1,838 @@
+[
+  {
+    "incident_id": 1,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm một cảnh báo bất thường giao thức của chính Suricata (SURICATA STREAM CLOSEWAIT FIN out of window), không kèm dấu hiệu tấn công nào khác. Cổng đích 49702 là cổng ngẫu nhiên cao (>1024, không phải cổng dịch vụ quen thuộc), cho thấy cảnh báo nhiều khả năng nằm trên gói phản hồi của máy chủ chứ không phải lưu lượng tấn công. Đây là nhiễu, lưu lượng bình thường.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1483
+  },
+  {
+    "incident_id": 2,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm cảnh báo bất thường giao thức của chính Suricata (SURICATA HTTP unable to match response to request, SURICATA STREAM FIN out of window), không có luật phát hiện tấn công nào. Toàn bộ dest_ports là cổng cao ngẫu nhiên (50816–53332), không phải cổng dịch vụ quen thuộc, tức cảnh báo nằm trên gói phản hồi của máy chủ chứ không phải lưu lượng tấn công. Không có dấu hiệu quét cổng, brute force, tấn công web hay DoS nên đây là nhiễu/lưu lượng bình thường.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1330
+  },
+  {
+    "incident_id": 3,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm một cảnh báo bất thường giao thức của chính Suricata ('SURICATA HTTP unable to match response to request'), không kèm dấu hiệu tấn công nào khác. Cổng đích 48321 là cổng ngẫu nhiên cao (>1024, không phải cổng dịch vụ quen thuộc), nên cảnh báo nằm trên gói phản hồi của máy chủ chứ không phải lưu lượng tấn công. Kết luận: lưu lượng bình thường.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 991
+  },
+  {
+    "incident_id": 4,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm 1 cảnh báo bất thường giao thức của chính Suricata (SURICATA STREAM CLOSEWAIT FIN out of window), không có dấu hiệu tấn công nào khác. Cổng đích 53004 là cổng ngẫu nhiên cao, gói tin nằm trên chiều phản hồi của phiên kết nối chứ không phải lưu lượng tấn công. Lưu lượng được coi là bình thường.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1006
+  },
+  {
+    "incident_id": 5,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm một cảnh báo bất thường giao thức của chính Suricata (SURICATA STREAM CLOSEWAIT FIN out of window), không kèm dấu hiệu tấn công nào khác. Đích đến là cổng cao ngẫu nhiên 51521 (lớn hơn 1024, không phải cổng dịch vụ quen thuộc), tức cảnh báo nằm trên gói phản hồi của máy chủ chứ không phải lưu lượng tấn công. Do đó đây là lưu lượng bình thường.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1483
+  },
+  {
+    "incident_id": 6,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm một cảnh báo bất thường giao thức của chính Suricata ('SURICATA STREAM FIN out of window'), không có dấu hiệu tấn công nào khác. Cổng đích 54545 là cổng ngẫu nhiên cao (>1024), gói tin nằm trên luồng phản hồi của máy chủ chứ không phải lưu lượng quét hay khai thác. Không đủ căn cứ để kết luận tấn công.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1330
+  },
+  {
+    "incident_id": 7,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm 4 cảnh báo bất thường giao thức của chính Suricata ('SURICATA STREAM FIN out of window') giữa hai máy nội bộ 192.168.10.50 và 192.168.10.3 trên cổng dịch vụ 88/389, không có chữ ký tấn công nào (không quét cổng, không brute force, không khai thác web, không flood). Đây là lưu lượng bình thường/nhiễu, không phải tấn công.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1537
+  },
+  {
+    "incident_id": 8,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm 2 cảnh báo bất thường giao thức của chính Suricata (\"SURICATA STREAM excessive retransmissions\") trên kết nối tới cổng 443, không có dấu hiệu quét cổng, dò mật khẩu hay khai thác dịch vụ. Đây là hiện tượng truyền lại gói tin TCP do mạng chậm/mất gói, không phải lưu lượng tấn công.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1125
+  },
+  {
+    "incident_id": 9,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm một cảnh báo bất thường giao thức của chính Suricata (SURICATA STREAM CLOSEWAIT FIN out of window), không có dấu hiệu tấn công nào khác. Ngoài ra dest_port là 38970 (cổng cao ngẫu nhiên, không phải cổng dịch vụ quen thuộc) nên cảnh báo nằm trên gói phản hồi của máy chủ, không phải lưu lượng tấn công. Đây là nhiễu, lưu lượng bình thường.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1126
+  },
+  {
+    "incident_id": 10,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ có một cảnh báo bất thường giao thức của chính Suricata ('SURICATA HTTP unable to match response to request'), không kèm dấu hiệu tấn công nào khác. Cổng đích 57193 là cổng ngẫu nhiên cao (>1024, không phải cổng dịch vụ quen thuộc), cho thấy cảnh báo nằm trên gói phản hồi của máy chủ chứ không phải lưu lượng tấn công. Đây là nhiễu, không phải tấn công.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1490
+  },
+  {
+    "incident_id": 11,
+    "attack_type": "port_scan",
+    "severity": "low",
+    "attack_technique": "T1046",
+    "mitigation_ids": [
+      "M1031",
+      "M1030",
+      "M1042"
+    ],
+    "mitigation": "Dùng IDS/IPS mạng để phát hiện và chặn các đợt quét dịch vụ từ nội bộ (M1031); phân tách mạng hợp lý để bảo vệ máy chủ và thiết bị quan trọng (M1030); đóng hoặc tắt các cổng/dịch vụ không cần thiết, hạn chế SSH chỉ cho các nguồn tin cậy (M1042).",
+    "explanation": "Có 31 cảnh báo 'ET SCAN Potential SSH Scan' từ IP nội bộ 172.16.0.1 nhắm tới 192.168.10.50 trên cổng 22 (SSH) trong khoảng hơn 1 giờ, cho thấy dò quét dịch vụ trong mạng nội bộ — khớp với T1046 (Network Service Discovery).",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 2196
+  },
+  {
+    "incident_id": 12,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm 4 cảnh báo bất thường giao thức của chính Suricata (STREAM CLOSEWAIT FIN out of window, STREAM FIN out of window), không có dấu hiệu quét cổng hay tấn công khác. Ngoài ra dest_ports chỉ gồm các cổng ngẫu nhiên cao (55619, 55621) nên cảnh báo nằm trên gói phản hồi chứ không phải lưu lượng tấn công. Đây là lưu lượng bình thường.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 977
+  },
+  {
+    "incident_id": 13,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm một cảnh báo bất thường giao thức của chính Suricata (SURICATA STREAM CLOSEWAIT FIN out of window), không có dấu hiệu tấn công nào khác. Cổng đích 62532 là cổng ngẫu nhiên cao (>1024, không phải cổng dịch vụ quen thuộc), cho thấy cảnh báo nằm trên gói phản hồi của máy chủ trong một kết nối đã đóng, không phải lưu lượng tấn công. Đây là nhiễu/lưu lượng bình thường.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1212
+  },
+  {
+    "incident_id": 14,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm 2 cảnh báo bất thường giao thức của chính Suricata (\"SURICATA STREAM FIN out of window\") giữa hai máy nội bộ 192.168.10.50 và 192.168.10.3 trên cổng dịch vụ 88 (Kerberos), không có dấu hiệu quét cổng, dò mật khẩu hay tấn công web. Đây là cảnh báo theo dõi luồng TCP (gói FIN ngoài cửa sổ) do lệch trạng thái phiên, không phải lưu lượng tấn công.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1154
+  },
+  {
+    "incident_id": 15,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ có một cảnh báo bất thường giao thức của chính Suricata ('SURICATA HTTP unable to match response to request'), không kèm dấu hiệu tấn công nào khác. Đích đến là cổng ngẫu nhiên cao 8494 (phản hồi của máy chủ), không phải cổng dịch vụ quen thuộc, nên đây là lưu lượng bình thường.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 823
+  },
+  {
+    "incident_id": 16,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm một cảnh báo bất thường giao thức của chính Suricata ('SURICATA STREAM FIN out of window'), không có dấu hiệu tấn công nào khác. Địa chỉ đích của gói là cổng cao ngẫu nhiên 49272 (không phải cổng dịch vụ quen thuộc), cho thấy đây là gói phản hồi trong phiên TCP bình thường bị lệch cửa sổ, không phải lưu lượng tấn công. Kết luận: lưu lượng bình thường.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1272
+  },
+  {
+    "incident_id": 17,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo duy nhất là 'ET INFO GNU/Linux APT User-Agent Outbound likely related to package management' — đây là lưu lượng cập nhật gói (apt) bình thường từ máy nội bộ 192.168.10.16 ra cổng HTTP 80 tới máy chủ gói. Chỉ có 1 cảnh báo mức INFO, không có hành vi quét, brute force hay khai thác nào. Đây là lưu lượng lành tính.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1343
+  },
+  {
+    "incident_id": 18,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Toàn bộ cảnh báo đều là bất thường giao thức của chính Suricata (SURICATA HTTP unable to match response to request, STREAM 3way handshake wrong seq wrong ack, CLOSEWAIT FIN out of window, FIN out of window) và dest_ports chỉ là các cổng ngẫu nhiên cao (50551, 50552, 50618) trên gói phản hồi, không có dấu hiệu quét cổng, dò mật khẩu hay khai thác dịch vụ. Lưu lượng được đánh giá là bình thường, không phải tấn công.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1308
+  },
+  {
+    "incident_id": 19,
+    "attack_type": "dos",
+    "severity": "high",
+    "attack_technique": "T1499.001",
+    "mitigation_ids": [
+      "M1037"
+    ],
+    "mitigation": "Lọc và chặn lưu lượng tấn công ở biên hoặc phía nhà cung cấp dịch vụ, chặn địa chỉ nguồn/cổng đích/protocol bị lợi dụng, đồng thời dùng dịch vụ CDN hoặc dịch vụ chống DoS để giảm tải trước khi đến máy chủ (M1037).",
+    "explanation": "Cảnh báo 'LOCAL DOS Possible SYN flood' lặp lại 2 lần từ 172.16.0.1 đến 192.168.10.50 qua cổng 80 trong khoảng hơn 1 phút cho thấy dấu hiệu SYN flood nhằm làm cạn kiệt bảng trạng thái kết nối TCP của hệ điều hành máy đích. Đây là kỹ thuật OS Exhaustion Flood (T1499.001).",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 2764
+  },
+  {
+    "incident_id": 20,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm 2 cảnh báo bất thường giao thức của chính Suricata ('SURICATA STREAM FIN out of window'), không có dấu hiệu tấn công thực sự. Dest_ports chỉ là các cổng cao ngẫu nhiên (51165, 51175), cho thấy cảnh báo nằm trên gói phản hồi/trạng thái TCP chứ không phải lưu lượng tấn công. Đây là lưu lượng bình thường.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1250
+  },
+  {
+    "incident_id": 21,
+    "attack_type": "dos",
+    "severity": "high",
+    "attack_technique": "T1499.002",
+    "mitigation_ids": [
+      "M1037"
+    ],
+    "mitigation": "Lọc/ chặn lưu lượng tấn công tại biên hoặc qua CDN/dịch vụ chống DDoS để giảm tải trước khi tới web server, chặn IP nguồn và giới hạn tần suất request vào cổng 80 (M1037); đồng thời theo dõi và điều chỉnh hạn mức kết nối TCP để hạn chế SYN flood.",
+    "explanation": "Hơn 3000 cảnh báo trong ~46 phút vào duy nhất cổng 80 của 192.168.10.50, với chữ ký 'Unusually Fast HTTP Requests With Referer Url Matching DoS Tool' và 'Possible SYN flood' cùng các bất thường STREAM (invalid ack, RST invalid ack). Lưu lượng HTTP tốc độ cao nhắm làm cạn tài nguyên dịch vụ web của máy đích, kèm SYM flood làm cạn bảng trạng thái TCP — khớp với Service Exhaustion Flood (T1499.002), bản chất là tấn công từ chối dịch vụ vào điểm cuối (Endpoint DoS).",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 3460
+  },
+  {
+    "incident_id": 23,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm một cảnh báo bất thường giao thức của chính Suricata ('SURICATA STREAM FIN out of window'), không có dấu hiệu tấn công nào khác. Ngoài ra dest_port là 52636 (cổng cao ngẫu nhiên, không phải cổng dịch vụ quen thuộc), cho thấy cảnh báo nằm trên gói phản hồi của máy chủ chứ không phải lưu lượng tấn công. Đây là nhiễu, lưu lượng bình thường.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1023
+  },
+  {
+    "incident_id": 25,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ có một cảnh báo bất thường giao thức của chính Suricata (\"SURICATA HTTP unable to match response to request\"), xảy ra trên cổng đích cao 49030 — là cổng ngẫu nhiên không phải dịch vụ quen thuộc, tức cảnh báo nằm trên gói phản hồi của máy chủ chứ không phải lưu lượng tấn công. Không có dấu hiệu quét cổng, brute force, tấn công web hay DoS nào khác, nên đây là lưu lượng bình thường/nhiễu.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1024
+  },
+  {
+    "incident_id": 28,
+    "attack_type": "dos",
+    "severity": "high",
+    "attack_technique": "T1499.001",
+    "mitigation_ids": [
+      "M1037"
+    ],
+    "mitigation": "Lọc và chặn lưu lượng SYN bất thường từ IP nguồn 172.16.0.1 ở biên/router hoặc nhờ nhà cung cấp/CDN lọc trước khi tới dịch vụ, đồng thời bật SYN cookies và giới hạn tốc độ kết nối TCP tới cổng 80 (M1037).",
+    "explanation": "461 cảnh báo 'LOCAL DOS Possible SYN flood' hướng tới cổng 80 của 192.168.10.50 trong ~7 phút, kèm các cảnh báo SURICATA STREAM (invalid ack, invalid timestamp, RST invalid ack) — dấu hiệu của các gói SYN không hoàn tất bắt tay TCP, làm cạn bảng trạng thái kết nối TCP của hệ điều hành máy đích. Đây là kiểu tấn công làm cạn kiệt tài nguyên OS (SYN flood), khớp với T1499.001 (OS Exhaustion Flood).",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 2660
+  },
+  {
+    "incident_id": 29,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm một cảnh báo bất thường giao thức của Suricata (\"SURICATA STREAM FIN out of window\"), không có dấu hiệu tấn công nào khác. Cổng đích 54810 là cổng ngẫu nhiên cao (>1024, không phải cổng dịch vụ quen thuộc), nên cảnh báo nhiều khả năng nằm trên gói phản hồi của máy chủ chứ không phải lưu lượng tấn công. Do đó đây là lưu lượng bình thường.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1230
+  },
+  {
+    "incident_id": 30,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm 2 cảnh báo bất thường giao thức của chính Suricata (SURICATA STREAM CLOSEWAIT FIN out of window) trên các cổng đích cao ngẫu nhiên (51526, 51650) — đây là gói phản hồi của máy chủ, không phải dấu hiệu quét cổng, brute force hay tấn công web. Không có dấu hiệu tấn công nào khác nên được đánh giá là lưu lượng bình thường.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1023
+  },
+  {
+    "incident_id": 31,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm 2 cảnh báo bất thường giao thức của chính Suricata (\"SURICATA STREAM FIN out of window\"), không có dấu hiệu tấn công nào khác. Ngoài ra dest_ports chỉ là các cổng cao ngẫu nhiên (49258, 49334), tức cảnh báo nằm trên gói phản hồi của máy chủ chứ không phải lưu lượng tấn công. Đây là lưu lượng bình thường.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1023
+  },
+  {
+    "incident_id": 32,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm một cảnh báo bất thường giao thức của chính Suricata (SURICATA STREAM CLOSEWAIT FIN out of window), không kèm dấu hiệu tấn công nào khác. Cổng đích 53795 là cổng ngẫu nhiên cao (lớn hơn 1024, không phải cổng dịch vụ quen thuộc), nên cảnh báo nhiều khả năng nằm trên gói phản hồi của máy chủ trong quá trình đóng kết nối TCP chứ không phải lưu lượng tấn công. Đây là nhiễu, lưu lượng bình thường.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1282
+  },
+  {
+    "incident_id": 33,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm 2 cảnh báo bất thường giao thức của chính Suricata (\"SURICATA STREAM excessive retransmissions\") trên cổng 443, không kèm dấu hiệu tấn công nào khác (không có dò quét, brute force, khai thác web hay ngập lụt). Đây là hiện tượng truyền lại gói TCP do mạng, nghiêng về lưu lượng bình thường.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1096
+  },
+  {
+    "incident_id": 34,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm 3 cảnh báo bất thường giao thức của chính Suricata (SURICATA STREAM CLOSEWAIT FIN out of window), không có dấu hiệu tấn công nào khác. Các cổng đích 18656-18658 đều là cổng ngẫu nhiên cao (>1024, không phải cổng dịch vụ quen thuộc), tức cảnh báo nằm trên gói phản hồi của máy chủ trong một phiên TCP bình thường, không phải lưu lượng tấn công.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 899
+  },
+  {
+    "incident_id": 35,
+    "attack_type": "web_attack",
+    "severity": "medium",
+    "attack_technique": "T1190",
+    "mitigation_ids": [
+      "M1050",
+      "M1051",
+      "M1016"
+    ],
+    "mitigation": "Triển khai WAF để chặn lưu lượng khai thác và payload chèn null byte (M1050); cập nhật bản vá định kỳ cho ứng dụng/máy chủ hướng Internet (M1051); quét lỗ hổng hệ thống hướng Internet và vá nhanh khi phát hiện (M1016).",
+    "explanation": "Cảnh báo 'ET HUNTING Single NULL Byte Port 443' cho thấy một gói tin chứa byte NULL đơn lẻ gửi tới cổng 443 (HTTPS) của máy chủ công khai — dấu hiệu điển hình của nỗ lực chèn null byte/khai thác lỗ hổng ứng dụng web (Exploit Public-Facing Application, T1190).",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 7313
+  },
+  {
+    "incident_id": 36,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm một cảnh báo bất thường giao thức của chính Suricata (SURICATA STREAM CLOSEWAIT FIN out of window), không kèm dấu hiệu tấn công nào khác và chỉ có duy nhất 1 cảnh báo. Cổng đích là 53142 (cổng cao ngẫu nhiên, không phải dịch vụ quen thuộc), cho thấy đây là gói phản hồi/trạng thái TCP của máy chủ trong quá trình đóng kết nối, không phải lưu lượng tấn công. Kết luận là lưu lượng bình thường.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1083
+  },
+  {
+    "incident_id": 37,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm 2 cảnh báo bất thường giao thức của chính Suricata ('SURICATA STREAM FIN out of window'), không kèm dấu hiệu tấn công nào khác. Cổng đích là 60261, 60262 — các cổng ngẫu nhiên cao (>1024, không phải dịch vụ quen thuộc), cho thấy cảnh báo nằm trên gói phản hồi/ghép luồng TCP chứ không phải lưu lượng tấn công. Đây là nhiễu giao thức, không phải tấn công.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1355
+  },
+  {
+    "incident_id": 38,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm 3 cảnh báo bất thường giao thức của chính Suricata (SURICATA STREAM 3way handshake wrong seq wrong ack, CLOSEWAIT FIN out of window) giữa hai máy nội bộ trong cùng vài mili-giây, cổng đích 88 (Kerberos) là cổng dịch vụ hợp lệ, không có dấu hiệu quét cổng, dò mật khẩu, khai thác web hay từ chối dịch vụ nào khác. Đây là nhiễu trạng thái TCP, lưu lượng bình thường.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1448
+  },
+  {
+    "incident_id": 39,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm một cảnh báo bất thường giao thức của chính Suricata ('SURICATA STREAM CLOSEWAIT FIN out of window') trên cổng đích 51517 là cổng cao ngẫu nhiên, không phải cổng dịch vụ quen thuộc, và đây là gói phản hồi trong quá trình đóng kết nối TCP. Không có dấu hiệu quét cổng, dò mật khẩu, tấn công web hay DoS nào khác, nên lưu lượng được coi là bình thường.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1397
+  },
+  {
+    "incident_id": 41,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo duy nhất là lỗi bất thường giao thức của chính Suricata (SURICATA STREAM CLOSEWAIT FIN out of window), không phải dấu hiệu tấn công. Cổng đích 60015 là cổng cao ngẫu nhiên, cho thấy đây là gói phản hồi trong phiên TCP bình thường chứ không phải quét cổng hay tấn công.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1015
+  },
+  {
+    "incident_id": 42,
+    "attack_type": "web_attack",
+    "severity": "medium",
+    "attack_technique": "T1190",
+    "mitigation_ids": [
+      "M1050",
+      "M1051",
+      "M1016"
+    ],
+    "mitigation": "Triển khai Web Application Firewall để chặn lưu lượng khai thác XSS (M1050); cập nhật vá bảo mật thường xuyên cho ứng dụng web (M1051); quét lỗ hổng định kỳ các hệ thống hướng Internet và vá nhanh các lỗ hổng phát hiện được (M1016).",
+    "explanation": "Có 891 cảnh báo Suricata liên quan đến thẻ script trong URI nhằm vào dịch vụ web cổng 80, đây là dấu hiệu tấn công khai thác ứng dụng công khai (XSS). Kỹ thuật T1190 (Exploit Public-Facing Application) mô tả việc lợi dụng lỗ hổng hoặc cấu hình sai của ứng dụng web để xâm nhập ban đầu.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 2569
+  },
+  {
+    "incident_id": 44,
+    "attack_type": "web_attack",
+    "severity": "medium",
+    "attack_technique": "T1190",
+    "mitigation_ids": [
+      "M1050",
+      "M1051",
+      "M1016"
+    ],
+    "mitigation": "Triển khai Web Application Firewall để chặn lưu lượng payload SQLi tới ứng dụng (M1050); cập nhật/patch thường xuyên ứng dụng web và thành phần phía máy chủ để bịt lỗ hổng bị khai thác (M1051); quét lỗ hổng định kỳ các hệ thống lộ ra ngoài và vá nhanh khi phát hiện (M1016).",
+    "explanation": "Các cảnh báo Suricata trên cổng HTTP 80 gồm 'ET WEB_SERVER Possible MySQL SQLi Attempt Information Schema Access' và 'ET WEB_SERVER SELECT USER SQL Injection Attempt in URI' (6 cảnh báo trong ~2 phút) cho thấy kẻ tấn công từ 172.16.0.1 gửi tham số/URI chứa payload SQL injection (truy vấn information_schema, SELECT USER()) nhằm lợi dụng lỗ hổng ứng dụng web công khai để chiếm quyền truy cập ban đầu — khớp với T1190 (Exploit Public-Facing Application).",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 2413
+  },
+  {
+    "incident_id": 45,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm một cảnh báo bất thường giao thức của chính Suricata (SURICATA STREAM FIN out of window), không có dấu hiệu tấn công nào khác. Cổng đích 50409 là cổng ngẫu nhiên cao, không phải cổng dịch vụ quen thuộc, nên cảnh báo nhiều khả năng nằm trên gói phản hồi của máy chủ chứ không phải lưu lượng tấn công.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1067
+  },
+  {
+    "incident_id": 46,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm 2 cảnh báo bất thường giao thức của chính Suricata (\"SURICATA STREAM FIN out of window\") trên một cổng đích cao ngẫu nhiên 52837, không có dấu hiệu quét cổng, brute force, tấn công web hay DoS. Đây là nhiễu/trạng thái TCP không đồng bộ của luồng bình thường, không phải hoạt động tấn công.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 955
+  },
+  {
+    "incident_id": 47,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm một cảnh báo bất thường giao thức của chính Suricata (SURICATA STREAM CLOSEWAIT FIN out of window) trên cổng đích cao ngẫu nhiên 57075, không phải cổng dịch vụ quen thuộc, và không kèm dấu hiệu tấn công nào khác. Đây là nhiễu trạng thái TCP, không phải lưu lượng tấn công.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1034
+  },
+  {
+    "incident_id": 48,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm một cảnh báo bất thường giao thức của chính Suricata (SURICATA STREAM CLOSEWAIT FIN out of window), không có dấu hiệu tấn công nào khác. Cổng đích 6790 là cổng ngẫu nhiên cao (>1024, không phải cổng dịch vụ quen thuộc), cho thấy cảnh báo nhiều khả năng nằm trên gói phản hồi của máy chủ chứ không phải lưu lượng tấn công. Kết luận: lưu lượng bình thường.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1084
+  },
+  {
+    "incident_id": 49,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm một cảnh báo bất thường giao thức của chính Suricata (\"SURICATA STREAM FIN out of window\"), không kèm dấu hiệu tấn công nào khác. Cổng đích 65456 là cổng ngẫu nhiên cao (>1024, không phải cổng dịch vụ quen thuộc), tức cảnh báo nằm trên gói phản hồi của máy chủ chứ không phải lưu lượng tấn công. Đây là lưu lượng bình thường/không xác định được hành vi tấn công.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1536
+  },
+  {
+    "incident_id": 50,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm một cảnh báo bất thường giao thức của chính Suricata ('SURICATA STREAM CLOSEWAIT FIN out of window'), không có dấu hiệu tấn công nào khác. Cổng đích 60536 là cổng ngẫu nhiên cao (>1024), nên cảnh báo nằm trên gói phản hồi của máy chủ chứ không phải lưu lượng tấn công. Kết luận: lưu lượng bình thường.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1022
+  },
+  {
+    "incident_id": 51,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm một cảnh báo bất thường giao thức của chính Suricata (SURICATA STREAM CLOSEWAIT FIN out of window), cổng đích là 56368 (cổng cao ngẫu nhiên, không phải cổng dịch vụ), số cảnh báo chỉ 1 và không kèm dấu hiệu quét cổng, brute force, tấn công web hay DoS nào khác. Đây là nhiễu trạng thái TCP, không phải lưu lượng tấn công.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1022
+  },
+  {
+    "incident_id": 52,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm một cảnh báo bất thường giao thức của Suricata (SURICATA STREAM FIN out of window), không kèm dấu hiệu tấn công nào khác. Chiều kết nối cho thấy dest_port là cổng cao ngẫu nhiên 50587 (không phải cổng dịch vụ quen thuộc), nên cảnh báo nhiều khả năng nằm trên gói phản hồi và chỉ là lưu lượng bình thường.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1128
+  },
+  {
+    "incident_id": 53,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm cảnh báo bất thường giao thức của chính Suricata (\"SURICATA HTTP unable to match response to request\"), không có dấu hiệu tấn công nào khác. Ngoài ra dest_ports chỉ là các cổng ngẫu nhiên cao (44876, 44880 > 1024), tức là cảnh báo nằm trên gói phản hồi của máy chủ chứ không phải lưu lượng tấn công từ bên ngoài. Đây là nhiễu, lưu lượng bình thường.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1128
+  },
+  {
+    "incident_id": 54,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ có một cảnh báo bất thường giao thức của chính Suricata (SURICATA STREAM FIN out of window) trên cổng đích cao 60475 — là cổng ngẫu nhiên, không phải cổng dịch vụ quen thuộc, nên đây là gói phản hồi/trạng thái TCP bình thường chứ không phải lưu lượng tấn công. Không có dấu hiệu quét cổng, brute force hay tấn công web.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 970
+  },
+  {
+    "incident_id": 55,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ có 6 cảnh báo của một luật dò tìm ('ET DNS Query for .to TLD') cho truy vấn DNS từ 192.168.10.51 tới máy chủ DNS nội bộ 192.168.10.3 qua cổng 53 trong chưa đầy 1 giây. Không có dấu hiệu quét cổng, dò mật khẩu SSH, tấn công web hay gây ngập lưu lượng; đây chỉ là truy vấn DNS đơn lẻ nên được coi là lưu lượng bình thường, không phải tấn công.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 2359
+  },
+  {
+    "incident_id": 56,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ có một cảnh báo bất thường giao thức của chính Suricata (SURICATA STREAM CLOSEWAIT FIN out of window) trên cổng đích 1509 là cổng cao ngẫu nhiên, không phải cổng dịch vụ quen thuộc, và không kèm dấu hiệu tấn công nào khác. Đây là nhiễu giao thức TCP, không phải lưu lượng tấn công.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1071
+  },
+  {
+    "incident_id": 57,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm một cảnh báo bất thường giao thức của chính Suricata (SURICATA STREAM CLOSEWAIT FIN out of window), không có dấu hiệu tấn công nào khác. Ngoài ra cổng đích 60880 là cổng cao ngẫu nhiên, cảnh báo nằm trên gói phản hồi của máy chủ trong quá trình đóng kết nối TCP, không phải lưu lượng tấn công. Đây là lưu lượng bình thường.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 894
+  },
+  {
+    "incident_id": 58,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm một cảnh báo bất thường giao thức của Suricata (SURICATA STREAM CLOSEWAIT FIN out of window) trên cổng đích 49552 là cổng ngẫu nhiên cao, không phải cổng dịch vụ quen thuộc. Không có dấu hiệu quét cổng, brute force hay tấn công web; đây là nhiễu giao thức TCP bình thường.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 846
+  },
+  {
+    "incident_id": 59,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm một cảnh báo ET INFO về User-Agent GNU/Linux liên quan đến quản lý gói (apt) đi ra ngoài qua cổng 80, không có dấu hiệu quét cổng, dò quét, brute force hay khai thác. Đây là lưu lượng cập nhật gói phần mềm bình thường nên được xem là benign.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1180
+  },
+  {
+    "incident_id": 60,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm một cảnh báo bất thường giao thức của chính Suricata (SURICATA STREAM CLOSEWAIT FIN out of window), không có dấu hiệu tấn công nào khác. Kết nối chỉ tới cổng cao ngẫu nhiên 50323 (không phải cổng dịch vụ quen thuộc), đây là gói phản hồi của máy chủ trong trạng thái đóng kết nối, không phải lưu lượng tấn công. Kết luận: lưu lượng bình thường.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 968
+  },
+  {
+    "incident_id": 61,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm 2 cảnh báo bất thường giao thức của chính Suricata (\"SURICATA STREAM excessive retransmissions\") trên cổng 80, không kèm dấu hiệu tấn công nào khác như quét cổng, dò mật khẩu hay khai thác. Đây là hiện tượng truyền lại gói TCP quá mức, thường do mạng chập chờn hoặc gói bị mất, không phải lưu lượng tấn công nên được xếp vào loại lưu lượng bình thường.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1591
+  },
+  {
+    "incident_id": 62,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm 9 cảnh báo bất thường giao thức của chính Suricata ('SURICATA Kerberos 5 weak encryption parameters'), không có dấu hiệu tấn công nào khác. Các dest_port đều là cổng ngẫu nhiên cao (47681, 48742, 48743, 48745, 56136, 57257), không phải cổng dịch vụ quen thuộc, và lưu lượng chỉ giữa hai máy nội bộ 192.168.10.3 và 192.168.10.17. Đây là nhiễu cảnh báo về tham số mã hóa yếu trong Kerberos, không phải hoạt động tấn công.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1494
+  },
+  {
+    "incident_id": 63,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm một cảnh báo bất thường giao thức của Suricata ('SURICATA STREAM FIN out of window'), không kèm dấu hiệu tấn công nào khác. Cổng đích 52172 là cổng ngẫu nhiên cao (>1024, không phải cổng dịch vụ quen thuộc) nên đây là gói phản hồi/bất thường luồng TCP, không phải lưu lượng tấn công. Kết luận: lưu lượng bình thường.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1220
+  },
+  {
+    "incident_id": 64,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Chỉ có 3 cảnh báo, gồm hai cảnh báo ET INFO về NTLM Session Setup Request (Negotiate/Auth) trên cổng 445 giữa hai máy nội bộ 192.168.10.8 và 192.168.10.3 — đây là lưu lượng thiết lập phiên SMB bình thường, không có dấu hiệu dò quét, thử mật khẩu hàng loạt hay khai thác. Cảnh báo còn lại 'SURICATA STREAM CLOSEWAIT FIN out of window' chỉ là nhiễu bất thường giao thức của chính Suricata. Không có bằng chứng của tấn công.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 2353
+  },
+  {
+    "incident_id": 65,
+    "attack_type": "port_scan",
+    "severity": "low",
+    "attack_technique": "T1046",
+    "mitigation_ids": [
+      "M1031",
+      "M1030",
+      "M1042"
+    ],
+    "mitigation": "Bật/tăng cường IDS/IPS phát hiện và chặn quét dịch vụ từ máy nội bộ (M1031); phân đoạn mạng để giới hạn phạm vi các máy có thể dò quét lẫn nhau (M1030); đóng các cổng/dịch vụ không cần thiết, đặc biệt là SSH trên máy không cần quản trị từ xa (M1042).",
+    "explanation": "Cảnh báo 'ET SCAN Potential SSH Scan' chỉ 2 lần trong ~3 phút, nguồn 172.16.0.1 (IP nội bộ) quét cổng 22/SSH tới 192.168.10.50 (IP nội bộ). Đây là hành vi dò quét dịch vụ của máy trong cùng mạng nội bộ, khớp kỹ thuật T1046 (Network Service Discovery).",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1876
+  },
+  {
+    "incident_id": 66,
+    "attack_type": "port_scan",
+    "severity": "low",
+    "attack_technique": "T1046",
+    "mitigation_ids": [
+      "M1031",
+      "M1030",
+      "M1042"
+    ],
+    "mitigation": "Tăng cường giám sát/phòng chống xâm nhập mạng để phát hiện và chặn quét dịch vụ (M1031); phân đoạn mạng để hạn chế lan rộng dò quét giữa các phân vùng (M1030); đóng hoặc gỡ các cổng/dịch vụ không cần thiết, đặc biệt không để SSH mở rộng rãi (M1042).",
+    "explanation": "Cảnh báo 'ET SCAN Potential SSH Scan' với một lần kết nối tới cổng 22 từ IP nội bộ 172.16.0.1 đến máy nội bộ 192.168.10.50 cho thấy hành vi dò quét dịch vụ trong mạng nội bộ, khớp với T1046 (Network Service Discovery).",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 2528
+  },
+  {
+    "incident_id": 67,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm một cảnh báo bất thường giao thức của chính Suricata (SURICATA STREAM CLOSEWAIT FIN out of window), không có dấu hiệu tấn công nào khác. Cổng đích 5909 là cổng ngẫu nhiên cao (không phải cổng dịch vụ quen thuộc), nên cảnh báo nhiều khả năng nằm trên gói phản hồi của máy chủ trong một kết nối bình thường, không phải lưu lượng tấn công.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 981
+  },
+  {
+    "incident_id": 68,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm một cảnh báo bất thường giao thức của chính Suricata (SURICATA STREAM FIN out of window) và cổng đích 6486 là cổng cao ngẫu nhiên, không phải cổng dịch vụ quen thuộc — đây là gói phản hồi/dị thường trong phiên TCP, không có dấu hiệu quét cổng, brute force hay tấn công web. Lưu lượng được coi là bình thường.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1025
+  },
+  {
+    "incident_id": 69,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ ghi nhận 8 cảnh báo truy vấn DNS tới TLD .to từ 192.168.10.3 đến 192.168.10.1 trên cổng 53 trong thời gian rất ngắn. Không có dấu hiệu quét cổng, dò quét dịch vụ, brute force SSH, tấn công web hay từ chối dịch vụ; lưu lượng này không khớp với các loại tấn công đang xét nên được coi là bình thường.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 2910
+  },
+  {
+    "incident_id": 70,
+    "attack_type": "port_scan",
+    "severity": "low",
+    "attack_technique": "T1046",
+    "mitigation_ids": [
+      "M1031",
+      "M1030",
+      "M1042"
+    ],
+    "mitigation": "Dùng IDS/IPS để phát hiện và chặn quét cổng (M1031); phân đoạn mạng để bảo vệ máy chủ và thiết bị quan trọng khỏi bị quét lan rộng (M1030); đóng các cổng/dịch vụ không cần thiết như IMAP, POP3, các cổng CSDL nội bộ để giảm bề mặt bị dò quét (M1042)",
+    "explanation": "Nguồn 172.16.0.1 (IP nội bộ) quét 192.168.10.50 trong ~5 phút với 140 cảnh báo ET SCAN vào nhiều cổng dịch vụ (SSH 22, RDP 3389, MSSQL 1433, MySQL 3306, Oracle 1521, PostgreSQL 5432, IMAP/POP3...), kèm cảnh báo SYN flood và lỗi STREAM — đây là dò quét dịch vụ trong mạng nội bộ, khớp với T1046 Network Service Discovery (không phải trinh sát từ Internet nên không dùng T1595).",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 2354
+  },
+  {
+    "incident_id": 71,
+    "attack_type": "port_scan",
+    "severity": "low",
+    "attack_technique": "T1046",
+    "mitigation_ids": [
+      "M1030",
+      "M1031",
+      "M1042"
+    ],
+    "mitigation": "Phân đoạn mạng để hạn chế máy bị quét tiếp cận các cổng/dịch vụ quan trọng (M1030); dùng IDS/IPS phát hiện và chặn quét cổng, cân nhắc chặn tạm IP nguồn 172.16.0.1 (M1031); đóng hoặc gỡ bỏ các cổng, dịch vụ không cần thiết như MSSQL/Oracle/MySQL/VNC nếu không dùng đến (M1042).",
+    "explanation": "Trong khoảng ~2 phút, nguồn 172.16.0.1 (IP nội bộ) gửi 57 cảnh báo dò quét tới nhiều cổng dịch vụ khác nhau của 192.168.10.50 (22, 1433, 1521, 5432, 3306, 5800-5820...), kèm cảnh báo SYN flood do quét nhanh nhiều cổng. Đây là hành vi Network Service Discovery (T1046) trong mạng nội bộ, không phải trinh sát từ Internet nên không phải T1595.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 2058
+  },
+  {
+    "incident_id": 72,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm một cảnh báo bất thường giao thức của chính Suricata (SURICATA STREAM CLOSEWAIT FIN out of window), không có dấu hiệu tấn công nào khác. Cổng đích 8691 là cổng ngẫu nhiên cao (>1024, không phải cổng dịch vụ quen thuộc) nên nhiều khả năng đây là cảnh báo trên gói phản hồi/trạng thái TCP bất thường của máy chủ, không phải lưu lượng tấn công.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1167
+  },
+  {
+    "incident_id": 73,
+    "attack_type": "port_scan",
+    "severity": "low",
+    "attack_technique": "T1046",
+    "mitigation_ids": [
+      "M1031",
+      "M1030",
+      "M1042"
+    ],
+    "mitigation": "Bật/tăng cường hệ thống phát hiện và ngăn chặn xâm nhập mạng để chặn và cảnh báo quét dịch vụ từ nội bộ (M1031); phân đoạn mạng để bảo vệ các server và thiết bị quan trọng khỏi bị quét (M1030); đóng các cổng và tắt dịch vụ không cần thiết (M1042).",
+    "explanation": "Nguồn 172.16.0.1 (IP nội bộ) quét 192.168.10.50 trong ~2 phút với 52 cảnh báo ET SCAN trên nhiều cổng dịch vụ (SSH 22, HTTP 80, MSSQL 1433, Oracle 1521, MySQL 3306, PostgreSQL 5432, VNC 5800-5820, 4899...) cùng nhiều cổng cao ngẫu nhiên. Đây là dò quét dịch vụ giữa các máy trong mạng nội bộ, khớp với T1046 (Network Service Discovery).",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 2667
+  },
+  {
+    "incident_id": 75,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm một cảnh báo bất thường giao thức của chính Suricata ('SURICATA HTTP unable to match response to request'), không có dấu hiệu tấn công nào khác. Cổng đích 54669 là cổng ngẫu nhiên cao, cho thấy cảnh báo nằm trên gói phản hồi của máy chủ chứ không phải lưu lượng tấn công. Nhiều khả năng đây là nhiễu/lưu lượng bình thường.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 967
+  },
+  {
+    "incident_id": 76,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm một cảnh báo bất thường giao thức của chính Suricata (\"SURICATA HTTP unable to match response to request\"), không có dấu hiệu tấn công nào khác. Đích đến là cổng cao ngẫu nhiên 47120, tức cảnh báo nằm trên gói phản hồi của máy chủ chứ không phải lưu lượng tấn công nhắm vào dịch vụ. Do đó đây là lưu lượng bình thường/nhiễu.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 961
+  },
+  {
+    "incident_id": 77,
+    "attack_type": "dos",
+    "severity": "high",
+    "attack_technique": "T1499.002",
+    "mitigation_ids": [
+      "M1037"
+    ],
+    "mitigation": "Lọc lưu lượng mạng tại biên (M1037): dùng CDN/dịch vụ chống DoS để lọc traffic trước khi tới máy chủ, chặn địa chỉ nguồn phát tán (172.16.0.1), giới hạn tần suất/khối lượng request tới cổng 80 và triển khai rate limiting hoặc WAF để giảm tải cho dịch vụ web.",
+    "explanation": "Sự cố có 2718 cảnh báo nhắm vào cổng 80 (HTTP) của máy chủ 192.168.10.50, với chữ ký 'ET DOS Terse HTTP GET Likely AnonMafiaIC DDoS tool' và 'LOCAL DOS Possible SYN flood'. Đây là tấn công DoS nhằm làm cạn kiệt tài nguyên dịch vụ web bằng lượng lớn HTTP GET request (HTTP flood), khớp với kỹ thuật T1499.002 (Service Exhaustion Flood). Các cảnh báo SURICATA STREAM invalid ack/RST là hệ quả của luồng kết nối bất thường do flood.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 2928
+  },
+  {
+    "incident_id": 79,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm 6 cảnh báo bất thường giao thức của chính Suricata ('SURICATA Kerberos 5 weak encryption parameters'), không kèm dấu hiệu tấn công nào khác (không quét cổng, không dò mật khẩu, không khai thác web). Các cổng đích đều là cổng ngẫu nhiên cao (34868, 39832, 58266, 58272), tức là gói phản hồi từ máy chủ chứ không phải lưu lượng tấn công. Đây là lưu lượng bình thường.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1269
+  },
+  {
+    "incident_id": 80,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Sự cố chỉ gồm một cảnh báo bất thường giao thức của chính Suricata (SURICATA STREAM CLOSEWAIT FIN out of window), không có dấu hiệu tấn công nào khác. Cổng đích 58727 là cổng cao ngẫu nhiên (>1024, không phải cổng dịch vụ quen thuộc) nên cảnh báo nằm trên gói phản hồi/trạng thái TCP của máy chủ, không phải lưu lượng tấn công. Các dấu hiệu này nghiêng về lưu lượng bình thường.",
+    "model": "deepseek/deepseek-flash+lookup",
+    "processing_ms": 1161
+  }
+]

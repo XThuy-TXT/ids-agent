@@ -1,0 +1,855 @@
+[
+  {
+    "incident_id": 1,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo chỉ là lỗi TCP (FIN out of window) không liên quan đến hành vi tấn công rõ ràng.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 1290
+  },
+  {
+    "incident_id": 2,
+    "attack_type": "port_scan",
+    "severity": "low",
+    "attack_technique": "T1595",
+    "mitigation_ids": [
+      "M1056"
+    ],
+    "mitigation": "M1056: Giảm thiểu thông tin có thể thu thập được từ bên ngoài bằng cách hạn chế dữ liệu công khai và kiểm soát truy cập mạng.",
+    "explanation": "Cảnh báo cho thấy nguồn IP công cộng quét các cổng ngẫu nhiên trên máy nội bộ, phù hợp với kỹ thuật Active Scanning (T1595).",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 2318
+  },
+  {
+    "incident_id": 3,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo chỉ là lỗi không khớp phản hồi HTTP, không có dấu hiệu tấn công rõ ràng.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 1260
+  },
+  {
+    "incident_id": 4,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo chỉ là lỗi giao thức TCP (FIN out of window) được phát hiện bởi Suricata, không có dấu hiệu tấn công thực sự.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 1010
+  },
+  {
+    "incident_id": 5,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo duy nhất là \"SURICATA STREAM CLOSEWAIT FIN out of window\" không đủ dấu hiệu cho một cuộc tấn công rõ ràng. Không có dấu hiệu quét, brute‑force, web attack hay DoS. Do đó được coi là lưu lượng bình thường.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 1116
+  },
+  {
+    "incident_id": 6,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo chỉ là FIN out of window, không có dấu hiệu tấn công cụ thể.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 1049
+  },
+  {
+    "incident_id": 7,
+    "attack_type": "port_scan",
+    "severity": "low",
+    "attack_technique": "T1046",
+    "mitigation_ids": [
+      "M1030",
+      "M1031",
+      "M1042"
+    ],
+    "mitigation": "1. M1030 – Phân đoạn mạng: Tách các máy chủ quan trọng ra các VLAN riêng biệt để hạn chế phạm vi quét.\n2. M1031 – Phòng ngừa xâm nhập mạng: Triển khai IDS/IPS để phát hiện và chặn các gói quét.\n3. M1042 – Tắt hoặc gỡ bỏ tính năng/dịch vụ không cần thiết: Đóng các cổng 88, 389 nếu không sử dụng để giảm khả năng phát hiện.",
+    "explanation": "Cảnh báo “SURICATA STREAM FIN out of window” kèm theo các cổng 88 và 389 (Kerberos, LDAP) cho thấy nguồn nội bộ đang quét các dịch vụ mạng. Đây là hành vi quét cổng nội bộ, thuộc loại port_scan và được xác định bằng mã T1046 – Network Service Discovery.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 2727
+  },
+  {
+    "incident_id": 8,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo \"SURICATA STREAM excessive retransmissions\" thường chỉ phản ánh tình trạng mạng kém hoặc congestion, không có dấu hiệu tấn công rõ ràng.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 1472
+  },
+  {
+    "incident_id": 9,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo chỉ là lỗi giao thức TCP (FIN out of window) và không có dấu hiệu tấn công thực sự. Do đó được coi là lưu lượng bình thường.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 980
+  },
+  {
+    "incident_id": 10,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo chỉ là lỗi khớp HTTP giữa yêu cầu và phản hồi, không có dấu hiệu tấn công rõ ràng. Địa chỉ đích là IP nội bộ và cổng là ngẫu nhiên cao, nên không phải hành vi quét hoặc tấn công.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 1401
+  },
+  {
+    "incident_id": 11,
+    "attack_type": "port_scan",
+    "severity": "low",
+    "attack_technique": "T1046",
+    "mitigation_ids": [
+      "M1030",
+      "M1031",
+      "M1042"
+    ],
+    "mitigation": "1. M1030 – Phân đoạn mạng: Tách các máy chủ quan trọng ra subnet riêng biệt để hạn chế phạm vi quét.\n2. M1031 – Phòng ngừa xâm nhập mạng: Triển khai IDS/IPS để phát hiện và chặn các gói quét.\n3. M1042 – Tắt hoặc gỡ bỏ dịch vụ không cần thiết: Đóng cổng 22 hoặc hạn chế truy cập SSH chỉ cho những IP được phép.",
+    "explanation": "Cảnh báo “ET SCAN Potential SSH Scan” với 31 lần phát hiện trên cổng 22 từ IP nội bộ cho thấy hành vi quét dịch vụ SSH, thuộc loại port_scan. MITRE ATT&CK xác định đây là T1046 – Network Service Discovery.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 2420
+  },
+  {
+    "incident_id": 12,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Các cảnh báo chỉ là lỗi trong luồng TCP (FIN out of window) giữa hai máy trong mạng nội bộ, không có dấu hiệu tấn công cụ thể như quét cổng, brute force, web attack hay DoS.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 898
+  },
+  {
+    "incident_id": 13,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo chỉ là trạng thái TCP CLOSEWAIT FIN out of window, không có dấu hiệu tấn công mạng. Đây thường là hiện tượng kết nối bị đóng bất thường, không liên quan đến quét, brute force, web attack hay DoS.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 1106
+  },
+  {
+    "incident_id": 14,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo chỉ là lỗi giao thức TCP (FIN out of window) giữa hai máy trong mạng nội bộ, không có dấu hiệu tấn công cụ thể.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 1174
+  },
+  {
+    "incident_id": 15,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo chỉ là lỗi khớp HTTP của Suricata, không có dấu hiệu tấn công rõ ràng.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 929
+  },
+  {
+    "incident_id": 16,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo \"SURICATA STREAM FIN out of window\" chỉ phản ánh một gói FIN TCP không hợp lệ, thường là hiện tượng nhiễu mạng hoặc thiết bị gửi gói reset. Không có dấu hiệu tấn công cụ thể như quét, brute‑force, DoS hay web attack.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 1539
+  },
+  {
+    "incident_id": 17,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo chỉ là thông tin về User-Agent của hệ thống GNU/Linux khi thực hiện quản lý gói, không có dấu hiệu tấn công.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 917
+  },
+  {
+    "incident_id": 18,
+    "attack_type": "port_scan",
+    "severity": "low",
+    "attack_technique": "T1595.001",
+    "mitigation_ids": [
+      "M1056"
+    ],
+    "mitigation": "M1056: Giảm thiểu dữ liệu có thể bị thu thập từ bên ngoài bằng cách hạn chế thông tin công khai và giám sát lưu lượng từ IP công cộng.",
+    "explanation": "Cảnh báo cho thấy nguồn IP công cộng đang thực hiện các gói TCP bất thường (handshake sai thứ tự, FIN ngoài cửa sổ) tới các cổng ngẫu nhiên trên mạng nội bộ, biểu hiện của việc quét IP block để thu thập thông tin mạng.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 3242
+  },
+  {
+    "incident_id": 19,
+    "attack_type": "dos",
+    "severity": "high",
+    "attack_technique": "T1499.001",
+    "mitigation_ids": [
+      "M1037"
+    ],
+    "mitigation": "M1037: Lọc lưu lượng mạng – sử dụng các giải pháp CDN hoặc bộ lọc tường lửa để chặn nguồn gốc tấn công, chặn cổng 80 hoặc giao thức SYN trước khi tới máy chủ.",
+    "explanation": "Cảnh báo “LOCAL DOS Possible SYN flood” cho thấy nguồn 172.16.0.1 gửi nhiều gói SYN tới cổng 80 của máy đích, gây tắc nghẽn bảng trạng thái TCP và làm giảm khả năng phục vụ của hệ thống. Đây là dạng OS Exhaustion Flood (T1499.001).",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 2290
+  },
+  {
+    "incident_id": 20,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo SURICATA STREAM FIN out of window thường xuất hiện khi gói TCP FIN được nhận ngoài trật tự, thường là hiện tượng mạng bình thường hoặc lỗi giao tiếp, không biểu hiện tấn công cụ thể.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 1024
+  },
+  {
+    "incident_id": 21,
+    "attack_type": "dos",
+    "severity": "high",
+    "attack_technique": "T1499.002",
+    "mitigation_ids": [
+      "M1037"
+    ],
+    "mitigation": "Lọc lưu lượng mạng (M1037): Sử dụng CDN hoặc các dịch vụ phòng chống DoS để chặn lưu lượng từ nguồn tấn công, giới hạn số lượng yêu cầu tới cổng 80, và áp dụng các biện pháp lọc gói tin không hợp lệ.",
+    "explanation": "Cảnh báo cho thấy nguồn 172.16.0.1 gửi hàng nghìn yêu cầu HTTP tới cổng 80 cùng lúc, kèm theo các gói SYN flood và ACK không hợp lệ, biểu hiện rõ ràng của một cuộc tấn công Service Exhaustion Flood (T1499.002).",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 3616
+  },
+  {
+    "incident_id": 23,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo SURICATA STREAM FIN out of window thường xuất hiện khi một gói FIN được nhận ngoài phạm vi cửa sổ TCP, thường là do lỗi hoặc nhiễu mạng. Không có dấu hiệu tấn công cụ thể như quét, brute force, DoS hay web attack.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 1094
+  },
+  {
+    "incident_id": 25,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo chỉ là lỗi khớp HTTP response, không có dấu hiệu tấn công rõ ràng.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 893
+  },
+  {
+    "incident_id": 28,
+    "attack_type": "dos",
+    "severity": "high",
+    "attack_technique": "T1499.001",
+    "mitigation_ids": [
+      "M1037"
+    ],
+    "mitigation": "M1037: Lọc lưu lượng mạng – sử dụng các dịch vụ CDN hoặc nhà cung cấp bảo vệ DoS để lọc lưu lượng trước khi tới máy chủ, chặn địa chỉ nguồn, cổng mục tiêu hoặc giao thức được tấn công.",
+    "explanation": "Cảnh báo “LOCAL DOS Possible SYN flood” và các cảnh báo liên quan đến ACK/ timestamp không hợp lệ cho thấy nguồn 172.16.0.1 đang gửi một lượng lớn gói SYN tới cổng 80 của máy đích, gây tắc nghẽn bảng trạng thái TCP của hệ điều hành (OS Exhaustion Flood).",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 3194
+  },
+  {
+    "incident_id": 29,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo SURICATA STREAM FIN out of window thường chỉ phản ánh một gói TCP bất thường trong luồng dữ liệu, không có dấu hiệu tấn công cụ thể. Không có hành vi quét, brute force, web attack hay DoS được nhận diện.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 824
+  },
+  {
+    "incident_id": 30,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo chỉ là một gói TCP FIN bị out of window, không có dấu hiệu tấn công rõ ràng. Không có hành vi quét, brute force, web attack hay DoS được nhận diện.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 1367
+  },
+  {
+    "incident_id": 31,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo “SURICATA STREAM FIN out of window” thường chỉ phản ánh gói TCP FIN được nhận ngoài trật tự, thường là do lưu lượng mạng bình thường hoặc lỗi trong giao tiếp. Không có dấu hiệu tấn công cụ thể như quét, brute force, DoS hay web attack.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 1000
+  },
+  {
+    "incident_id": 32,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo SURICATA STREAM CLOSEWAIT FIN out of window chỉ phản ánh trạng thái TCP bất thường, không có dấu hiệu tấn công mạng.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 1016
+  },
+  {
+    "incident_id": 33,
+    "attack_type": "dos",
+    "severity": "high",
+    "attack_technique": "T1498.001",
+    "mitigation_ids": [
+      "M1037"
+    ],
+    "mitigation": "M1037: Lọc lưu lượng mạng – chặn hoặc giới hạn lưu lượng đến cổng 443 để ngăn chặn tấn công Flood.",
+    "explanation": "Cảnh báo \"SURICATA STREAM excessive retransmissions\" cho thấy nguồn nội bộ 192.168.10.19 gửi nhiều gói TCP bị mất hoặc bị lỗi, gây tắc nghẽn mạng – đặc trưng của tấn công Flood. Vì đích là cổng 443 (HTTPS) và nguồn là IP riêng, đây là tấn công DoS mạng (Direct Network Flood).",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 2558
+  },
+  {
+    "incident_id": 34,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo chỉ là thông báo về gói TCP FIN out of window, không có dấu hiệu tấn công. Địa chỉ nguồn là IP công cộng, nhưng lưu lượng chỉ là kết thúc kết nối bình thường. Do đó, không xác định được bất kỳ kỹ thuật tấn công nào.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 1128
+  },
+  {
+    "incident_id": 35,
+    "attack_type": "web_attack",
+    "severity": "medium",
+    "attack_technique": "T1190",
+    "mitigation_ids": [
+      "M1016",
+      "M1030",
+      "M1051"
+    ],
+    "mitigation": "1. M1016 – Quét lỗ hổng: Thường xuyên quét các hệ thống công khai để phát hiện và vá lỗi (đảm bảo không có lỗ hổng bị khai thác). 2. M1030 – Phân đoạn mạng: Đặt các máy chủ công khai vào DMZ hoặc vùng mạng riêng biệt để hạn chế truy cập từ bên ngoài. 3. M1051 – Cập nhật phần mềm: Đảm bảo các ứng dụng web và hệ điều hành luôn được cập nhật bản vá mới nhất để giảm rủi ro khai thác.",
+    "explanation": "Cảnh báo “Single NULL Byte Port 443” cho thấy một gói HTTP chứa byte NULL được gửi tới cổng 443, thường là dấu hiệu của một cuộc tấn công khai thác lỗ hổng ứng dụng web. Điều này phù hợp với kỹ thuật T1190 – Exploit Public‑Facing Application.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 5695
+  },
+  {
+    "incident_id": 36,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo chỉ là một gói TCP FIN bị out of window, thường là hiện tượng bình thường trong giao tiếp mạng nội bộ, không có dấu hiệu tấn công rõ ràng.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 1044
+  },
+  {
+    "incident_id": 37,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo SURICATA STREAM FIN out of window thường chỉ phản ánh sự bất thường trong luồng TCP, không có dấu hiệu tấn công cụ thể. Không có dấu hiệu quét cổng, brute force, web attack hay DoS.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 1312
+  },
+  {
+    "incident_id": 38,
+    "attack_type": "port_scan",
+    "severity": "low",
+    "attack_technique": "T1046",
+    "mitigation_ids": [
+      "M1030",
+      "M1031",
+      "M1042"
+    ],
+    "mitigation": "1. M1030: Phân đoạn mạng – chia nhỏ mạng nội bộ để hạn chế phạm vi quét.\n2. M1031: Sử dụng hệ thống phát hiện/ngăn chặn xâm nhập mạng – phát hiện và chặn các gói bất thường.\n3. M1042: Tắt hoặc gỡ bỏ các dịch vụ không cần thiết – đóng cổng 88 nếu không sử dụng.",
+    "explanation": "Cảnh báo liên quan tới các gói TCP có chuỗi số không hợp lệ và FIN ngoài cửa sổ cho thấy nguồn 192.168.10.9 đang thực hiện quét cổng nội bộ (port 88). Đây là hành vi dò tìm dịch vụ mạng (Network Service Discovery) – T1046.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 2086
+  },
+  {
+    "incident_id": 39,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo chỉ là lỗi giao thức TCP (FIN out of window) và không có dấu hiệu tấn công thực sự. Do đó, sự cố được xem là bình thường.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 1162
+  },
+  {
+    "incident_id": 41,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo chỉ là lỗi TCP stream (FIN out of window) giữa một IP công cộng và một IP nội bộ, không có dấu hiệu tấn công cụ thể.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 870
+  },
+  {
+    "incident_id": 42,
+    "attack_type": "web_attack",
+    "severity": "medium",
+    "attack_technique": "T1190",
+    "mitigation_ids": [
+      "M1050",
+      "M1016",
+      "M1030"
+    ],
+    "mitigation": "1. M1050 – Bảo vệ ứng dụng (Exploit Protection): triển khai Web Application Firewall (WAF) để ngăn chặn payload XSS. 2. M1016 – Quét lỗ hổng: thực hiện quét thường xuyên các hệ thống công khai để phát hiện và vá lỗi. 3. M1030 – Phân đoạn mạng: đặt máy chủ web vào DMZ hoặc vùng mạng riêng biệt để hạn chế truy cập từ bên ngoài.",
+    "explanation": "Cảnh báo từ Suricata cho thấy nhiều lần gửi URI chứa thẻ script tới port 80, biểu hiện của một cuộc tấn công XSS (Cross‑Site Scripting) nhằm khai thác lỗ hổng trong ứng dụng web. Điều này khớp với kỹ thuật MITRE T1190 – Exploit Public‑Facing Application.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 2606
+  },
+  {
+    "incident_id": 44,
+    "attack_type": "web_attack",
+    "severity": "medium",
+    "attack_technique": "T1190",
+    "mitigation_ids": [
+      "M1016",
+      "M1030",
+      "M1050"
+    ],
+    "mitigation": "1. M1016 (Vulnerability Scanning): Quét thường xuyên các hệ thống có thể bị khai thác để phát hiện lỗ hổng và vá kịp thời. 2. M1030 (Network Segmentation): Đặt máy chủ web vào vùng DMZ hoặc tách mạng nội bộ để hạn chế truy cập từ các thiết bị khác. 3. M1050 (Exploit Protection): Sử dụng Web Application Firewall (WAF) để chặn lưu lượng SQLi và bảo vệ ứng dụng web.",
+    "explanation": "Cảnh báo cho thấy nguồn 172.16.0.1 gửi các truy vấn SQL có thể là SQL injection tới máy chủ web 192.168.10.50, đây là tấn công khai thác ứng dụng web (Exploit Public‑Facing Application).",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 2218
+  },
+  {
+    "incident_id": 45,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo SURICATA STREAM FIN out of window không cho thấy dấu hiệu tấn công rõ ràng và chỉ xuất hiện một lần duy nhất, do đó được xem là lưu lượng bình thường.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 1278
+  },
+  {
+    "incident_id": 46,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo SURICATA STREAM FIN out of window thường chỉ phản ánh lỗi trong luồng TCP, không có dấu hiệu tấn công mạng nội bộ.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 1082
+  },
+  {
+    "incident_id": 47,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo chỉ là lỗi giao thức TCP (FIN out of window) trên một cổng ngẫu nhiên cao, không có dấu hiệu tấn công thực sự.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 1017
+  },
+  {
+    "incident_id": 48,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo chỉ là trạng thái TCP CLOSEWAIT FIN out of window, không có dấu hiệu tấn công mạng.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 906
+  },
+  {
+    "incident_id": 49,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo SURICATA STREAM FIN out of window thường chỉ phản ánh lỗi trong luồng TCP, không có dấu hiệu tấn công. Không có hành vi quét, brute force, web attack hay DoS được nhận diện.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 882
+  },
+  {
+    "incident_id": 50,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo chỉ là một thông báo về trạng thái TCP CLOSEWAIT FIN out of window, không có dấu hiệu tấn công cụ thể. Không có hành vi quét, brute force, web attack hay DoS được nhận diện.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 1210
+  },
+  {
+    "incident_id": 51,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo chỉ là lỗi trong luồng TCP (CLOSEWAIT FIN out of window) mà không có dấu hiệu tấn công nào khác. Không có dấu hiệu quét, brute‑force, web attack hay DoS.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 1207
+  },
+  {
+    "incident_id": 52,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo SURICATA STREAM FIN out of window thường chỉ phản ánh lưu lượng mạng bình thường hoặc lỗi trong phân tích gói, không có dấu hiệu tấn công rõ ràng.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 1083
+  },
+  {
+    "incident_id": 53,
+    "attack_type": "port_scan",
+    "severity": "low",
+    "attack_technique": "T1595",
+    "mitigation_ids": [
+      "M1056"
+    ],
+    "mitigation": "M1056: Giảm thiểu thông tin có thể thu thập được từ bên ngoài (đánh giá và hạn chế dữ liệu công khai, bảo vệ thông tin nhạy cảm).",
+    "explanation": "Cảnh báo cho thấy nguồn IP công cộng quét các cổng ngẫu nhiên trên máy nội bộ, phù hợp với kỹ thuật Active Scanning (T1595).",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 2702
+  },
+  {
+    "incident_id": 54,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo chỉ là một gói FIN TCP không hợp lệ (out of window) từ một IP công cộng tới một máy trong mạng nội bộ, không có dấu hiệu tấn công cụ thể.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 1027
+  },
+  {
+    "incident_id": 55,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo chỉ là truy vấn DNS TLD .to trong mạng nội bộ, không có dấu hiệu tấn công.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 1227
+  },
+  {
+    "incident_id": 56,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo chỉ là một thông báo về trạng thái TCP CLOSEWAIT FIN out of window, không có dấu hiệu tấn công rõ ràng. Không có dấu hiệu quét, brute force, web attack hay DoS.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 1153
+  },
+  {
+    "incident_id": 57,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo chỉ là một gói TCP FIN out of window, không có dấu hiệu tấn công cụ thể.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 998
+  },
+  {
+    "incident_id": 58,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo chỉ là lỗi giao thức TCP (FIN out of window) và không có dấu hiệu tấn công thực sự. Đây thường là hiện tượng mạng bình thường hoặc lỗi trong phần mềm mạng, không liên quan đến hành vi xâm nhập.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 1106
+  },
+  {
+    "incident_id": 59,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo chỉ thông báo về User-Agent của trình quản lý gói, không có dấu hiệu tấn công.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 881
+  },
+  {
+    "incident_id": 60,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo chỉ là một gói TCP FIN out of window, thường là tín hiệu đóng kết nối bình thường, không có dấu hiệu tấn công rõ ràng.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 1001
+  },
+  {
+    "incident_id": 61,
+    "attack_type": "dos",
+    "severity": "high",
+    "attack_technique": "T1499.002",
+    "mitigation_ids": [
+      "M1037"
+    ],
+    "mitigation": "Chặn lưu lượng mạng đến cổng 80 từ nguồn IP nghi ngờ (M1037).",
+    "explanation": "Cảnh báo “SURICATA STREAM excessive retransmissions” trên cổng 80 từ IP nội bộ cho thấy máy chủ web đang bị tấn công bằng flood HTTP, tức là gửi nhiều yêu cầu HTTP để làm tắc nghẽn dịch vụ. Điều này khớp với kỹ thuật MITRE T1499.002 – Service Exhaustion Flood.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 2540
+  },
+  {
+    "incident_id": 62,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo chỉ thông báo về tham số mã hoá yếu của Kerberos, không chứng minh hành vi tấn công thực tế.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 2665
+  },
+  {
+    "incident_id": 63,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo SURICATA STREAM FIN out of window thường chỉ phản ánh lưu lượng mạng bất thường hoặc lỗi trong giao thức TCP, không có dấu hiệu tấn công cụ thể. Không có dấu hiệu quét, brute‑force, web attack hay DoS trong dữ liệu này.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 953
+  },
+  {
+    "incident_id": 64,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Các cảnh báo chỉ liên quan tới giao thức SMB (port 445) và trạng thái kết nối TCP, không có dấu hiệu tấn công cụ thể. Do đó, sự cố được đánh giá là bình thường.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 993
+  },
+  {
+    "incident_id": 65,
+    "attack_type": "port_scan",
+    "severity": "low",
+    "attack_technique": "T1046",
+    "mitigation_ids": [
+      "M1031",
+      "M1042"
+    ],
+    "mitigation": "1. M1031 – Cài đặt hệ thống phát hiện/ngăn chặn xâm nhập mạng (NIDS/NIPS) để phát hiện và chặn các cuộc quét cổng.\n2. M1042 – Đóng hoặc vô hiệu hoá các dịch vụ không cần thiết, đặc biệt là SSH trên các máy không cần truy cập từ xa, giảm khả năng bị quét.",
+    "explanation": "Cảnh báo “ET SCAN Potential SSH Scan” với nguồn IP nội bộ 172.16.0.1 và đích 192.168.10.50 chỉ ra hành vi quét cổng 22 (SSH) trong mạng nội bộ, phù hợp với kỹ thuật T1046 – Network Service Discovery.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 2452
+  },
+  {
+    "incident_id": 66,
+    "attack_type": "port_scan",
+    "severity": "low",
+    "attack_technique": "T1046",
+    "mitigation_ids": [
+      "M1030",
+      "M1031",
+      "M1042"
+    ],
+    "mitigation": "1. M1030 – Phân đoạn mạng: Thiết lập mạng phân đoạn để cô lập các máy chủ quan trọng và hạn chế truy cập từ các thiết bị không cần thiết. 2. M1031 – Phòng ngừa xâm nhập mạng: Sử dụng hệ thống phát hiện/ngăn chặn xâm nhập (IDS/IPS) để phát hiện và chặn các hoạt động quét dịch vụ. 3. M1042 – Vô hiệu hoá hoặc gỡ bỏ tính năng: Đóng các cổng và dịch vụ không cần thiết, đặc biệt là SSH, để giảm bề mặt tấn công.",
+    "explanation": "Cảnh báo “ET SCAN Potential SSH Scan” với nguồn IP 172.16.0.1 (địa chỉ nội bộ) và đích 192.168.10.50, cổng 22 cho thấy hành vi quét dịch vụ SSH trong mạng nội bộ. Đây là hành vi quét cổng nội bộ, khớp với kỹ thuật MITRE T1046 – Network Service Discovery.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 2462
+  },
+  {
+    "incident_id": 67,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo chỉ là một thông báo Suricata về trạng thái TCP CLOSEWAIT FIN out of window trên cổng 5909 (cổng VNC) từ một IP công cộng tới mạng nội bộ. Không có dấu hiệu tấn công rõ ràng và cổng này không phải là dịch vụ phổ biến, nên được xem là lưu lượng bình thường.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 1909
+  },
+  {
+    "incident_id": 68,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo chỉ là một gói TCP FIN xuất hiện ngoài cửa sổ, không có dấu hiệu tấn công cụ thể. Địa chỉ nguồn là IP công cộng, nhưng dest port là một cổng ngẫu nhiên cao và không liên quan đến dịch vụ quan trọng. Do đó, sự kiện được đánh giá là bình thường.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 1059
+  },
+  {
+    "incident_id": 69,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo chỉ là truy vấn DNS tới TLD .to trong mạng nội bộ, không có dấu hiệu tấn công cụ thể.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 1285
+  },
+  {
+    "incident_id": 70,
+    "attack_type": "port_scan",
+    "severity": "low",
+    "attack_technique": "T1046",
+    "mitigation_ids": [
+      "M1030",
+      "M1031",
+      "M1042"
+    ],
+    "mitigation": "1. M1030 (Network Segmentation): Cắt tách mạng nội bộ thành các vùng riêng biệt, hạn chế truy cập giữa các subnet để giảm khả năng quét dịch vụ.\n2. M1031 (Network Intrusion Prevention): Triển khai IDS/IPS để phát hiện và chặn các gói quét port, giảm thiểu tác động.\n3. M1042 (Disable or Remove Feature or Program): Đóng hoặc vô hiệu hoá các dịch vụ không cần thiết trên các máy chủ, giảm bề mặt tấn công.",
+    "explanation": "Cảnh báo nhiều dấu hiệu quét dịch vụ (SSH, VNC, IMAP, MSSQL, Oracle, PostgreSQL, MySQL, …) từ IP nội bộ 172.16.0.1 tới nhiều cổng khác nhau cho thấy hành vi quét mạng nội bộ. Điều này khớp với kỹ thuật MITRE T1046 – Network Service Discovery.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 2399
+  },
+  {
+    "incident_id": 71,
+    "attack_type": "port_scan",
+    "severity": "low",
+    "attack_technique": "T1046",
+    "mitigation_ids": [
+      "M1030",
+      "M1031",
+      "M1042"
+    ],
+    "mitigation": "1. M1030 (Network Segmentation): Cắt tách mạng nội bộ thành các vùng riêng biệt, hạn chế truy cập giữa các subnet để giảm khả năng quét dịch vụ.\n2. M1031 (Network Intrusion Prevention): Triển khai IDS/IPS để phát hiện và chặn các gói quét cổng.\n3. M1042 (Disable or Remove Feature or Program): Đóng hoặc vô hiệu hoá các dịch vụ không cần thiết, giảm bề mặt tấn công.",
+    "explanation": "Cảnh báo cho thấy nguồn nội bộ 172.16.0.1 quét nhiều cổng (SSH, MSSQL, Oracle, PostgreSQL, MySQL, VNC, v.v.) – đây là hành vi quét dịch vụ mạng nội bộ. MITRE ATT&CK xác định hành vi này là T1046 (Network Service Discovery).",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 2665
+  },
+  {
+    "incident_id": 72,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo \"SURICATA STREAM CLOSEWAIT FIN out of window\" chỉ phản ánh một hiện tượng bất thường trong giao thức TCP (đóng kết nối không đúng thứ tự). Không có dấu hiệu tấn công cụ thể như quét, brute‑force, DoS hay web attack. Do đó, sự kiện được đánh giá là bình thường (benign).",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 1332
+  },
+  {
+    "incident_id": 73,
+    "attack_type": "port_scan",
+    "severity": "low",
+    "attack_technique": "T1046",
+    "mitigation_ids": [
+      "M1030",
+      "M1031",
+      "M1042"
+    ],
+    "mitigation": "1. M1030 (Network Segmentation): Cắt tách mạng nội bộ thành các vùng riêng biệt, hạn chế truy cập giữa các subnet để giảm khả năng quét dịch vụ.\n2. M1031 (Network Intrusion Prevention): Triển khai IDS/IPS để phát hiện và chặn các gói quét cổng, SYN flood.\n3. M1042 (Disable or Remove Feature or Program): Đóng các cổng và dịch vụ không cần thiết, loại bỏ các ứng dụng có thể bị khai thác qua quét dịch vụ.",
+    "explanation": "Cảnh báo từ Suricata cho thấy nguồn 172.16.0.1 (địa chỉ nội bộ) quét nhiều cổng (22, 80, 1433, 1521, 3306, 5432, …) trên máy đích 192.168.10.50, đồng thời có dấu hiệu SYN flood. Đây là hành vi quét dịch vụ nội bộ, khớp với kỹ thuật T1046 – Network Service Discovery.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 2865
+  },
+  {
+    "incident_id": 75,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo chỉ là lỗi khớp HTTP trên một cổng ngẫu nhiên (54669) từ IP công cộng tới mạng nội bộ, không có dấu hiệu tấn công thực sự.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 1129
+  },
+  {
+    "incident_id": 76,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo chỉ là lỗi khớp HTTP response, không có dấu hiệu tấn công.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 914
+  },
+  {
+    "incident_id": 77,
+    "attack_type": "dos",
+    "severity": "high",
+    "attack_technique": "T1499.002",
+    "mitigation_ids": [
+      "M1037"
+    ],
+    "mitigation": "Sử dụng biện pháp M1037 – \"Filter Network Traffic\": chặn lưu lượng từ địa chỉ nguồn, giới hạn số lượng yêu cầu tới cổng 80, hoặc triển khai CDN/đối tác bảo vệ DoS để lọc lưu lượng trước khi tới máy chủ.",
+    "explanation": "Cảnh báo cho thấy nguồn 172.16.0.1 gửi hàng nghìn yêu cầu HTTP GET tới cổng 80 của máy đích, cùng với các dấu hiệu SYN flood và ACK invalid, biểu thị một cuộc tấn công Service Exhaustion Flood (HTTP flood).",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 3411
+  },
+  {
+    "incident_id": 79,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo “SURICATA Kerberos 5 weak encryption parameters” chỉ báo tham số mã hoá yếu trong giao thức Kerberos, không có dấu hiệu tấn công thực tế. Do đó được xem là lưu lượng bình thường (benign).",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 2719
+  },
+  {
+    "incident_id": 80,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo chỉ là trạng thái TCP CLOSEWAIT FIN out of window, không biểu hiện tấn công mạng.",
+    "model": "cloudflare/openai/gpt-oss-20b+lookup",
+    "processing_ms": 1146
+  }
+]
