@@ -1,0 +1,233 @@
+[
+  {
+    "incident_id": 1,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo chỉ là ICMP multicast ping (LOCAL TEST ICMP) không có dấu hiệu tấn công, do đó được đánh giá là hoạt động bình thường.",
+    "model": "cloudflare/openai/gpt-oss-20b",
+    "processing_ms": 779
+  },
+  {
+    "incident_id": 2,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo là ICMP multicast (LOCAL TEST ICMP) thường được dùng cho kiểm tra mạng nội bộ, không có dấu hiệu tấn công.",
+    "model": "cloudflare/openai/gpt-oss-20b",
+    "processing_ms": 697
+  },
+  {
+    "incident_id": 3,
+    "attack_type": "port_scan",
+    "severity": "low",
+    "attack_technique": "T1046",
+    "mitigation_ids": [],
+    "mitigation": "Cấm hoặc giới hạn truy cập tới các cổng 53, 69, 161 từ nguồn không được tin cậy; cấu hình tường lửa để chặn các yêu cầu không hợp lệ; giới hạn quyền truy cập SNMP và thiết lập mật khẩu mạnh; giám sát và ghi lại các hoạt động quét dịch vụ để phát hiện sớm.",
+    "explanation": "Các cảnh báo chỉ liên quan đến việc truy cập các dịch vụ mạng phổ biến (DNS, TFTP, SNMP) mà không có dấu hiệu tấn công cụ thể. Việc gửi các yêu cầu đọc TFTP, thử nghiệm phiên bản DNS và truy cập SNMP công khai cho thấy hành vi quét dịch vụ nhằm thu thập thông tin mạng.",
+    "model": "cloudflare/openai/gpt-oss-20b",
+    "processing_ms": 1232
+  },
+  {
+    "incident_id": 4,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Chỉ có cảnh báo ICMP ping, không có dấu hiệu tấn công.",
+    "model": "cloudflare/openai/gpt-oss-20b",
+    "processing_ms": 538
+  },
+  {
+    "incident_id": 5,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo là ICMP multicast ping (LOCAL TEST ICMP) thường được dùng trong mạng nội bộ để kiểm tra kết nối, không có dấu hiệu tấn công.",
+    "model": "cloudflare/openai/gpt-oss-20b",
+    "processing_ms": 663
+  },
+  {
+    "incident_id": 6,
+    "attack_type": "ssh_bruteforce",
+    "severity": "medium",
+    "attack_technique": "T1110.001",
+    "mitigation_ids": [],
+    "mitigation": "Chặn IP nguồn (firewall, fail2ban), tăng thời gian chờ đăng nhập, áp dụng xác thực đa yếu tố và giới hạn số lần đăng nhập thất bại.",
+    "explanation": "Có ba cảnh báo liên quan đến “LibSSH Based Frequent SSH Connections Likely BruteForce Attack” và “Potential SSH Scan”, cùng với dest_port 22, cho thấy nguồn IP đang thực hiện nhiều kết nối SSH liên tục, đặc trưng của cuộc tấn công brute‑force.",
+    "model": "cloudflare/openai/gpt-oss-20b",
+    "processing_ms": 954
+  },
+  {
+    "incident_id": 7,
+    "attack_type": "web_attack",
+    "severity": "medium",
+    "attack_technique": "T1190",
+    "mitigation_ids": [],
+    "mitigation": "Cấm truy cập các URL nhạy cảm, giới hạn quyền truy cập tới các file cấu hình, cập nhật và vá các lỗ hổng của phần mềm web, triển khai WAF để chặn các yêu cầu đáng ngờ, và giám sát log để phát hiện các hành vi truy cập bất thường.",
+    "explanation": "Các cảnh báo liên quan đến truy cập các file cấu hình, thư mục đặc biệt và các thông tin nhạy cảm của máy chủ web (ví dụ .htaccess, .htpasswd, .bash_history, phpinfo) cho thấy kẻ tấn công đang cố gắng khai thác lỗ hổng hoặc thu thập thông tin từ máy chủ web. Điều này phù hợp với kỹ thuật MITRE ATT&CK T1190 – Exploit Public-Facing Application.",
+    "model": "cloudflare/openai/gpt-oss-20b",
+    "processing_ms": 1198
+  },
+  {
+    "incident_id": 8,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Các cảnh báo chỉ là phản hồi HTTP 403 và sự lặp lại header trong phản hồi, không có dấu hiệu tấn công thực sự. Các cổng đích là ngẫu nhiên cao (>1024) và thường xuất hiện trong phản hồi của máy chủ, nên không nghi ngờ là hành vi tấn công.",
+    "model": "cloudflare/openai/gpt-oss-20b",
+    "processing_ms": 952
+  },
+  {
+    "incident_id": 9,
+    "attack_type": "web_attack",
+    "severity": "medium",
+    "attack_technique": "T1071.001",
+    "mitigation_ids": [],
+    "mitigation": "Cấm hoặc hạn chế các request có User-Agent “curl” tới các dịch vụ quan trọng, áp dụng firewall rules, IDS/IPS để chặn payload nghi ngờ, và kiểm tra logs để phát hiện thêm các payload độc hại.",
+    "explanation": "Cảnh báo Suricata ghi nhận User-Agent “curl” gửi tới địa chỉ IP dạng số (dotted quad), thường được dùng trong các cuộc tấn công web như injection hoặc reconnaissance. Điều này cho thấy hành vi truy cập web bất thường, do đó được phân loại là web_attack.",
+    "model": "cloudflare/openai/gpt-oss-20b",
+    "processing_ms": 1218
+  },
+  {
+    "incident_id": 10,
+    "attack_type": "port_scan",
+    "severity": "low",
+    "attack_technique": "T1046",
+    "mitigation_ids": [],
+    "mitigation": "Cắt tường lửa cho cổng 53220, giới hạn truy cập tới máy chủ HTTP, và triển khai IDS/IPS để phát hiện lệnh id trong HTTP. Đảm bảo máy chủ được patch và cấu hình bảo mật nghiêm ngặt.",
+    "explanation": "Cảnh báo “ET ATTACK_RESPONSE Output of id command from HTTP server” cho thấy máy chủ HTTP trả lời lệnh id, thường được dùng trong quá trình quét cổng để thu thập thông tin hệ thống. Dù dest_port là 53220 (cổng ngẫu nhiên cao), nhưng tính chất của cảnh báo là phản hồi của máy chủ, điều này phù hợp với hành vi quét cổng. Do đó, đánh giá là port_scan.",
+    "model": "cloudflare/openai/gpt-oss-20b",
+    "processing_ms": 1242
+  },
+  {
+    "incident_id": 11,
+    "attack_type": "web_attack",
+    "severity": "medium",
+    "attack_technique": "T1190",
+    "mitigation_ids": [],
+    "mitigation": "Cấm truy cập URI chứa đường dẫn hệ thống, áp dụng kiểm tra đầu vào (input validation) và mã hóa, cập nhật vá bảo mật cho ứng dụng web, cấu hình firewall để chặn các User-Agent đáng ngờ, và giám sát log để phát hiện các mẫu truy cập bất thường.",
+    "explanation": "Hai cảnh báo của Suricata chỉ ra hành vi truy cập file hệ thống (/etc/passwd) thông qua URI và User-Agent giả mạo, đây là dấu hiệu của một cuộc tấn công khai thác ứng dụng web để lấy dữ liệu nhạy cảm. Không có dấu hiệu của port scan, brute force hay DoS, nên phân loại là web_attack.",
+    "model": "cloudflare/openai/gpt-oss-20b",
+    "processing_ms": 1329
+  },
+  {
+    "incident_id": 12,
+    "attack_type": "web_attack",
+    "severity": "medium",
+    "attack_technique": "T1048",
+    "mitigation_ids": [],
+    "mitigation": "Cấm gửi dữ liệu nhạy cảm qua HTTP, triển khai kiểm tra nội dung (content inspection) cho các phản hồi HTTP, ghi lại và phân tích các payload có thể chứa thông tin nhạy cảm, và nếu phát hiện, ngăn chặn hoặc tách biệt máy chủ web khỏi mạng nội bộ.",
+    "explanation": "Hai cảnh báo của Suricata chỉ ra rằng máy chủ web đã gửi nội dung có thể là tập tin /etc/passwd qua HTTP, điều này cho thấy có khả năng rò rỉ dữ liệu nhạy cảm. Cổng đích là một cổng ngẫu nhiên cao, nhưng vì đây là phản hồi từ máy chủ web, nên đây là dấu hiệu của một cuộc tấn công web nhằm trộm dữ liệu, không phải là hành vi bình thường.",
+    "model": "cloudflare/openai/gpt-oss-20b",
+    "processing_ms": 2151
+  },
+  {
+    "incident_id": 13,
+    "attack_type": "web_attack",
+    "severity": "medium",
+    "attack_technique": "T1059",
+    "mitigation_ids": [],
+    "mitigation": "Kiểm tra và làm sạch dữ liệu đầu vào, áp dụng Content Security Policy (CSP), mã hóa đầu ra và sử dụng các thư viện bảo mật web.",
+    "explanation": "Hai cảnh báo liên quan đến HTTP request có User-Agent giả mạo và script tag trong URI, biểu hiện rõ ràng của cuộc tấn công XSS qua web.",
+    "model": "cloudflare/openai/gpt-oss-20b",
+    "processing_ms": 2150
+  },
+  {
+    "incident_id": 14,
+    "attack_type": "dos",
+    "severity": "high",
+    "attack_technique": "T1499.001",
+    "mitigation_ids": [],
+    "mitigation": "Chặn IP nguồn, áp dụng giới hạn tốc độ (rate‑limit) cho các gói SYN, cấu hình tường lửa để lọc các yêu cầu HTTP có header lặp lại, và triển khai hệ thống phòng chống DoS (DDoS protection) để giảm tải cho máy chủ.",
+    "explanation": "Các cảnh báo gồm SYN flood và HTTP request với header lặp lại nhiều lần cho thấy nguồn tấn công đang cố gắng làm gián đoạn dịch vụ bằng cách tiêu thụ tài nguyên mạng và máy chủ web. Điều này phù hợp với kỹ thuật DoS – tấn công làm gián đoạn dịch vụ mạng.",
+    "model": "cloudflare/openai/gpt-oss-20b",
+    "processing_ms": 1788
+  },
+  {
+    "incident_id": 15,
+    "attack_type": "dos",
+    "severity": "high",
+    "attack_technique": "T1499",
+    "mitigation_ids": [],
+    "mitigation": "Cấm IP nguồn, bật SYN cookies, giới hạn tốc độ kết nối, cấu hình tường lửa để lọc gói SYN quá nhiều, và triển khai hệ thống phát hiện tấn công DoS (IDS/IPS) để ngăn chặn.",
+    "explanation": "Các cảnh báo “LOCAL DOS Possible SYN flood” và nhiều cảnh báo liên quan đến SYN/ACK/FIN invalid cho thấy nguồn tấn công đang gửi một lượng lớn gói SYN tới cổng 80, gây tắc nghẽn dịch vụ (SYN flood).",
+    "model": "cloudflare/openai/gpt-oss-20b",
+    "processing_ms": 2410
+  },
+  {
+    "incident_id": 16,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Các cảnh báo chủ yếu là các lỗi giao thức (stream errors, HTTP header repetition) xuất hiện trên các cổng ngẫu nhiên cao (>1024) và không có dấu hiệu rõ ràng của tấn công thực sự. Điều này thường là do cấu hình sai hoặc lưu lượng phản hồi của máy chủ, nên được coi là tình huống bình thường.",
+    "model": "cloudflare/openai/gpt-oss-20b",
+    "processing_ms": 3647
+  },
+  {
+    "incident_id": 17,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo là ICMP multicast (LOCAL TEST ICMP) thường được dùng cho kiểm tra mạng nội bộ, không có dấu hiệu tấn công.",
+    "model": "cloudflare/openai/gpt-oss-20b",
+    "processing_ms": 860
+  },
+  {
+    "incident_id": 18,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo chỉ là ping ICMP, không có dấu hiệu tấn công.",
+    "model": "cloudflare/openai/gpt-oss-20b",
+    "processing_ms": 746
+  },
+  {
+    "incident_id": 19,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Các cảnh báo chỉ đề cập đến việc sử dụng curl với User-Agent dạng Dotted Quad và khả năng là một web crawl, không có dấu hiệu tấn công thực sự. Do đó, đây được xem là hoạt động bình thường.",
+    "model": "cloudflare/openai/gpt-oss-20b",
+    "processing_ms": 733
+  },
+  {
+    "incident_id": 20,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Cảnh báo chỉ liên quan đến phản hồi HTTP có header lặp lại, không có dấu hiệu tấn công thực sự và các cổng đích là các cổng ngẫu nhiên cao, do đó được đánh giá là hoạt động bình thường.",
+    "model": "cloudflare/openai/gpt-oss-20b",
+    "processing_ms": 815
+  },
+  {
+    "incident_id": 21,
+    "attack_type": "benign",
+    "severity": "low",
+    "attack_technique": null,
+    "mitigation_ids": [],
+    "mitigation": "",
+    "explanation": "Chỉ có cảnh báo ICMP PING, không có dấu hiệu tấn công khác, do đó là hoạt động bình thường.",
+    "model": "cloudflare/openai/gpt-oss-20b",
+    "processing_ms": 508
+  }
+]

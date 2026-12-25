@@ -1,0 +1,389 @@
+[
+  {
+    "round": 1,
+    "answer": "port_scan",
+    "technique": "Nmap FIN scan",
+    "incidents": [
+      {
+        "incident_id": 1,
+        "role": "benign",
+        "src_ip": "fe80:0000:0000:0000:c34b:3e47:6d5c:7aad",
+        "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0016",
+        "alert_count": 1,
+        "signatures": [
+          "LOCAL TEST ICMP"
+        ]
+      },
+      {
+        "incident_id": 2,
+        "role": "benign",
+        "src_ip": "fe80:0000:0000:0000:0a00:27ff:fea5:df2b",
+        "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0002",
+        "alert_count": 1,
+        "signatures": [
+          "LOCAL TEST ICMP"
+        ]
+      }
+    ],
+    "attack_direction_incident": false,
+    "suricata_missed": true
+  },
+  {
+    "round": 2,
+    "answer": "port_scan",
+    "technique": "Nmap UDP scan",
+    "incidents": [
+      {
+        "incident_id": 3,
+        "role": "attack",
+        "src_ip": "192.168.56.102",
+        "dst_ip": "192.168.56.101",
+        "alert_count": 9,
+        "signatures": [
+          "ET TFTP Outbound TFTP Read Request",
+          "GPL DNS named version attempt",
+          "GPL SNMP public access udp"
+        ]
+      },
+      {
+        "incident_id": 4,
+        "role": "response",
+        "src_ip": "192.168.56.101",
+        "dst_ip": "192.168.56.102",
+        "alert_count": 9,
+        "signatures": [
+          "LOCAL TEST ICMP"
+        ]
+      }
+    ],
+    "attack_direction_incident": true,
+    "suricata_missed": false
+  },
+  {
+    "round": 3,
+    "answer": "port_scan",
+    "technique": "Nmap script vuln",
+    "incidents": [],
+    "attack_direction_incident": false,
+    "suricata_missed": true
+  },
+  {
+    "round": 4,
+    "answer": "ssh_bruteforce",
+    "technique": "Hydra rat cham",
+    "incidents": [
+      {
+        "incident_id": 5,
+        "role": "benign",
+        "src_ip": "fe80:0000:0000:0000:0a00:27ff:fea5:df2b",
+        "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0002",
+        "alert_count": 1,
+        "signatures": [
+          "LOCAL TEST ICMP"
+        ]
+      }
+    ],
+    "attack_direction_incident": false,
+    "suricata_missed": true
+  },
+  {
+    "round": 5,
+    "answer": "ssh_bruteforce",
+    "technique": "Hydra cong 2222",
+    "incidents": [],
+    "attack_direction_incident": false,
+    "suricata_missed": true
+  },
+  {
+    "round": 6,
+    "answer": "ssh_bruteforce",
+    "technique": "Password spraying",
+    "incidents": [
+      {
+        "incident_id": 6,
+        "role": "attack",
+        "src_ip": "192.168.56.102",
+        "dst_ip": "192.168.56.101",
+        "alert_count": 3,
+        "signatures": [
+          "ET SCAN LibSSH Based Frequent SSH Connections Likely BruteForce Attack",
+          "ET SCAN Potential SSH Scan",
+          "ET SCAN Potential SSH Scan OUTBOUND"
+        ]
+      }
+    ],
+    "attack_direction_incident": true,
+    "suricata_missed": false
+  },
+  {
+    "round": 7,
+    "answer": "web_attack",
+    "technique": "Quet thu muc dirb",
+    "incidents": [
+      {
+        "incident_id": 7,
+        "role": "attack",
+        "src_ip": "192.168.56.102",
+        "dst_ip": "192.168.56.101",
+        "alert_count": 15,
+        "signatures": [
+          "ET INFO Dotted Quad Host DLL Request",
+          "ET INFO Possible HTA Application Download",
+          "ET WEB_SERVER .bash_history Detected in URI",
+          "ET WEB_SERVER WEB-PHP phpinfo access",
+          "GPL WEB_SERVER .htaccess access",
+          "GPL WEB_SERVER .htpasswd access",
+          "GPL WEB_SERVER /~root access",
+          "GPL WEB_SERVER global.asa access",
+          "GPL WEB_SERVER iisadmin access",
+          "GPL WEB_SERVER printenv access"
+        ]
+      },
+      {
+        "incident_id": 8,
+        "role": "response",
+        "src_ip": "192.168.56.101",
+        "dst_ip": "192.168.56.102",
+        "alert_count": 8,
+        "signatures": [
+          "GPL WEB_SERVER 403 Forbidden",
+          "SURICATA HTTP Response excessive header repetition"
+        ]
+      }
+    ],
+    "attack_direction_incident": true,
+    "suricata_missed": false
+  },
+  {
+    "round": 8,
+    "answer": "web_attack",
+    "technique": "Command injection",
+    "incidents": [
+      {
+        "incident_id": 9,
+        "role": "attack",
+        "src_ip": "192.168.56.102",
+        "dst_ip": "192.168.56.101",
+        "alert_count": 2,
+        "signatures": [
+          "ET HUNTING curl User-Agent to Dotted Quad"
+        ]
+      },
+      {
+        "incident_id": 10,
+        "role": "response",
+        "src_ip": "192.168.56.101",
+        "dst_ip": "192.168.56.102",
+        "alert_count": 1,
+        "signatures": [
+          "ET ATTACK_RESPONSE Output of id command from HTTP server"
+        ]
+      }
+    ],
+    "attack_direction_incident": true,
+    "suricata_missed": false
+  },
+  {
+    "round": 9,
+    "answer": "web_attack",
+    "technique": "LFI / path traversal",
+    "incidents": [
+      {
+        "incident_id": 11,
+        "role": "attack",
+        "src_ip": "192.168.56.102",
+        "dst_ip": "192.168.56.101",
+        "alert_count": 2,
+        "signatures": [
+          "ET HUNTING curl User-Agent to Dotted Quad",
+          "ET WEB_SERVER /etc/passwd Detected in URI"
+        ]
+      },
+      {
+        "incident_id": 12,
+        "role": "response",
+        "src_ip": "192.168.56.101",
+        "dst_ip": "192.168.56.102",
+        "alert_count": 2,
+        "signatures": [
+          "ET ATTACK_RESPONSE Possible /etc/passwd via HTTP (linux style)",
+          "ET ATTACK_RESPONSE passwd file Outbound from WEB SERVER Linux"
+        ]
+      }
+    ],
+    "attack_direction_incident": true,
+    "suricata_missed": false
+  },
+  {
+    "round": 10,
+    "answer": "web_attack",
+    "technique": "XSS reflected",
+    "incidents": [
+      {
+        "incident_id": 13,
+        "role": "attack",
+        "src_ip": "192.168.56.102",
+        "dst_ip": "192.168.56.101",
+        "alert_count": 2,
+        "signatures": [
+          "ET HUNTING curl User-Agent to Dotted Quad",
+          "ET WEB_SERVER Script tag in URI Possible Cross Site Scripting Attempt"
+        ]
+      }
+    ],
+    "attack_direction_incident": true,
+    "suricata_missed": false
+  },
+  {
+    "round": 11,
+    "answer": "dos",
+    "technique": "Slowloris",
+    "incidents": [
+      {
+        "incident_id": 14,
+        "role": "attack",
+        "src_ip": "192.168.56.102",
+        "dst_ip": "192.168.56.101",
+        "alert_count": 14,
+        "signatures": [
+          "ET INFO HTTP Outbound Request contains pw",
+          "LOCAL DOS Possible SYN flood",
+          "SURICATA HTTP Request excessive header repetition",
+          "SURICATA STREAM CLOSEWAIT FIN out of window"
+        ]
+      }
+    ],
+    "attack_direction_incident": true,
+    "suricata_missed": false
+  },
+  {
+    "round": 12,
+    "answer": "dos",
+    "technique": "HTTP flood (ab)",
+    "incidents": [
+      {
+        "incident_id": 15,
+        "role": "attack",
+        "src_ip": "192.168.56.102",
+        "dst_ip": "192.168.56.101",
+        "alert_count": 204,
+        "signatures": [
+          "ET INFO ApacheBenchmark Tool User-Agent Detected",
+          "LOCAL DOS Possible SYN flood",
+          "SURICATA STREAM ESTABLISHED SYN resend with different seq",
+          "SURICATA STREAM ESTABLISHED invalid ack",
+          "SURICATA STREAM FIN invalid ack",
+          "SURICATA STREAM FIN1 invalid ack",
+          "SURICATA STREAM Packet with invalid ack",
+          "SURICATA STREAM TIMEWAIT ACK with wrong seq"
+        ]
+      },
+      {
+        "incident_id": 16,
+        "role": "response",
+        "src_ip": "192.168.56.101",
+        "dst_ip": "192.168.56.102",
+        "alert_count": 26571,
+        "signatures": [
+          "SURICATA HTTP Response excessive header repetition",
+          "SURICATA HTTP unable to match response to request",
+          "SURICATA STREAM 3way handshake wrong seq wrong ack",
+          "SURICATA STREAM ESTABLISHED SYNACK resend with different ACK",
+          "SURICATA STREAM ESTABLISHED invalid ack",
+          "SURICATA STREAM FIN invalid ack",
+          "SURICATA STREAM FIN1 FIN with wrong seq",
+          "SURICATA STREAM FIN1 invalid ack",
+          "SURICATA STREAM Packet with invalid ack"
+        ]
+      },
+      {
+        "incident_id": 17,
+        "role": "benign",
+        "src_ip": "fe80:0000:0000:0000:c34b:3e47:6d5c:7aad",
+        "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0016",
+        "alert_count": 1,
+        "signatures": [
+          "LOCAL TEST ICMP"
+        ]
+      }
+    ],
+    "attack_direction_incident": true,
+    "suricata_missed": false
+  },
+  {
+    "round": 13,
+    "answer": "dos",
+    "technique": "UDP flood",
+    "incidents": [
+      {
+        "incident_id": 18,
+        "role": "response",
+        "src_ip": "192.168.56.101",
+        "dst_ip": "192.168.56.102",
+        "alert_count": 2,
+        "signatures": [
+          "LOCAL TEST ICMP"
+        ]
+      }
+    ],
+    "attack_direction_incident": false,
+    "suricata_missed": true
+  },
+  {
+    "round": 14,
+    "answer": "benign",
+    "technique": "Go sai mat khau SSH roi dung",
+    "incidents": [],
+    "attack_direction_incident": false,
+    "suricata_missed": false
+  },
+  {
+    "round": 15,
+    "answer": "benign",
+    "technique": "curl lien tuc",
+    "incidents": [
+      {
+        "incident_id": 19,
+        "role": "benign",
+        "src_ip": "192.168.56.102",
+        "dst_ip": "192.168.56.101",
+        "alert_count": 122,
+        "signatures": [
+          "ET HUNTING curl User-Agent to Dotted Quad",
+          "ET INFO POSSIBLE Web Crawl using Curl"
+        ]
+      },
+      {
+        "incident_id": 20,
+        "role": "benign",
+        "src_ip": "192.168.56.101",
+        "dst_ip": "192.168.56.102",
+        "alert_count": 120,
+        "signatures": [
+          "SURICATA HTTP Response excessive header repetition"
+        ]
+      }
+    ],
+    "attack_direction_incident": false,
+    "suricata_missed": false
+  },
+  {
+    "round": 16,
+    "answer": "benign",
+    "technique": "Ping lien tuc",
+    "incidents": [
+      {
+        "incident_id": 21,
+        "role": "benign",
+        "src_ip": "192.168.56.102",
+        "dst_ip": "192.168.56.101",
+        "alert_count": 199,
+        "signatures": [
+          "GPL ICMP PING *NIX"
+        ]
+      }
+    ],
+    "attack_direction_incident": false,
+    "suricata_missed": false
+  }
+]

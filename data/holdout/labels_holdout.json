@@ -1,0 +1,454 @@
+[
+  {
+    "src_ip": "fe80:0000:0000:0000:c34b:3e47:6d5c:7aad",
+    "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0016",
+    "start": "2026-12-22T03:55:06.731561",
+    "end": "2026-12-22T03:55:06.731561",
+    "alert_count": 1,
+    "signatures": [
+      "LOCAL TEST ICMP"
+    ],
+    "dest_ports": [],
+    "incident_id": 1,
+    "round": 1,
+    "role": "benign",
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "dot 1: Nmap FIN scan"
+    ]
+  },
+  {
+    "src_ip": "fe80:0000:0000:0000:0a00:27ff:fea5:df2b",
+    "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0002",
+    "start": "2026-12-22T04:00:44.621231",
+    "end": "2026-12-22T04:00:44.621231",
+    "alert_count": 1,
+    "signatures": [
+      "LOCAL TEST ICMP"
+    ],
+    "dest_ports": [],
+    "incident_id": 2,
+    "round": 1,
+    "role": "benign",
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "dot 1: Nmap FIN scan"
+    ]
+  },
+  {
+    "src_ip": "192.168.56.102",
+    "dst_ip": "192.168.56.101",
+    "start": "2026-12-24T18:17:43.203580",
+    "end": "2026-12-24T18:18:10.151875",
+    "alert_count": 9,
+    "signatures": [
+      "ET TFTP Outbound TFTP Read Request",
+      "GPL DNS named version attempt",
+      "GPL SNMP public access udp"
+    ],
+    "dest_ports": [
+      53,
+      69,
+      161
+    ],
+    "incident_id": 3,
+    "round": 2,
+    "role": "attack",
+    "ground_truth_attack_type": "port_scan",
+    "ground_truth_technique": "T1046",
+    "ground_truth_notes": [
+      "dot 2: Nmap UDP scan"
+    ]
+  },
+  {
+    "src_ip": "fe80:0000:0000:0000:0a00:27ff:fea5:df2b",
+    "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0002",
+    "start": "2026-12-24T18:32:29.305392",
+    "end": "2026-12-24T18:32:29.305392",
+    "alert_count": 1,
+    "signatures": [
+      "LOCAL TEST ICMP"
+    ],
+    "dest_ports": [],
+    "incident_id": 5,
+    "round": 4,
+    "role": "benign",
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "dot 4: Hydra rat cham"
+    ]
+  },
+  {
+    "src_ip": "192.168.56.102",
+    "dst_ip": "192.168.56.101",
+    "start": "2026-12-24T18:46:32.697644",
+    "end": "2026-12-24T18:46:32.798995",
+    "alert_count": 3,
+    "signatures": [
+      "ET SCAN LibSSH Based Frequent SSH Connections Likely BruteForce Attack",
+      "ET SCAN Potential SSH Scan",
+      "ET SCAN Potential SSH Scan OUTBOUND"
+    ],
+    "dest_ports": [
+      22
+    ],
+    "incident_id": 6,
+    "round": 6,
+    "role": "attack",
+    "ground_truth_attack_type": "ssh_bruteforce",
+    "ground_truth_technique": "T1110",
+    "ground_truth_notes": [
+      "dot 6: Password spraying"
+    ]
+  },
+  {
+    "src_ip": "192.168.56.102",
+    "dst_ip": "192.168.56.101",
+    "start": "2026-12-24T18:53:06.399202",
+    "end": "2026-12-24T18:53:19.328496",
+    "alert_count": 15,
+    "signatures": [
+      "ET INFO Dotted Quad Host DLL Request",
+      "ET INFO Possible HTA Application Download",
+      "ET WEB_SERVER .bash_history Detected in URI",
+      "ET WEB_SERVER WEB-PHP phpinfo access",
+      "GPL WEB_SERVER .htaccess access",
+      "GPL WEB_SERVER .htpasswd access",
+      "GPL WEB_SERVER /~root access",
+      "GPL WEB_SERVER global.asa access",
+      "GPL WEB_SERVER iisadmin access",
+      "GPL WEB_SERVER printenv access"
+    ],
+    "dest_ports": [
+      80
+    ],
+    "incident_id": 7,
+    "round": 7,
+    "role": "attack",
+    "ground_truth_attack_type": "web_attack",
+    "ground_truth_technique": "T1190",
+    "ground_truth_notes": [
+      "dot 7: Quet thu muc dirb"
+    ]
+  },
+  {
+    "src_ip": "192.168.56.102",
+    "dst_ip": "192.168.56.101",
+    "start": "2026-12-24T18:58:10.412630",
+    "end": "2026-12-24T18:58:13.678039",
+    "alert_count": 2,
+    "signatures": [
+      "ET HUNTING curl User-Agent to Dotted Quad"
+    ],
+    "dest_ports": [
+      80
+    ],
+    "incident_id": 9,
+    "round": 8,
+    "role": "attack",
+    "ground_truth_attack_type": "web_attack",
+    "ground_truth_technique": "T1190",
+    "ground_truth_notes": [
+      "dot 8: Command injection"
+    ]
+  },
+  {
+    "src_ip": "192.168.56.102",
+    "dst_ip": "192.168.56.101",
+    "start": "2026-12-24T19:03:32.224570",
+    "end": "2026-12-24T19:03:32.224570",
+    "alert_count": 2,
+    "signatures": [
+      "ET HUNTING curl User-Agent to Dotted Quad",
+      "ET WEB_SERVER /etc/passwd Detected in URI"
+    ],
+    "dest_ports": [
+      80
+    ],
+    "incident_id": 11,
+    "round": 9,
+    "role": "attack",
+    "ground_truth_attack_type": "web_attack",
+    "ground_truth_technique": "T1190",
+    "ground_truth_notes": [
+      "dot 9: LFI / path traversal"
+    ]
+  },
+  {
+    "src_ip": "192.168.56.102",
+    "dst_ip": "192.168.56.101",
+    "start": "2026-12-24T19:09:51.892935",
+    "end": "2026-12-24T19:09:51.892935",
+    "alert_count": 2,
+    "signatures": [
+      "ET HUNTING curl User-Agent to Dotted Quad",
+      "ET WEB_SERVER Script tag in URI Possible Cross Site Scripting Attempt"
+    ],
+    "dest_ports": [
+      80
+    ],
+    "incident_id": 13,
+    "round": 10,
+    "role": "attack",
+    "ground_truth_attack_type": "web_attack",
+    "ground_truth_technique": "T1190",
+    "ground_truth_notes": [
+      "dot 10: XSS reflected"
+    ]
+  },
+  {
+    "src_ip": "192.168.56.102",
+    "dst_ip": "192.168.56.101",
+    "start": "2026-12-24T19:15:30.323973",
+    "end": "2026-12-24T19:17:29.628663",
+    "alert_count": 14,
+    "signatures": [
+      "ET INFO HTTP Outbound Request contains pw",
+      "LOCAL DOS Possible SYN flood",
+      "SURICATA HTTP Request excessive header repetition",
+      "SURICATA STREAM CLOSEWAIT FIN out of window"
+    ],
+    "dest_ports": [
+      80
+    ],
+    "incident_id": 14,
+    "round": 11,
+    "role": "attack",
+    "ground_truth_attack_type": "dos",
+    "ground_truth_technique": "T1499",
+    "ground_truth_notes": [
+      "dot 11: Slowloris"
+    ]
+  },
+  {
+    "src_ip": "192.168.56.102",
+    "dst_ip": "192.168.56.101",
+    "start": "2026-12-24T19:23:26.795098",
+    "end": "2026-12-24T19:29:01.603491",
+    "alert_count": 204,
+    "signatures": [
+      "ET INFO ApacheBenchmark Tool User-Agent Detected",
+      "LOCAL DOS Possible SYN flood",
+      "SURICATA STREAM ESTABLISHED SYN resend with different seq",
+      "SURICATA STREAM ESTABLISHED invalid ack",
+      "SURICATA STREAM FIN invalid ack",
+      "SURICATA STREAM FIN1 invalid ack",
+      "SURICATA STREAM Packet with invalid ack",
+      "SURICATA STREAM TIMEWAIT ACK with wrong seq"
+    ],
+    "dest_ports": [
+      80
+    ],
+    "incident_id": 15,
+    "round": 12,
+    "role": "attack",
+    "ground_truth_attack_type": "dos",
+    "ground_truth_technique": "T1499",
+    "ground_truth_notes": [
+      "dot 12: HTTP flood (ab)"
+    ]
+  },
+  {
+    "src_ip": "fe80:0000:0000:0000:c34b:3e47:6d5c:7aad",
+    "dst_ip": "ff02:0000:0000:0000:0000:0000:0000:0016",
+    "start": "2026-12-24T19:29:11.036077",
+    "end": "2026-12-24T19:29:11.036077",
+    "alert_count": 1,
+    "signatures": [
+      "LOCAL TEST ICMP"
+    ],
+    "dest_ports": [],
+    "incident_id": 17,
+    "round": 12,
+    "role": "benign",
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "dot 12: HTTP flood (ab)"
+    ]
+  },
+  {
+    "src_ip": "192.168.56.102",
+    "dst_ip": "192.168.56.101",
+    "start": "2026-12-24T19:55:55.631048",
+    "end": "2026-12-24T19:57:02.434403",
+    "alert_count": 122,
+    "signatures": [
+      "ET HUNTING curl User-Agent to Dotted Quad",
+      "ET INFO POSSIBLE Web Crawl using Curl"
+    ],
+    "dest_ports": [
+      80
+    ],
+    "incident_id": 19,
+    "round": 15,
+    "role": "benign",
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "dot 15: curl lien tuc"
+    ]
+  },
+  {
+    "src_ip": "192.168.56.101",
+    "dst_ip": "192.168.56.102",
+    "start": "2026-12-24T19:55:55.633693",
+    "end": "2026-12-24T19:57:02.437784",
+    "alert_count": 120,
+    "signatures": [
+      "SURICATA HTTP Response excessive header repetition"
+    ],
+    "dest_ports": [
+      35422,
+      35424,
+      35432,
+      35434,
+      35450,
+      35454,
+      35462,
+      35464,
+      35472,
+      35474,
+      35480,
+      35494,
+      35500,
+      35508,
+      35516,
+      35530,
+      35532,
+      35536,
+      36310,
+      36314,
+      36320,
+      36324,
+      36330,
+      36334,
+      36344,
+      36356,
+      36370,
+      36372,
+      36384,
+      36390,
+      36394,
+      36404,
+      36418,
+      36424,
+      36438,
+      36448,
+      37464,
+      37476,
+      37490,
+      37506,
+      37508,
+      37520,
+      37530,
+      37540,
+      37550,
+      37566,
+      37582,
+      37584,
+      37588,
+      37602,
+      37604,
+      37614,
+      37628,
+      37630,
+      45428,
+      45438,
+      45440,
+      45452,
+      45458,
+      45474,
+      45476,
+      45492,
+      45508,
+      45514,
+      45530,
+      45538,
+      45554,
+      45564,
+      45566,
+      45582,
+      45592,
+      45594,
+      48580,
+      48592,
+      48602,
+      48618,
+      56394,
+      56400,
+      56404,
+      56414,
+      56422,
+      56430,
+      56432,
+      56444,
+      56456,
+      56460,
+      56462,
+      56472,
+      56480,
+      56486,
+      56502,
+      56518,
+      56526,
+      56542,
+      59140,
+      59148,
+      59164,
+      59174,
+      59186,
+      59196,
+      59198,
+      59212,
+      59220,
+      59228,
+      59244,
+      59252,
+      59262,
+      59270,
+      59276,
+      59278,
+      59292,
+      59306,
+      59780,
+      59788,
+      59798,
+      59800,
+      59802,
+      59812,
+      59814,
+      59822
+    ],
+    "incident_id": 20,
+    "round": 15,
+    "role": "benign",
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "dot 15: curl lien tuc"
+    ]
+  },
+  {
+    "src_ip": "192.168.56.102",
+    "dst_ip": "192.168.56.101",
+    "start": "2026-12-24T20:02:34.344859",
+    "end": "2026-12-24T20:06:02.875051",
+    "alert_count": 199,
+    "signatures": [
+      "GPL ICMP PING *NIX"
+    ],
+    "dest_ports": [],
+    "incident_id": 21,
+    "round": 16,
+    "role": "benign",
+    "ground_truth_attack_type": "benign",
+    "ground_truth_technique": null,
+    "ground_truth_notes": [
+      "dot 16: Ping lien tuc"
+    ]
+  }
+]
