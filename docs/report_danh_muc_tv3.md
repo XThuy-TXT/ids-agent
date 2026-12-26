@@ -6,8 +6,20 @@
 
 | Vị trí | Tên bảng |
 |---|---|
-| 2.1 | Yêu cầu chức năng của hệ thống |
-| 2.2 | Các thành phần của hệ thống |
+| 2.1 | Bảng 2.1. Yêu cầu chức năng của hệ thống |
+| 2.1 | Bảng 2.2. Vai trò và phạm vi tương tác của các tác nhân |
+| 2.1 | Bảng 2.3. Đặc tả Use Case tiếp nhận log EVE |
+| 2.1 | Bảng 2.4. Đặc tả Use Case gom cảnh báo thành sự cố |
+| 2.1 | Bảng 2.5. Đặc tả Use Case phân tích sự cố mới |
+| 2.1 | Bảng 2.6. Đặc tả Use Case tra cứu kỹ thuật ATT&CK |
+| 2.1 | Bảng 2.7. Đặc tả Use Case xem danh sách sự cố |
+| 2.1 | Bảng 2.8. Đặc tả Use Case tìm kiếm và lọc sự cố |
+| 2.1 | Bảng 2.9. Đặc tả Use Case xem chi tiết sự cố |
+| 2.1 | Bảng 2.10. Đặc tả Use Case xác nhận kết luận |
+| 2.1 | Bảng 2.11. Đặc tả Use Case bác bỏ kết luận |
+| 2.1 | Bảng 2.12. Đặc tả Use Case xem thống kê |
+| 2.2 | Bảng 2.13. Các thành phần của hệ thống |
+| 2.2 | Bảng 2.14. Quyền chuyển trạng thái sự cố |
 | 2.5 | Bảng `incidents` – sự cố do pipeline tạo ra |
 | 2.5 | Bảng `analyses` – kết quả phân tích của agent |
 | 2.5 | Bảng `alerts` – cảnh báo gốc của từng sự cố |
@@ -20,7 +32,18 @@
 
 | Vị trí | Tên hình | File |
 |---|---|---|
-| 2.2 | Kiến trúc tổng thể hệ thống | `docs/img/architecture.png` (nguồn `architecture.dot`) |
+| 2.1 | Hình 2.1. Biểu đồ Use Case tổng quát của hệ thống | docs/img/tv3_uml_2_01.png |
+| 2.1 | Hình 2.2. Phân rã Use Case xử lý log mới | docs/img/tv3_uml_2_02.png |
+| 2.1 | Hình 2.3. Phân rã Use Case duyệt sự cố | docs/img/tv3_uml_2_03.png |
+| 2.1 | Hình 2.4. Phân rã Use Case xem thống kê | docs/img/tv3_uml_2_04.png |
+| 2.2 | Hình 2.5. Kiến trúc tổng thể hệ thống | docs/img/architecture.png |
+| 2.2 | Hình 2.6. Biểu đồ hoạt động phân tích sự cố | docs/img/tv3_uml_2_06.png |
+| 2.2 | Hình 2.7. Biểu đồ hoạt động duyệt kết luận | docs/img/tv3_uml_2_07.png |
+| 2.2 | Hình 2.8. Biểu đồ hoạt động tổng hợp thống kê | docs/img/tv3_uml_2_08.png |
+| 2.2 | Hình 2.9. Biểu đồ tuần tự phân tích có tra cứu | docs/img/tv3_uml_2_09.png |
+| 2.2 | Hình 2.10. Biểu đồ tuần tự xem chi tiết sự cố | docs/img/tv3_uml_2_10.png |
+| 2.2 | Hình 2.11. Biểu đồ tuần tự duyệt và xem thống kê | docs/img/tv3_uml_2_11.png |
+| 2.2 | Hình 2.12. Biểu đồ trạng thái vòng đời sự cố | docs/img/tv3_uml_2_12.png |
 | 2.5 | Sơ đồ quan hệ cơ sở dữ liệu | `docs/img/tv3_quan_he.png` |
 | 3.4 | Trang duyệt sự cố #28 với 27 cảnh báo và mức độ cao | `docs/img/tv3_duyet_28.png` |
 | 3.4 | Bằng chứng và cảnh báo gốc của sự cố #26 | `docs/img/tv3_canh_bao_26.png` |
