@@ -1,0 +1,7 @@
+[
+  {
+    "incident_id": 6,
+    "error": "JSON sai cú pháp: Expecting ',' delimiter: line 1 column 858 (char 857)",
+    "raw": "{\"incident_id\": 6, \"attack_type\": \"ssh_bruteforce\", \"attack_technique\": \"T1110.001\", \"mitigation_ids\": [\"M1036\", \"M1032\", \"M1027\"], \"explanation\": \"Chỉ trong khoảng 0,1 giây, nguồn nội bộ 192.168.56.102 liên tục kết nối tới cổng 22 (SSH) của 192.168.56.101, kích hoạt các cảnh báo 'ET SCAN LibSSH Based Frequent SSH Connections Likely BruteForce Attack' và 'Potential SSH Scan'. Hành vi kết nối SSH lặp lại nhanh, có tính tự động bằng LibSSH, phù hợp với dò đoán mật khẩu (Password Guessing) để chiếm tài khoản qua SSH.\", \"mitigation\": \"Áp dụng chính sách khóa tài khoản sau một số lần đăng nhập thất bại (M1036); bật xác thực đa yếu tố cho SSH và các dịch vụ quản trị, đặc biệt nếu cổng 22 hướng ra Internet (M1032); ban hành và thực thi chính sách mật khẩu mạnh theo khuyến nghị NIST, đồng thời rà soát/đổi mật khẩu các tài khoản có mật khẩu yếu (M1027).\""
+  }
+]

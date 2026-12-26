@@ -1,0 +1,12 @@
+[
+  {
+    "incident_id": 7,
+    "error": "JSON sai cú pháp: Expecting ',' delimiter: line 1 column 959 (char 958)",
+    "raw": "{\"incident_id\": 7, \"attack_type\": \"web_attack\", \"attack_technique\": \"T1190\", \"mitigation_ids\": [\"M1050\", \"M1051\", \"M1016\"], \"explanation\": \"Nguồn nội bộ 192.168.56.102 gửi 15 cảnh báo trong ~13 giây tới cổng 80 của 192.168.56.101, dò tìm các đường dẫn/tệp nhạy cảm đặc trưng của web server (.htaccess, .htpasswd, phpinfo, .bash_history, global.asa, iisadmin, printenv, /~root, HTA download). Đây là hành vi dò quét/khai thác ứng dụng web phơi bày trên Internet (Exploit Public-Facing Application - T1190), nhằm tìm cấu hình sai hoặc tệp rò rỉ thông tin.\", \"mitigation\": \"Triển khai WAF để chặn truy vấn tới đường dẫn/tệp nhạy cảm (.htaccess, .htpasswd, phpinfo, .bash_history, printenv...) và ghi log các nỗ lực này (M1050). Cập nhật/bản vá phần mềm web server và ứng dụng, xóa hoặc chặn truy cập các tệp tin cấu hình, tệp lịch sử shell khỏi thư mục web (M1051). Quét lỗ hổng định kỳ hệ thống phơi bày và có quy trình vá nhanh khi phát hiện lỗ hổng (M1016).\""
+  },
+  {
+    "incident_id": 9,
+    "error": "JSON sai cú pháp: Expecting ',' delimiter: line 1 column 938 (char 937)",
+    "raw": "{\"incident_id\": 9, \"attack_type\": \"port_scan\", \"attack_technique\": \"T1046\", \"mitigation_ids\": [\"M1031\", \"M1030\", \"M1042\"], \"explanation\": \"Nguồn là IP nội bộ 192.168.56.102 gửi 2 cảnh báo ET HUNTING về User-Agent 'curl' khi truy cập địa chỉ IP dạng dotted-quad ở cổng 80 của máy nội bộ 192.168.56.101 trong khoảng ~3 giây. Đây là dấu hiệu dùng công cụ dòng lệnh tự động để dò tìm dịch vụ web đang chạy trên host nội bộ (không có payload khai thác, không có dấu hiệu brute-force hay DoS), phù hợp với T1046 – Network Service Discovery (dò quét dịch vụ giữa các máy trong cùng mạng nội bộ).\", \"mitigation\": \"Bật/tăng cường phát hiện và chặn quét dịch vụ ở tuyến mạng bằng IDS/IPS (M1031); phân đoạn mạng để tách các máy trạm khỏi vùng máy chủ, hạn chế một host nội bộ quét được nhiều dịch vụ (M1030); đóng hoặc gỡ các cổng, dịch vụ không cần thiết trên 192.168.56.101, đặc biệt không phơi dịch vụ quản trị/web nội bộ ra toàn mạng (M1042).\""
+  }
+]
