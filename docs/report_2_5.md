@@ -2,13 +2,13 @@
 
 ## 2.5.1. Sơ đồ quan hệ
 
-CSDL `app/ids.db` dùng SQLite, gồm ba bảng xoay quanh bảng `incidents`: mỗi sự cố có tối đa một kết quả phân tích hiện hành (quan hệ 1 – 0..1 với `analyses`) và nhiều cảnh báo gốc (quan hệ 1 – 0..n với `alerts`) (Hình 2.15). SQLite được chọn vì không cần máy chủ, cả CSDL nằm trong một file, đủ cho khối lượng dữ liệu của lab và dễ đem theo khi demo.
+Hệ thống dùng SQLite (`app/ids.db`) để lưu sự cố, cảnh báo và kết quả phân tích trong một tệp. Cách này phù hợp với lab một người dùng và không cần máy chủ riêng.
 
 ![Hình 2.15. Sơ đồ quan hệ cơ sở dữ liệu](img/tv3_quan_he.png)
 
 **Hình 2.15. Sơ đồ quan hệ cơ sở dữ liệu**
 
-PK là khóa chính, FK là khóa ngoại, U là ràng buộc duy nhất. Hai khóa ngoại cùng tham chiếu `incidents.incident_id`. Chỉ `analyses.incident_id` có ràng buộc duy nhất, nên một sự cố có thể có nhiều cảnh báo nhưng tối đa một kết quả hiện hành.
+PK là khóa chính, FK là khóa ngoại và U là ràng buộc duy nhất. Một sự cố có thể có nhiều cảnh báo trong `alerts` nhưng tối đa một kết quả trong `analyses`. Hai bảng cùng tham chiếu `incidents.incident_id`.
 
 ## 2.5.2. Các bảng
 
@@ -51,10 +51,10 @@ PK là khóa chính, FK là khóa ngoại, U là ràng buộc duy nhất. Hai kh
 
 ## 2.5.3. Các quyết định thiết kế
 
-- **Một kết quả hiện hành cho mỗi sự cố.** `UNIQUE (incident_id)` trên `analyses` giúp nạp lại cùng một file kết quả mà không tạo bản ghi trùng. Loader dùng `INSERT … ON CONFLICT DO UPDATE` thay cho `INSERT OR REPLACE`: REPLACE xóa dòng cũ rồi chèn lại, kích hoạt `ON DELETE CASCADE` và làm mất kết quả đã duyệt.
-- **Ràng buộc giá trị ngay trong CSDL.** Bộ giá trị `attack_type`, `severity`, `status` được cả nhóm chốt trong `docs/schema.md` và ép bằng `CHECK`, nên dữ liệu sai định dạng bị từ chối khi nạp, không lọt tới dashboard.
-- **Lưu danh sách bằng JSON.** `signatures`, `dest_ports`, `mitigation_ids` là danh sách ngắn, luôn đọc cùng cả bản ghi và không cần truy vấn theo phần tử, nên lưu dạng chuỗi JSON (`json.dumps`) thay vì tách bảng phụ.
+- **Mỗi sự cố có tối đa một kết quả hiện hành.** Khi trùng `incident_id`, bộ nạp cập nhật hàng cũ, lấy trạng thái từ đầu vào (mặc định `pending`) và xóa thời điểm duyệt.
+- SQLite dùng `CHECK` để giới hạn giá trị của `attack_type`, `severity` và `status` theo quy ước trong `docs/schema.md`.
+- Các danh sách ngắn như `signatures`, `dest_ports` và `mitigation_ids` được lưu dưới dạng JSON vì ứng dụng luôn đọc cả danh sách.
 - **Toàn vẹn tham chiếu.** Khóa ngoại có `ON DELETE CASCADE`; SQLite chỉ kiểm tra khóa ngoại khi bật `PRAGMA foreign_keys = ON`, được bật sẵn trong `app/db.py`.
-- **Chống trùng cảnh báo gốc.** Cảnh báo ICMP không có cổng (`NULL`), mà SQLite coi hai `NULL` là khác nhau trong ràng buộc UNIQUE. Vì vậy `ux_alerts_dedup` dùng `IFNULL` để thay cổng trống bằng −1 trong chỉ mục duy nhất.
+- Chỉ mục `ux_alerts_dedup` dùng `IFNULL` để thay cổng trống bằng −1 khi so sánh, tránh nạp trùng cảnh báo ICMP.
 - **Chỉ mục** trên `analyses(status)`, `analyses(severity)`, `alerts(incident_id)` phục vụ lọc hàng đợi và mở chi tiết sự cố trên dashboard.
 - **Nâng cấp không mất dữ liệu.** `app/db.py` tự thêm các cột mới vào CSDL cũ (`ALTER TABLE … ADD COLUMN`); chỉ khi đổi ràng buộc `CHECK` mới cần tạo lại bằng `load_incidents.py --reset`.

@@ -1,6 +1,6 @@
-# Danh mục (phần nội dung TV3) — chờ ghép với TV1/TV2
+# Danh mục hình, bảng và từ viết tắt của TV3
 
-*Danh mục hình/bảng/từ viết tắt trong các mục TV3 viết (Mở đầu, 2.1, 2.2, 2.5, 3.4, 3.5.1–3.5.2). Số thứ tự đánh lại khi ghép bản đầy đủ.*
+Số thứ tự theo bản báo cáo hiện tại. Khi ghép bài, cập nhật đồng thời chú thích và tham chiếu trong nội dung.
 
 ## Danh mục bảng biểu (phần TV3)
 

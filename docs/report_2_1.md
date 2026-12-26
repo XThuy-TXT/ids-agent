@@ -1,6 +1,6 @@
 # 2.1. Phân tích yêu cầu hệ thống
 
-Hệ thống phục vụ một người dùng chính là người vận hành giám sát an ninh. Mục tiêu là biến hàng trăm cảnh báo rời rạc thành một danh sách ngắn các sự cố, mỗi sự cố có kết luận của AI kèm bằng chứng và biện pháp xử lý, để người vận hành chỉ còn việc đối chiếu và duyệt.
+Hệ thống gom cảnh báo thành sự cố để người vận hành kiểm tra từng trường hợp. Mỗi kết luận của agent đi kèm bằng chứng và đề xuất xử lý khi có dấu hiệu tấn công.
 
 ## 2.1.1. Yêu cầu chức năng
 
@@ -39,7 +39,7 @@ Hệ thống phục vụ một người dùng chính là người vận hành gi
 
 ## 2.1.3. Xác định các tác nhân
 
-Phạm vi hệ thống gồm pipeline, agent, bộ tra cứu cục bộ, cơ sở dữ liệu và dashboard. Tác nhân được xác định theo vai trò tương tác qua ranh giới này. Một thành phần phần mềm bên trong hệ thống có thể tham gia xử lý mà không phải là tác nhân độc lập.
+Hệ thống gồm pipeline, agent, công cụ tra cứu cục bộ, cơ sở dữ liệu và dashboard. Bảng 2.2 mô tả các tác nhân tương tác với những thành phần này.
 
 **Bảng 2.2. Vai trò và phạm vi tương tác của các tác nhân**
 
@@ -67,13 +67,13 @@ Trong các hình phân rã, «include» biểu thị hành vi bắt buộc, còn
 
 *Hình 2.2. Phân rã Use Case xử lý log mới*
 
-Khi đọc được cảnh báo hợp lệ, chương trình gom theo cặp IP và ghi bằng chứng. Với sự cố đã có phân tích, luồng dừng ở bước đối chiếu. Khi chưa có kết quả, UC03 được kích hoạt. UC04 chỉ phát sinh nếu mô hình yêu cầu tra cứu kỹ thuật.
+Pipeline gom cảnh báo theo cặp IP và lưu bằng chứng. Nếu sự cố chưa có kết quả, pipeline gọi UC03. Agent chỉ thực hiện UC04 khi mô hình yêu cầu tra cứu.
 
 ![Hình 2.3. Phân rã Use Case duyệt sự cố](img/tv3_uml_2_03.png)
 
 *Hình 2.3. Phân rã Use Case duyệt sự cố*
 
-Người trực có thể xem danh sách mà chưa ra quyết định. Khi chọn một hàng, người trực kiểm tra bằng chứng trước khi xác nhận hoặc bác bỏ. Hai thao tác này được đặc tả riêng ở UC08 và UC09 vì có hậu điều kiện khác nhau.
+Người vận hành có thể xem danh sách mà chưa cần quyết định. Sau khi kiểm tra bằng chứng, họ chọn xác nhận (UC08) hoặc bác bỏ (UC09).
 
 Hình 2.4 trình bày các công việc khi mở trang thống kê. Sau khi đọc dữ liệu, ứng dụng tách các sự cố chưa có phân tích khỏi tập dùng để tổng hợp kết quả.
 
@@ -81,7 +81,7 @@ Hình 2.4 trình bày các công việc khi mở trang thống kê. Sau khi đ�
 
 *Hình 2.4. Phân rã Use Case xem thống kê*
 
-Chẳng hạn, sau hai thao tác xác nhận và bác bỏ trên 30 sự cố, tiến độ xử lý là 2/30. Nếu mỗi loại quyết định xuất hiện một lần, tỷ lệ xác nhận và bác bỏ cùng bằng 1/2. Hai tỷ lệ này mô tả các quyết định đã thực hiện. Độ chính xác của mô hình được chấm riêng với nhãn chuẩn bằng evaluate.py theo yêu cầu F10.
+Nếu xác nhận một sự cố và bác bỏ một sự cố trong tổng số 30, tiến độ là 2/30. Mỗi quyết định chiếm 50% số đã duyệt. Độ chính xác của mô hình được tính riêng bằng `evaluate.py` theo nhãn chuẩn (F10).
 
 ## 2.1.6. Đặc tả các Use Case
 
