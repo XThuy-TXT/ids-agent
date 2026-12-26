@@ -14,6 +14,8 @@ Nhóm sinh viên thực hiện: Trịnh Trung Kiên, Đỗ Anh Tú, Trần Xuân
 
 Trên 30 sự cố thu từ lab, so với cấu hình chỉ dùng Suricata, agent có tra cứu ATT&CK nâng tỷ lệ phân loại đúng từ 57% lên 86%, gán đúng mã ATT&CK 85% so với 54%, và giảm cảnh báo giả 88% (từ 17 xuống 2 trên 17 sự cố bình thường), với thời gian trung bình 2,1 giây mỗi sự cố. So với agent không tra cứu, việc tra cứu loại bỏ hoàn toàn các mã ATT&CK do mô hình tự bịa ra. Thực nghiệm cũng cho thấy giới hạn chung: những tấn công không sinh cảnh báo Suricata (quét chậm, brute force một luồng, SQL injection time-based) thì agent cũng không thể nhận ra.
 
+Trên bộ kiểm thử giữ lại gồm 24 sự cố mà prompt chưa từng được chỉnh theo, agent có tra cứu gán đúng 87% mã ATT&CK và phân loại đúng trung bình 86%, so với 60% và 75% của luật từ khóa.
+
 **Từ khóa:** IDS/IPS, Suricata, MITRE ATT&CK, mô hình ngôn ngữ lớn, AI agent, tool calling.
 
 # MỞ ĐẦU

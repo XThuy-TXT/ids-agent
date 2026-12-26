@@ -1,12 +1,16 @@
 # 2.5. Thiết kế cơ sở dữ liệu
 
-CSDL `app/ids.db` dùng SQLite, gồm ba bảng xoay quanh bảng `incidents`: mỗi sự cố có tối đa một kết quả phân tích hiện hành (quan hệ 1 – 0..1 với `analyses`) và nhiều cảnh báo gốc (quan hệ 1 – n với `alerts`) (Hình 2.2). SQLite được chọn vì không cần máy chủ, cả CSDL nằm trong một file, đủ cho khối lượng dữ liệu của lab và dễ đem theo khi demo.
+## 2.5.1. Sơ đồ quan hệ
 
-![Hình 2.2. Sơ đồ thực thể liên kết của CSDL](img/er_diagram.png)
+CSDL `app/ids.db` dùng SQLite, gồm ba bảng xoay quanh bảng `incidents`: mỗi sự cố có tối đa một kết quả phân tích hiện hành (quan hệ 1 – 0..1 với `analyses`) và nhiều cảnh báo gốc (quan hệ 1 – 0..n với `alerts`) (Hình 2.15). SQLite được chọn vì không cần máy chủ, cả CSDL nằm trong một file, đủ cho khối lượng dữ liệu của lab và dễ đem theo khi demo.
 
-**Hình 2.2. Sơ đồ thực thể liên kết của CSDL**
+![Hình 2.15. Sơ đồ quan hệ cơ sở dữ liệu](img/tv3_quan_he.png)
 
-## 2.5.1. Các bảng
+**Hình 2.15. Sơ đồ quan hệ cơ sở dữ liệu**
+
+PK là khóa chính, FK là khóa ngoại, U là ràng buộc duy nhất. Hai khóa ngoại cùng tham chiếu `incidents.incident_id`. Chỉ `analyses.incident_id` có ràng buộc duy nhất, nên một sự cố có thể có nhiều cảnh báo nhưng tối đa một kết quả hiện hành.
+
+## 2.5.2. Các bảng
 
 **Bảng 2.3. Bảng `incidents` – sự cố do pipeline tạo ra**
 
@@ -45,12 +49,12 @@ CSDL `app/ids.db` dùng SQLite, gồm ba bảng xoay quanh bảng `incidents`: m
 | `src_ip`, `src_port`, `dest_ip`, `dest_port`, `proto` | TEXT / INTEGER | Thông tin luồng |
 | `signature_id`, `signature`, `category`, `severity` | INTEGER / TEXT | Luật đã khớp và mức độ của Suricata (1 nghiêm trọng nhất) |
 
-## 2.5.2. Các quyết định thiết kế
+## 2.5.3. Các quyết định thiết kế
 
 - **Một kết quả hiện hành cho mỗi sự cố.** `UNIQUE (incident_id)` trên `analyses` giúp nạp lại cùng một file kết quả mà không tạo bản ghi trùng. Loader dùng `INSERT … ON CONFLICT DO UPDATE` thay cho `INSERT OR REPLACE`: REPLACE xóa dòng cũ rồi chèn lại, kích hoạt `ON DELETE CASCADE` và làm mất kết quả đã duyệt.
 - **Ràng buộc giá trị ngay trong CSDL.** Bộ giá trị `attack_type`, `severity`, `status` được cả nhóm chốt trong `docs/schema.md` và ép bằng `CHECK`, nên dữ liệu sai định dạng bị từ chối khi nạp, không lọt tới dashboard.
 - **Lưu danh sách bằng JSON.** `signatures`, `dest_ports`, `mitigation_ids` là danh sách ngắn, luôn đọc cùng cả bản ghi và không cần truy vấn theo phần tử, nên lưu dạng chuỗi JSON (`json.dumps`) thay vì tách bảng phụ.
 - **Toàn vẹn tham chiếu.** Khóa ngoại có `ON DELETE CASCADE`; SQLite chỉ kiểm tra khóa ngoại khi bật `PRAGMA foreign_keys = ON`, được bật sẵn trong `app/db.py`.
-- **Chống trùng cảnh báo gốc.** Cảnh báo ICMP không có cổng (`NULL`), mà SQLite coi hai `NULL` là khác nhau trong ràng buộc UNIQUE. Vì vậy `load_alerts.py` kiểm tra trùng bằng phép so sánh `IS` trước khi chèn, đảm bảo nạp lại bao nhiêu lần vẫn đúng 202 cảnh báo.
+- **Chống trùng cảnh báo gốc.** Cảnh báo ICMP không có cổng (`NULL`), mà SQLite coi hai `NULL` là khác nhau trong ràng buộc UNIQUE. Vì vậy `ux_alerts_dedup` dùng `IFNULL` để thay cổng trống bằng −1 trong chỉ mục duy nhất.
 - **Chỉ mục** trên `analyses(status)`, `analyses(severity)`, `alerts(incident_id)` phục vụ lọc hàng đợi và mở chi tiết sự cố trên dashboard.
 - **Nâng cấp không mất dữ liệu.** `app/db.py` tự thêm các cột mới vào CSDL cũ (`ALTER TABLE … ADD COLUMN`); chỉ khi đổi ràng buộc `CHECK` mới cần tạo lại bằng `load_incidents.py --reset`.

@@ -21,9 +21,13 @@
 | Vị trí | Tên hình | File |
 |---|---|---|
 | 2.2 | Kiến trúc tổng thể hệ thống | `docs/img/architecture.png` (nguồn `architecture.dot`) |
-| 2.5 | Sơ đồ thực thể liên kết của CSDL | `docs/img/er_diagram.png` (nguồn `er_diagram.dot`) |
-| 3.4 | Trang duyệt sự cố trên dashboard | *chụp màn hình khi chạy demo* |
-| 3.4 | Trang Thống kê | *chụp màn hình khi chạy demo* |
+| 2.5 | Sơ đồ quan hệ cơ sở dữ liệu | `docs/img/tv3_quan_he.png` |
+| 3.4 | Trang duyệt sự cố #28 với 27 cảnh báo và mức độ cao | `docs/img/tv3_duyet_28.png` |
+| 3.4 | Bằng chứng và cảnh báo gốc của sự cố #26 | `docs/img/tv3_canh_bao_26.png` |
+| 3.4 | Biện pháp giảm thiểu và liên kết ATT&CK của sự cố #26 | `docs/img/tv3_attck_26.png` |
+| 3.4 | Sự cố #28 sau khi xác nhận | `docs/img/tv3_xac_nhan_28.png` |
+| 3.4 | Hàng đợi khi #28 vừa xuất hiện trong chế độ phát lại | `docs/img/tv3_moi_28.png` |
+| 3.4 | Thống kê sau khi xác nhận ba và bác bỏ hai kết luận | `docs/img/tv3_thong_ke.png` |
 | 3.5.2 | So sánh 3 cấu hình trên dữ liệu lab | `docs/img/results_v1.png` |
 
 ## Từ viết tắt bổ sung (ngoài danh sách của TV1)
